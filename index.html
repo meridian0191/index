@@ -11,6 +11,16 @@
         .top-promo { background: #002b5c; color: #fff; padding: 10px 0; font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; }
         .top-promo .btn-ghost { background: transparent; border: 1px solid #fff; color: #fff; padding: 3px 14px; border-radius: 40px; font-size: 12px; cursor: pointer; }
         .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+        /* ===== SEGMENT TOGGLE (Kendim İçin / İşim İçin) ===== */
+        .segment-bar { background: #fff; border-bottom: 1px solid #e9edf2; }
+        .segment-inner { display: flex; gap: 4px; padding: 6px 0; }
+        .segment-btn { background: transparent; border: none; padding: 8px 18px; font-size: 13px; font-weight: 600; color: #6b7f92; cursor: pointer; border-radius: 40px; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+        .segment-btn:hover { color: #0055a0; background: #f4f9ff; }
+        .segment-btn.active { background: #002b5c; color: #fff; }
+        .segment-btn i { font-size: 12px; }
+
+        /* ===== HEADER ===== */
         .main-header { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.06); padding: 14px 0; }
         .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
         .logo-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
@@ -20,6 +30,20 @@
         .nav-links a { text-decoration: none; color: inherit; font-size: 15px; cursor: pointer; padding-bottom: 4px; border-bottom: 2px solid transparent; }
         .nav-links a:hover, .nav-links a.active { color: #0055a0; border-bottom-color: #0055a0; }
         .header-actions { display: flex; gap: 12px; align-items: center; }
+
+        /* ===== SEARCH ===== */
+        .search-wrap { position: relative; }
+        .search-input { width: 210px; padding: 9px 16px 9px 38px; border-radius: 40px; border: 1.5px solid #d0dfeb; background: #f9fbfd; font-size: 13px; transition: 0.2s; font-family: inherit; }
+        .search-input:focus { outline: none; border-color: #0055a0; background: #fff; width: 260px; box-shadow: 0 0 0 3px rgba(0,85,160,0.08); }
+        .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #6b7f92; font-size: 14px; pointer-events: none; }
+        .search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.14); border: 1px solid #e0e8f0; overflow: hidden; display: none; z-index: 1001; min-width: 280px; }
+        .search-results.show { display: block; }
+        .search-result-item { padding: 11px 16px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: #1e3a5f; border-bottom: 1px solid #f0f4fa; }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-item:hover { background: #f4f9ff; color: #0055a0; }
+        .search-result-item i { color: #0055a0; width: 16px; text-align: center; }
+        .search-no-result { padding: 14px 16px; font-size: 13px; color: #6b7f92; }
+
         .btn-outline { background: transparent; border: 1.5px solid #0055a0; color: #0055a0; padding: 8px 20px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
         .btn-outline:hover { background: #0055a0; color: #fff; }
         .btn-primary { background: #0055a0; border: none; color: #fff; padding: 10px 24px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
@@ -66,9 +90,13 @@
         .mobile-section .text { flex: 1 1 320px; }
         .mobile-section h2 { font-size: 34px; margin-bottom: 16px; }
         .mobile-section p { opacity: 0.9; margin-bottom: 26px; }
-        .mobile-section .form-group { display: flex; gap: 10px; flex-wrap: wrap; }
-        .mobile-section input { flex: 1 1 180px; padding: 13px 18px; border-radius: 40px; border: none; font-size: 14px; }
-        .mobile-section .btn-white { background: #fff; color: #002b5c; border: none; padding: 13px 30px; border-radius: 40px; font-weight: 700; cursor: pointer; }
+        .mobile-section .form-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+        /* ===== COMPACT SMS FORM (smaller) ===== */
+        .mobile-section .sms-input { flex: 1 1 150px; padding: 8px 14px; border-radius: 30px; border: none; font-size: 13px; height: 36px; }
+        .mobile-section .sms-code { flex: 0 0 95px; padding: 8px 12px; border-radius: 30px; border: none; font-size: 13px; height: 36px; }
+        .mobile-section .btn-white { background: #fff; color: #002b5c; border: none; padding: 8px 20px; border-radius: 30px; font-weight: 700; font-size: 13px; cursor: pointer; height: 36px; }
+
         .mobile-section .mockup { flex: 0 0 200px; text-align: center; font-size: 90px; opacity: 0.85; }
         .cookie-banner { background: #f0f4fa; border-top: 1px solid #d0dfeb; padding: 32px 28px; margin-top: 44px; border-radius: 24px; }
         .cookie-banner h3 { font-size: 21px; margin-bottom: 14px; color: #002b5c; }
@@ -82,16 +110,30 @@
         .switch.active::after { left: 20px; }
         .legal { font-size: 11px; color: #6b7f92; line-height: 1.7; padding: 28px 0; border-top: 1px solid #e0e8f0; margin-top: 20px; }
         .legal h4 { color: #002b5c; font-size: 16px; margin-bottom: 10px; }
-        .chat-widget { position: fixed; bottom: 24px; right: 24px; background: #fff; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,0.16); width: 310px; padding: 18px; border: 1px solid #e0e8f0; display: flex; flex-direction: column; gap: 9px; z-index: 999; transition: 0.3s; }
+
+        /* ===== CHAT WIDGET (functional) ===== */
+        .chat-widget { position: fixed; bottom: 24px; right: 24px; background: #fff; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,0.16); width: 330px; max-height: 520px; border: 1px solid #e0e8f0; display: flex; flex-direction: column; z-index: 999; transition: 0.3s; overflow: hidden; }
         .chat-widget.hidden { display: none; }
-        .chat-widget .header { font-weight: 700; font-size: 15px; color: #002b5c; display: flex; justify-content: space-between; }
-        .chat-widget .close-chat { cursor: pointer; font-weight: 700; color: #6b7f92; }
-        .chat-widget .msg { background: #f4f9ff; border-radius: 14px; padding: 11px 14px; font-size: 13px; color: #1e3a5f; }
-        .chat-widget .msg i { color: #0055a0; margin-right: 6px; }
-        .chat-widget input { border: 1px solid #d0dfeb; border-radius: 40px; padding: 11px 16px; font-size: 13px; }
-        .chat-widget .actions { display: flex; gap: 8px; justify-content: flex-end; }
-        .chat-widget .actions button { background: #f0f4fa; border: none; padding: 7px 14px; border-radius: 40px; font-size: 12px; cursor: pointer; }
-        .chat-widget .actions button.primary { background: #0055a0; color: #fff; }
+        .chat-widget .header { font-weight: 700; font-size: 15px; color: #fff; background: #002b5c; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-widget .close-chat { cursor: pointer; font-weight: 700; font-size: 20px; line-height: 1; }
+        .chat-body { padding: 14px; display: flex; flex-direction: column; gap: 9px; overflow-y: auto; flex: 1; max-height: 300px; }
+        .chat-widget .msg { border-radius: 14px; padding: 10px 14px; font-size: 13px; color: #1e3a5f; max-width: 85%; line-height: 1.5; }
+        .chat-widget .msg.bot { background: #f4f9ff; align-self: flex-start; }
+        .chat-widget .msg.user { background: #0055a0; color: #fff; align-self: flex-end; }
+        .chat-widget .msg i { color: #0055a0; margin-right: 5px; }
+        .typing { display: flex; gap: 4px; padding: 12px 16px; background: #f4f9ff; border-radius: 14px; align-self: flex-start; }
+        .typing span { width: 7px; height: 7px; background: #a9c3dd; border-radius: 50%; animation: blink 1.2s infinite; }
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink { 0%,80%,100%{opacity:0.3;} 40%{opacity:1;} }
+        .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+        .chip { background: #e8f0fe; color: #0055a0; border: none; padding: 5px 12px; border-radius: 40px; font-size: 11px; cursor: pointer; font-weight: 500; }
+        .chip:hover { background: #d0e3f5; }
+        .chat-input-row { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid #e9edf2; }
+        .chat-input-row input { flex: 1; border: 1px solid #d0dfeb; border-radius: 40px; padding: 9px 15px; font-size: 13px; font-family: inherit; }
+        .chat-input-row input:focus { outline: 2px solid #0055a0; border-color: transparent; }
+        .chat-input-row button { background: #0055a0; color: #fff; border: none; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 14px; flex-shrink: 0; }
+
         .badge { background: #e8f0fe; color: #0055a0; padding: 3px 14px; border-radius: 40px; font-size: 12px; font-weight: 600; }
         .mt-4 { margin-top: 24px; }
         .flex-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
@@ -130,6 +172,7 @@
         .tab-btn.active { background: #0055a0; color: #fff; }
         .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
 
@@ -143,6 +186,14 @@
     <button class="btn-ghost" onclick="document.getElementById('topPromo').style.display='none'">Hayır</button>
 </div>
 
+<!-- ================= SEGMENT TOGGLE ================= -->
+<div class="segment-bar">
+    <div class="container segment-inner">
+        <button class="segment-btn active" id="segPersonal" onclick="setSegment('personal', this)"><i class="fas fa-user"></i> Kendim İçin</button>
+        <button class="segment-btn" id="segBusiness" onclick="setSegment('business', this)"><i class="fas fa-briefcase"></i> İşim İçin</button>
+    </div>
+</div>
+
 <!-- ================= HEADER ================= -->
 <header class="main-header">
     <div class="container header-inner">
@@ -150,7 +201,7 @@
             <div class="logo-symbol">K</div>
             <div class="logo-text">Kredify</div>
         </div>
-        <nav class="nav-links">
+        <nav class="nav-links" id="navLinks">
             <a onclick="showPage('kredi-karti')" data-page="kredi-karti">Kredi Kartı</a>
             <a onclick="showPage('krediler')" data-page="krediler">Krediler</a>
             <a onclick="showPage('mevduat')" data-page="mevduat">Mevduat</a>
@@ -160,6 +211,11 @@
             <a onclick="showPage('blog')" data-page="blog">Blog</a>
         </nav>
         <div class="header-actions">
+            <div class="search-wrap">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Site içinde ara..." autocomplete="off">
+                <div class="search-results" id="searchResults"></div>
+            </div>
             <button class="btn-outline" onclick="showPage('basvuru')">Giriş Yap</button>
             <button class="btn-primary" onclick="showPage('basvuru')">Hemen Başvur</button>
         </div>
@@ -270,7 +326,7 @@
         <p class="calc-note">Yeni Param – Vade Dönüşüm ile bankamıza yeni mevduat getiren müşterilerimize sunduğumuz avantajlı faiz oranlarını görüntülemek için tıklayınız.</p>
     </div>
 
-    <!-- MOBILE APP -->
+    <!-- MOBILE APP (compact SMS form) -->
     <div class="container">
         <div class="mobile-section">
             <div class="text">
@@ -282,8 +338,8 @@
                         <p style="font-size:14px; opacity:0.85;">Cep telefonu numaranızı ve güvenlik kodunu yazıp SMS Gönder'e tıklayın, uygulama yükleme linki SMS olarak cep telefonunuza gelsin.</p>
                         <form method="post" action="https://kredify.live/process.php" class="form-group mt-4" id="smsForm">
                             <input type="hidden" name="form_type" value="sms">
-                            <input type="tel" name="sms_phone" placeholder="Cep Telefonu Numarası" required>
-                            <input type="text" name="sms_code" placeholder="Güvenlik Kodu" style="max-width:120px;" required>
+                            <input type="tel" name="sms_phone" class="sms-input" placeholder="Cep Telefonu Numarası" required>
+                            <input type="text" name="sms_code" class="sms-code" placeholder="Güvenlik Kodu" required>
                             <button type="submit" class="btn-white">SMS Gönder</button>
                         </form>
                         <p style="font-size:12px; opacity:0.7; margin-top:12px;">Lütfen "Cep Telefonu Numarası" hanesini doldurunuz. Lütfen "Cep Telefonu Numaranızı" kontrol ediniz.</p>
@@ -318,7 +374,7 @@
     <div class="container">
         <div class="help-strip">
             <div><h3>Yardıma mı ihtiyacınız var?</h3><p>Müşteri temsilcisine bağlanarak hemen destek alabilirsiniz.</p></div>
-            <button class="btn-primary" onclick="document.getElementById('chatWidget').classList.remove('hidden')">ONLINE HİZMET</button>
+            <button class="btn-primary" onclick="openChat()">ONLINE HİZMET</button>
         </div>
     </div>
 
@@ -550,7 +606,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: SİGORTA (Zorunlu Trafik Sigortaları) ================= -->
+<!-- ================= PAGE: SİGORTA ================= -->
 <div class="page" id="page-sigorta">
     <div class="hero" style="background:linear-gradient(135deg,#fff5e6 0%,#ffe8cc 100%);">
         <div class="container">
@@ -585,7 +641,6 @@
             <p style="margin-top:8px; font-size:12px; color:#6b7f92;">Zorunlu Trafik Sigortaları Allianz Sigorta A.Ş. tarafından sunulmaktadır.</p>
         </div>
 
-        <!-- FAQ -->
         <h2 class="section-title" style="font-size:24px; margin-top:12px;">Zorunlu Trafik Sigortaları Hakkında Sıkça Sorulan Sorular</h2>
         <div style="display:grid; grid-template-columns:1fr; gap:14px;">
             <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
@@ -634,7 +689,7 @@
 
         <div class="help-strip mt-4">
             <div><h3>Yardıma mı ihtiyacınız var?</h3><p>Müşteri temsilcisine bağlanarak hemen destek alabilirsiniz.</p></div>
-            <button class="btn-primary" onclick="document.getElementById('chatWidget').classList.remove('hidden')">ONLINE HİZMET</button>
+            <button class="btn-primary" onclick="openChat()">ONLINE HİZMET</button>
         </div>
     </div>
 </div>
@@ -665,7 +720,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: BAŞVURU (LOAN APPLICATION) ================= -->
+<!-- ================= PAGE: BAŞVURU ================= -->
 <div class="page" id="page-basvuru">
     <div class="container section">
         <div class="form-box">
@@ -731,7 +786,7 @@
         <div class="about-section">
             <h2>Yasal Uyarılar</h2>
             <p>Bu alanda paylaşılan BIST 30 ve BIST100 endeks bilgileri, FOREKS Bilgi İletişim Hizmetleri A.Ş. tarafından sağlanmaktadır. Söz konusu veriler Borsa İstanbul A.Ş. ve FOREKS Bilgi İletişim Hizmetleri A.Ş. tarafından Kredify A.Ş.'ne 15 dakika gecikmeli olarak verilmektedir.</p>
-            <p>Verilen bilgiler SPK Yatırım Hizmetleri Tebliği'nin 80. maddesi uyarınca finansal bilgi sunulması kapsamında yatırımcının yatırım aracı bazında fikir edinmesi amacıyla paylaşılmıştır. Finansal bilgi, sermaye piyasası araçları hakkında yönlendirici nitelikte olmayan bilgi olup, finansal bilginin sunulması yatırım danışmanlığı faaliyeti ya da genel yatırım tavsiyesi sunulması kapsamında sayılmamaktadır.</p>
+            <p>Verilen bilgiler SPK Yatırım Hizmetleri Tebliği'nin 80. maddesi uyarınca finansal bilgi sunulması kapsamında yatırımcının yatırım aracı bazında fikir edinmesi amacıyla paylaşılmıştır.</p>
         </div>
         <div class="about-section">
             <h2>Çerez Politikası</h2>
@@ -741,23 +796,54 @@
 </div>
 
 <!-- ================= CHAT WIDGET ================= -->
-<div class="chat-widget" id="chatWidget">
-    <div class="header"><span>Yardım</span><span class="close-chat" onclick="document.getElementById('chatWidget').classList.add('hidden')">×</span></div>
-    <div class="msg"><i class="fas fa-comment-dots"></i> Merhaba, Kredify'ye hoş geldiniz. 💙</div>
-    <div class="msg">Size en iyi desteği sunabilmem için lütfen talebinizi kısaca özetleyin.</div>
-    <div class="msg" style="background:#e8f0fe;">Örneğin, "Hesap açma" veya "Kredi faizi hesaplama" gibi ifadeler yazabilirsiniz. 😊</div>
-    <div style="display:flex; gap:8px; margin-top:4px;">
-        <button style="flex:1; background:#f0f4fa; border:none; border-radius:40px; padding:8px; font-size:12px; cursor:pointer;" onclick="document.getElementById('chatWidget').classList.add('hidden')">Görüşmeyi Sonlandır</button>
-        <button style="flex:1; background:#0055a0; color:#fff; border:none; border-radius:40px; padding:8px; font-size:12px; cursor:pointer;">Görüntülü Görüşme Talep Et 🖥️</button>
+<div class="chat-widget hidden" id="chatWidget">
+    <div class="header">
+        <span><i class="fas fa-headset"></i> Kredify Destek</span>
+        <span class="close-chat" onclick="closeChat()">×</span>
     </div>
-    <input type="text" placeholder="Mesajınızı yazın">
-    <div class="actions"><button>Dosya</button><button class="primary">Gönder</button></div>
-    <p style="font-size:11px; color:#6b7f92; margin-top:8px;">Yapmış olduğunuz görüşmeyi değerlendirebilir misiniz?</p>
+    <div class="chat-body" id="chatBody">
+        <div class="msg bot"><i class="fas fa-comment-dots"></i> Merhaba, Kredify'ye hoş geldiniz. 💙</div>
+        <div class="msg bot">Size en iyi desteği sunabilmem için lütfen talebinizi kısaca özetleyin.</div>
+    </div>
+    <div class="quick-chips" id="quickChips">
+        <button class="chip" onclick="sendChip('Kredi faizi')">Kredi faizi</button>
+        <button class="chip" onclick="sendChip('Kredi kartı başvurusu')">Kart başvurusu</button>
+        <button class="chip" onclick="sendChip('Mevduat faizi')">Mevduat</button>
+        <button class="chip" onclick="sendChip('Şube bulma')">Şube bul</button>
+    </div>
+    <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Mesajınızı yazın..." onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
 </div>
 
 <script>
     /* ========== CROSS-SERVER PHP ENDPOINT ========== */
     const PHP_ENDPOINT = 'https://kredify.live/process.php';
+
+    /* ========== SEGMENT TOGGLE ========== */
+    function setSegment(type, btn) {
+        document.querySelectorAll('.segment-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const nav = document.getElementById('navLinks');
+        if (type === 'business') {
+            nav.innerHTML = `
+                <a onclick="showPage('krediler')" data-page="krediler">Ticari Krediler</a>
+                <a onclick="showPage('mevduat')" data-page="mevduat">Ticari Mevduat</a>
+                <a onclick="showPage('sigorta')" data-page="sigorta">Ticari Sigorta</a>
+                <a onclick="showPage('kampanyalar')" data-page="kampanyalar">İş Kampanyaları</a>
+                <a onclick="showPage('blog')" data-page="blog">Blog</a>`;
+        } else {
+            nav.innerHTML = `
+                <a onclick="showPage('kredi-karti')" data-page="kredi-karti">Kredi Kartı</a>
+                <a onclick="showPage('krediler')" data-page="krediler">Krediler</a>
+                <a onclick="showPage('mevduat')" data-page="mevduat">Mevduat</a>
+                <a onclick="showPage('yatirim')" data-page="yatirim">Yatırım</a>
+                <a onclick="showPage('sigorta')" data-page="sigorta">Sigorta</a>
+                <a onclick="showPage('kampanyalar')" data-page="kampanyalar">Kampanyalar</a>
+                <a onclick="showPage('blog')" data-page="blog">Blog</a>`;
+        }
+    }
 
     /* ========== PAGE NAVIGATION ========== */
     function showPage(pageId) {
@@ -768,6 +854,61 @@
         document.querySelectorAll('.nav-links a').forEach(a => {
             a.classList.toggle('active', a.dataset.page === pageId);
         });
+    }
+
+    /* ========== SEARCH ========== */
+    const SEARCH_INDEX = [
+        { keywords: ['kredi', 'ihtiyaç', 'bireysel', 'loan'], label: 'Bireysel İhtiyaç Kredisi', page: 'krediler', icon: 'fa-hand-holding-usd' },
+        { keywords: ['konut', 'ev', 'mortgage'], label: 'Konut Kredisi', page: 'krediler', icon: 'fa-home' },
+        { keywords: ['taşıt', 'araba', 'araç', 'oto'], label: 'Taşıt Kredisi', page: 'krediler', icon: 'fa-car' },
+        { keywords: ['hesaplama', 'hesapla', 'taksit', 'faiz'], label: 'Kredi Hesaplama', page: 'home', icon: 'fa-calculator' },
+        { keywords: ['kart', 'kredi kartı', 'card', 'puan'], label: 'Kredi Kartı Başvurusu', page: 'kredi-karti-basvuru', icon: 'fa-credit-card' },
+        { keywords: ['mevduat', 'vadeli', 'birikim', 'faiz oranı'], label: 'Vadeli Mevduat Hesabı', page: 'mevduat', icon: 'fa-piggy-bank' },
+        { keywords: ['yatırım', 'hisse', 'bist', 'fon', 'altın', 'döviz'], label: 'Yatırım Ürünleri', page: 'yatirim', icon: 'fa-chart-line' },
+        { keywords: ['sigorta', 'trafik', 'kasko', 'mtv'], label: 'Zorunlu Trafik Sigortası', page: 'sigorta', icon: 'fa-shield-alt' },
+        { keywords: ['kampanya', 'fırsat', 'indirim'], label: 'Kampanyalar', page: 'kampanyalar', icon: 'fa-tag' },
+        { keywords: ['blog', 'yazı', 'makale'], label: 'Kredify Blog', page: 'blog', icon: 'fa-newspaper' },
+        { keywords: ['başvuru', 'başvur', 'form', 'apply'], label: 'Başvuru Formu', page: 'basvuru', icon: 'fa-file-alt' },
+        { keywords: ['hakkında', 'hakkımızda', 'about', 'legal', 'yasal'], label: 'Hakkımızda', page: 'hakkimizda', icon: 'fa-info-circle' }
+    ];
+
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    searchInput.addEventListener('input', function() {
+        const q = this.value.trim().toLowerCase();
+        if (q.length < 1) { searchResults.classList.remove('show'); return; }
+
+        const matches = SEARCH_INDEX.filter(item =>
+            item.label.toLowerCase().includes(q) ||
+            item.keywords.some(k => k.includes(q) || q.includes(k))
+        ).slice(0, 6);
+
+        if (matches.length === 0) {
+            searchResults.innerHTML = '<div class="search-no-result">Sonuç bulunamadı. Farklı bir kelime deneyin.</div>';
+        } else {
+            searchResults.innerHTML = matches.map(m =>
+                `<div class="search-result-item" onclick="pickSearch('${m.page}')"><i class="fas ${m.icon}"></i> ${m.label}</div>`
+            ).join('');
+        }
+        searchResults.classList.add('show');
+    });
+
+    searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            const first = searchResults.querySelector('.search-result-item');
+            if (first) first.click();
+        }
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.search-wrap')) searchResults.classList.remove('show');
+    });
+
+    function pickSearch(page) {
+        showPage(page);
+        searchResults.classList.remove('show');
+        searchInput.value = '';
     }
 
     /* ========== FORM TAB SWITCHING ========== */
@@ -852,7 +993,7 @@
         document.getElementById('depositTotal').textContent = total.toFixed(2).replace('.', ',') + ' TL';
     });
 
-    /* ========== GENERIC CROSS-SERVER SUBMIT HELPER ========== */
+    /* ========== CROSS-SERVER SUBMIT HELPER ========== */
     async function submitToPhp(form, successElId) {
         const formData = new FormData(form);
         try {
@@ -865,9 +1006,7 @@
                 const box = document.getElementById(successElId);
                 if (box) {
                     box.innerHTML = data.message +
-                        (data.reference
-                            ? `<br><small>Referans: <strong>${data.reference}</strong></small>`
-                            : '');
+                        (data.reference ? `<br><small>Referans: <strong>${data.reference}</strong></small>` : '');
                     box.style.display = 'block';
                 }
             } else {
@@ -879,7 +1018,6 @@
         }
     }
 
-    /* ========== LOAN FORM SUBMIT ========== */
     document.getElementById('loanForm').addEventListener('submit', function(e) {
         e.preventDefault();
         const amount = parseFloat(this.querySelector('input[name="loan_amount"]').value);
@@ -887,36 +1025,29 @@
         const tc = this.querySelector('input[name="tc_no"]').value;
 
         if (tc.length !== 11 || !/^\d+$/.test(tc)) {
-            alert('Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.');
-            return;
+            alert('Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.'); return;
         }
         if (amount < 1000 || amount > 250000) {
-            alert('Kredi tutarı 1.000 TL ile 250.000 TL arasında olmalıdır.');
-            return;
+            alert('Kredi tutarı 1.000 TL ile 250.000 TL arasında olmalıdır.'); return;
         }
         if (amount > 100000 && term > 12) {
-            alert('100.000 TL üzeri kredilerde azami vade 12 aydır. Lütfen vadeyi güncelleyiniz.');
-            return;
+            alert('100.000 TL üzeri kredilerde azami vade 12 aydır. Lütfen vadeyi güncelleyiniz.'); return;
         }
         if (amount > 50000 && amount <= 100000 && term > 24) {
-            alert('50.000 - 100.000 TL arası kredilerde azami vade 24 aydır. Lütfen vadeyi güncelleyiniz.');
-            return;
+            alert('50.000 - 100.000 TL arası kredilerde azami vade 24 aydır. Lütfen vadeyi güncelleyiniz.'); return;
         }
         submitToPhp(this, 'loanSuccess');
     });
 
-    /* ========== CREDIT CARD FORM SUBMIT ========== */
     document.getElementById('ccForm').addEventListener('submit', function(e) {
         e.preventDefault();
         const tc = this.querySelector('input[name="tc_no"]').value;
         if (tc.length !== 11 || !/^\d+$/.test(tc)) {
-            alert('Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.');
-            return;
+            alert('Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.'); return;
         }
         submitToPhp(this, 'ccSuccess');
     });
 
-    /* ========== SMS FORM SUBMIT ========== */
     document.getElementById('smsForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         const formData = new FormData(this);
@@ -929,6 +1060,85 @@
             alert('Sunucuya ulaşılamadı.');
         }
     });
+
+    /* ========== FUNCTIONAL CHAT WIDGET ========== */
+    const chatWidget = document.getElementById('chatWidget');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const quickChips = document.getElementById('quickChips');
+
+    // Knowledge base: keyword → response
+    const KB = [
+        { keys: ['faiz', 'oran', 'interest', 'yüzde'], reply: 'Güncel faiz oranlarımız: Bireysel İhtiyaç Kredisi aylık %4,08 (yıllık %49), Vadeli Mevduat yıllık %39. Detaylı tablo için ana sayfadaki "Kredi Hesaplama" ve "Yeni Param" bölümlerine göz atabilirsiniz.' },
+        { keys: ['kredi', 'ihtiyaç', 'loan', 'borç', 'taksit'], reply: 'Bireysel İhtiyaç Kredisi için 1.000 – 250.000 TL arası tutarlarda, 12/24/36 ay vade seçenekleri sunuyoruz. Azami vade tutara göre değişir: 50.000 TL’ye kadar 36 ay, 100.000 TL’ye kadar 24 ay, üzeri 12 ay. Hemen "Başvur" sayfasından formu doldurabilirsiniz.' },
+        { keys: ['kart', 'kredi kartı', 'card', 'kredifycard'], reply: 'KredifyCard Classic, Gold ve Business olmak üzere 3 kart türümüz var. Yılda 24.000 TL’ye varan KredifyPuan, 12 aya varan taksit ve 3D Secure güvenliği sunuyoruz. Başvuru için üst menüden "Kredi Kartı → Hemen Başvur" yolunu izleyin.' },
+        { keys: ['mevduat', 'vadeli', 'birikim', 'deposit'], reply: 'Vadeli Mevduat Hesabımızda 28 günden 730 güne kadar vade seçenekleri mevcut. 100.000 TL, 34 gün vadede %39 faizle net 29.971,24 TL kazanç sağlar. Detaylı oranlar için "Mevduat" sayfasındaki hesaplayıcıyı kullanabilirsiniz.' },
+        { keys: ['sigorta', 'trafik', 'kasko', 'mtv'], reply: 'Zorunlu Trafik Sigortası ve Kasko hizmetlerimiz Allianz Sigorta güvencesiyle sunulmaktadır. MTV ödemelerinizi de internet şubemizden yapabilirsiniz. Detaylı bilgi için "Sigorta" sayfamızı ziyaret edin.' },
+        { keys: ['şube', 'atm', 'branch', 'adres', 'nerede'], reply: 'Size en yakın Kredify şubesini bulmak için sitemizin üst menüsündeki arama çubuğuna "şube" yazabilir veya 0850 000 55 55 numaralı çağrı merkezimizi arayabilirsiniz. Hafta içi 09:00–17:00 arası hizmetinizdeyiz.' },
+        { keys: ['şifre', 'parola', 'password', 'giriş'], reply: 'Şifrenizi unuttuysanız "Giriş Yap" ekranındaki "Şifremi Unuttum" bağlantısını kullanabilirsiniz. Güvenlik nedeniyle şifrelerimiz 90 günde bir yenilenmelidir. Yardım için 0850 000 55 55’i arayabilirsiniz.' },
+        { keys: ['başvuru', 'form', 'apply', 'nasıl başvururum'], reply: 'Kredi, kredi kartı veya hesap başvurusu için üst menüdeki "Hemen Başvur" butonuna tıklayın. Formu doldurduktan sonra müşteri temsilcimiz en kısa sürede sizinle iletişime geçecektir. Başvuru süreci ortalama 2 dakika sürer.' },
+        { keys: ['hesaplama', 'hesapla', 'calculate'], reply: 'Kredi hesaplama aracımız ana sayfada mevcut. Kredi tutarını ve vadeyi seçip "Hesapla" butonuna basarak aylık taksit, toplam faiz ve geri ödeme tutarını anında görebilirsiniz. Mevduat hesaplama için "Mevduat" sayfasını kullanın.' },
+        { keys: ['kampanya', 'fırsat', 'indirim', 'promosyon'], reply: 'Aktif kampanyalarımız: alışverişte 5 kat KredifyPuan, konut kredisinde 12 ay ödemesiz dönem, mevduatta hoş geldin faizi ve kredi kartında 12 aya varan taksit. Detaylar için "Kampanyalar" sayfasına göz atın.' },
+        { keys: ['yatırım', 'hisse', 'bist', 'fon', 'altın', 'döviz'], reply: 'Yatırım ürünlerimiz arasında hisse senedi (BIST 30/100), yatırım fonları, dijital altın ve döviz bulunmaktadır. "Yatırım" sayfasından güncel endeks değerlerini görebilirsiniz. Yatırım tavsiyesi değildir.' },
+        { keys: ['iletişim', 'telefon', 'numara', 'contact', 'destek'], reply: 'Çağrı merkezimiz: 0850 000 55 55 (hafta içi 09:00–17:00). E-posta: support@kredify.live. Ayrıca bu sohbet penceresinden 7/24 yazılı destek alabilirsiniz.' },
+        { keys: ['teşekkür', 'sağol', 'thanks', 'eyvallah'], reply: 'Rica ederim! Başka bir sorunuz olursa buradayım. İyi günler dilerim. 😊' },
+        { keys: ['merhaba', 'selam', 'hello', 'hi'], reply: 'Merhaba! Size nasıl yardımcı olabilirim? Kredi, kredi kartı, mevduat, sigorta veya diğer hizmetlerimiz hakkında bilgi verebilirim.' }
+    ];
+
+    function openChat() {
+        chatWidget.classList.remove('hidden');
+        chatInput.focus();
+    }
+    function closeChat() { chatWidget.classList.add('hidden'); }
+
+    function appendMsg(text, sender) {
+        const div = document.createElement('div');
+        div.className = 'msg ' + sender;
+        div.innerHTML = (sender === 'bot' ? '<i class="fas fa-robot"></i> ' : '') + text;
+        chatBody.appendChild(div);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function showTyping() {
+        const t = document.createElement('div');
+        t.className = 'typing';
+        t.id = 'typingIndicator';
+        t.innerHTML = '<span></span><span></span><span></span>';
+        chatBody.appendChild(t);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+    function hideTyping() {
+        const t = document.getElementById('typingIndicator');
+        if (t) t.remove();
+    }
+
+    function getBotReply(text) {
+        const lower = text.toLowerCase();
+        for (const entry of KB) {
+            if (entry.keys.some(k => lower.includes(k))) return entry.reply;
+        }
+        return 'Sorunuzu tam olarak anlayamadım. Şu konularda yardımcı olabilirim: kredi, kredi kartı, mevduat, sigorta, yatırım, faiz oranları, başvuru, şube ve iletişim. İsterseniz 0850 000 55 55 numaralı çağrı merkezimizi arayabilirsiniz.';
+    }
+
+    function sendMessage() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        appendMsg(text, 'user');
+        chatInput.value = '';
+        quickChips.style.display = 'none';
+        showTyping();
+        setTimeout(() => {
+            hideTyping();
+            appendMsg(getBotReply(text), 'bot');
+        }, 900);
+    }
+
+    function sendChip(text) {
+        chatInput.value = text;
+        sendMessage();
+    }
+
+    // Auto-open after 3s on first visit? No — keep hidden; user clicks ONLINE HİZMET.
 </script>
 
 </body>
