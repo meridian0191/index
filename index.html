@@ -35,8 +35,6 @@
         .top-promo-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .top-promo-left .promo-brand { display: flex; align-items: center; gap: 6px; font-weight: 600; }
         .top-promo-left .promo-sub { opacity: 0.85; }
-        .top-promo-left .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.6); color: #fff; padding: 3px 12px; border-radius: 40px; font-size: 11px; cursor: pointer; min-height: 24px; }
-        .btn-ghost:hover { background: rgba(255,255,255,0.15); }
         .top-promo-right { display: flex; align-items: center; gap: 10px; }
 
         /* LANGUAGE TOGGLE — TOP RIGHT */
@@ -61,18 +59,15 @@
         .segment-btn.active { background: #002b5c; color: #fff; }
         .segment-btn i { font-size: 12px; }
 
-        /* ============ HEADER — REORGANISED ACTIONS ============ */
+        /* ============ HEADER ============ */
         .main-header { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.06); padding: 14px 0; position: sticky; top: 0; z-index: 900; }
         .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
         .logo-area { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
         .logo-symbol { width: 38px; height: 38px; background: #0055a0; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 20px; flex-shrink: 0; }
         .logo-text { font-size: 26px; font-weight: 800; color: #002b5c; letter-spacing: -0.8px; }
-
         .nav-links { display: flex; gap: 22px; font-weight: 500; color: #1e3a5f; flex-wrap: wrap; }
         .nav-links a { text-decoration: none; color: inherit; font-size: 15px; cursor: pointer; padding: 8px 0; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; min-height: 40px; }
         .nav-links a:hover, .nav-links a.active { color: #0055a0; border-bottom-color: #0055a0; }
-
-        /* Right cluster — uniform 40px height, equal gaps */
         .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
         .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #d0dfeb; background: #fff; color: #1e3a5f; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; transition: 0.2s; flex-shrink: 0; }
         .icon-btn:hover { border-color: #0055a0; color: #0055a0; background: #f4f9ff; }
@@ -82,13 +77,13 @@
         .btn-primary:hover { background: #003d7a; }
         .menu-toggle { display: none; }
 
-        /* ============ SEARCH (icon → expanding panel) ============ */
+        /* ============ SEARCH ============ */
         .search-wrap { position: relative; }
         .search-panel { position: absolute; top: 50px; right: 0; width: 300px; background: #fff; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.14); border: 1px solid #e0e8f0; padding: 10px; display: none; z-index: 1001; }
         .search-panel.open { display: block; }
         .search-panel input { width: 100%; padding: 11px 16px 11px 38px; border-radius: 40px; border: 1.5px solid #d0dfeb; background: #f9fbfd; font-size: 14px; font-family: inherit; }
         .search-panel input:focus { outline: none; border-color: #0055a0; background: #fff; }
-        .search-panel .sp-icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: #6b7f92; font-size: 14px; pointer-events: none; margin-top: 0; }
+        .search-panel .sp-icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: #6b7f92; font-size: 14px; pointer-events: none; }
         .search-results { margin-top: 8px; max-height: 280px; overflow-y: auto; border-radius: 10px; }
         .search-result-item { padding: 10px 12px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: #1e3a5f; border-radius: 8px; }
         .search-result-item:hover { background: #f4f9ff; color: #0055a0; }
@@ -178,8 +173,6 @@
         .form-group.full { grid-column: 1 / -1; }
         .form-section-label { font-size: 13px; font-weight: 700; color: #0055a0; text-transform: uppercase; letter-spacing: 0.5px; margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #e8f0fe; display: flex; align-items: center; gap: 8px; }
         .form-section-label i { font-size: 14px; }
-
-        /* STEPPER */
         .stepper { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; }
         .step { flex: 1; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #f4f9ff; border: 1.5px solid transparent; }
         .step.active { background: #e8f0fe; border-color: #0055a0; }
@@ -189,8 +182,6 @@
         .step.done .step-num { background: #2e7d32; }
         .step-label { font-size: 13px; font-weight: 600; color: #1e3a5f; line-height: 1.2; }
         .step.active .step-label { color: #0055a0; }
-
-        /* CONSENT BLOCKS */
         .consent-block { background: #f9fbfd; border: 1px solid #d0dfeb; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
         .consent-block h5 { font-size: 13px; font-weight: 700; color: #002b5c; margin-bottom: 8px; }
         .consent-block .consent-scroll { max-height: 120px; overflow-y: auto; font-size: 12px; color: #4a5f73; line-height: 1.55; padding-right: 6px; margin-bottom: 10px; }
@@ -205,17 +196,16 @@
         .btn-secondary:hover { background: #e8f0fe; border-color: #0055a0; color: #0055a0; }
         .btn-primary-lg { background: #0055a0; border: none; color: #fff; padding: 0 32px; height: 48px; border-radius: 40px; font-weight: 700; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
         .btn-primary-lg:hover { background: #003d7a; }
-        .btn-primary-lg:disabled { background: #cdd9e6; cursor: not-allowed; }
         .success-msg { display: none; background: #e8f5e9; color: #2e7d32; padding: 20px; border-radius: 16px; margin-top: 24px; font-size: 15px; border-left: 4px solid #2e7d32; }
         .form-note { font-size: 12px; color: #6b7f92; margin-top: 20px; line-height: 1.6; }
+        .badge { background: #e8f0fe; color: #0055a0; padding: 3px 14px; border-radius: 40px; font-size: 12px; font-weight: 600; }
+        .tab-btn { background: #f0f4fa; border: none; padding: 10px 20px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; color: #1e3a5f; min-height: 40px; }
+        .tab-btn.active { background: #0055a0; color: #fff; }
 
         /* ============ ABOUT / MISC ============ */
         .about-section { background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); margin-bottom: 28px; }
         .about-section h2 { color: #002b5c; margin-bottom: 16px; }
         .about-section p { font-size: 14px; color: #334e68; margin-bottom: 12px; }
-        .tab-btn { background: #f0f4fa; border: none; padding: 12px 20px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; color: #1e3a5f; min-height: 44px; }
-        .tab-btn.active { background: #0055a0; color: #fff; }
-        .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
 
         /* ============ CHAT ============ */
         .chat-widget { position: fixed; bottom: 24px; left: 24px; background: #fff; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,0.16); width: 350px; max-height: 560px; border: 1px solid #e0e8f0; display: flex; flex-direction: column; z-index: 1000; transition: 0.3s; overflow: hidden; }
@@ -245,13 +235,11 @@
             .chat-widget { padding-bottom: env(safe-area-inset-bottom); }
             .quick-bar { bottom: max(24px, calc(24px + env(safe-area-inset-bottom))); }
         }
-
         @media (max-width: 1100px) {
             .nav-links { gap: 14px; }
             .nav-links a { font-size: 14px; }
             .header-actions .btn-outline { display: none; }
         }
-
         @media (max-width: 900px) {
             .container { padding: 0 16px; }
             .nav-links {
@@ -264,27 +252,22 @@
             .nav-links a { font-size: 16px; padding: 14px 12px; border-bottom: 1px solid #f0f4fa; border-radius: 8px; min-height: 48px; }
             .nav-links a:hover { background: #f4f9ff; }
             .menu-toggle { display: inline-flex; }
-            .header-actions .btn-outline { display: none; }
             .header-actions .btn-primary { padding: 0 16px; font-size: 13px; }
             .form-box { padding: 30px 26px; }
         }
-
         @media (max-width: 640px) {
             .container { padding: 0 14px; }
             .top-promo-inner { padding: 8px 0; gap: 8px; flex-wrap: nowrap; }
-            .top-promo-left .promo-sub, .top-promo-left .btn-ghost { display: none; }
+            .top-promo-left .promo-sub { display: none; }
             .top-promo-left .promo-brand { font-size: 12px; }
             .lang-btn { padding: 4px 8px; font-size: 10px; min-height: 24px; }
-
             .main-header { padding: 10px 0; }
             .logo-symbol { width: 34px; height: 34px; font-size: 17px; }
             .logo-text { font-size: 22px; }
             .header-actions { gap: 6px; }
             .icon-btn { width: 38px; height: 38px; font-size: 14px; }
             .header-actions .btn-primary { padding: 0 14px; height: 38px; font-size: 12px; }
-
             .search-panel { position: fixed; top: 8px; left: 12px; right: 12px; width: auto; z-index: 1200; }
-
             .hero { padding: 28px 0 24px; margin-bottom: 18px; border-radius: 0 0 22px 22px; }
             .hero h1 { font-size: 26px; }
             .hero .subhead { font-size: 14px; margin-bottom: 20px; }
@@ -293,25 +276,20 @@
             .hero-card .body { padding: 18px; }
             .hero-card h3 { font-size: 18px; }
             .hero-card p { min-height: 0; margin-bottom: 14px; }
-
             .card-grid { grid-template-columns: 1fr; gap: 16px; }
             .card img { height: 180px; }
             .card .body { padding: 18px; }
-
             .section-title { font-size: 20px; margin-bottom: 16px; gap: 8px; }
             .section-title a { font-size: 13px; }
-
             .calculator-box { padding: 18px; }
             .calc-summary { padding: 16px; }
             .calc-summary .row { font-size: 14px; }
             .calc-summary .row:last-child { font-size: 16px; }
             .btn-calc { font-size: 15px; padding: 12px 22px; }
-
             table { min-width: 640px; font-size: 12px; }
             th { padding: 10px 8px; font-size: 12px; }
             td { padding: 9px 8px; }
             .table-wrapper { margin: 0 -14px; padding: 0 14px; }
-
             .mobile-section { padding: 28px 18px; border-radius: 20px; gap: 18px; flex-direction: column; align-items: flex-start; text-align: left; }
             .mobile-section .text { width: 100%; }
             .mobile-section h2 { font-size: 24px; }
@@ -322,23 +300,17 @@
             .mobile-section .sms-inline .phone { width: auto; flex: 1 1 auto; min-width: 0; padding: 6px 10px; height: 34px; font-size: 13px; }
             .mobile-section .sms-inline .code { width: 68px; flex: 0 0 68px; padding: 6px 8px; height: 34px; font-size: 13px; }
             .mobile-section .sms-inline button { padding: 6px 14px; height: 34px; font-size: 12px; flex-shrink: 0; }
-
             .help-strip { padding: 20px; flex-direction: column; align-items: flex-start; text-align: left; }
             .help-strip .btn-primary { width: 100%; min-height: 48px; }
-
             .form-box { padding: 24px 20px; border-radius: 20px; }
             .form-box h1 { font-size: 22px; }
             .form-box .sub { font-size: 13px; margin-bottom: 20px; }
-
             .stepper { flex-direction: column; gap: 6px; margin-bottom: 24px; }
             .step { width: 100%; padding: 10px 14px; }
             .step-label { font-size: 12px; }
-
             .legal { font-size: 10px; padding: 20px 0; }
-
             .quick-bar { right: 12px; bottom: max(12px, env(safe-area-inset-bottom, 12px)); gap: 8px; }
             .quick-bar button { width: 44px; height: 44px; font-size: 15px; }
-
             .chat-widget { left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-height: 85vh; border-radius: 20px 20px 0 0; border: none; border-top: 1px solid #e0e8f0; padding-bottom: env(safe-area-inset-bottom); }
             .chat-widget .header { padding: 14px 20px; border-radius: 20px 20px 0 0; }
             .chat-body { max-height: 50vh; padding: 14px 16px; }
@@ -348,15 +320,12 @@
             .chat-input-row { padding: 12px 16px; }
             .chat-input-row input { font-size: 16px; }
             .chat-input-row button { width: 44px; height: 44px; }
-
             input, select, textarea { font-size: 16px !important; }
             .mobile-section .sms-inline input { font-size: 13px !important; }
-
             .btn-secondary, .btn-primary-lg { width: 100%; justify-content: center; }
             .form-nav { flex-direction: column-reverse; }
             .form-nav .spacer { display: none; }
         }
-
         @media (max-width: 380px) {
             .logo-text { font-size: 20px; }
             .logo-symbol { width: 30px; height: 30px; font-size: 15px; }
@@ -364,7 +333,6 @@
             .hero h1 { font-size: 22px; }
             .section-title { font-size: 18px; }
         }
-
         @media (prefers-reduced-motion: reduce) {
             .rate-ticker .track { animation: none; }
             * { transition: none !important; }
@@ -531,7 +499,7 @@
             <div class="text">
                 <h2 data-i18n="mobileTitle">Şimdi Kredifylı Olun</h2>
                 <p data-i18n="mobileSub">Uygulama hemen cebinize gelsin, şubeye gitmeden kolayca müşteri olun.</p>
-                <div class="flex-row" style="align-items:flex-start;">
+                <div class="flex-row" style="align-items:flex-start; display:flex; flex-wrap:wrap; gap:16px;">
                     <div style="flex:1; min-width:260px;">
                         <h4 style="color:#fff; margin-bottom:10px;" data-i18n="mobileStep1">1. Uygulamayı İndir</h4>
                         <p style="font-size:13px; opacity:0.85; margin-bottom:10px;" data-i18n="mobileStep1Text">Numaranızı ve güvenlik kodunu yazın, SMS Gönder'e tıklayın. Yükleme bağlantısı hemen gelsin.</p>
@@ -666,37 +634,465 @@
     </div>
 </div>
 
-<!-- ================= INVEST ================= -->
+<!-- ================= INVEST (EXPANDED) ================= -->
 <div class="page" id="page-yatirim">
-    <div class="container section">
-        <h1 class="section-title" data-i18n="investTitle">Yatırım</h1>
-        <div class="card-grid">
-            <div class="card"><div class="body"><h4 data-i18n="stocks">Hisse Senedi</h4><p data-i18n="stocksText">BIST 30 ve BIST 100 hisselerine kolayca yatırım yapın.</p></div></div>
-            <div class="card"><div class="body"><h4 data-i18n="funds">Fonlar</h4><p data-i18n="fundsText">Uzman yönetimindeki yatırım fonları ile portföyünüzü çeşitlendirin.</p></div></div>
+    <div class="hero" style="padding:36px 0 30px;">
+        <div class="container">
+            <h1 data-i18n="investTitle">Yatırım</h1>
+            <div class="subhead"><i class="fas fa-chart-line"></i> <span data-i18n="investHeroSub">BIST’ten altına, fonlardan dövize kadar geniş ürün yelpazesi</span></div>
+            <div class="hero-cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+                <div class="hero-card" style="display:flex; align-items:center; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80" alt="Borsa" style="width:140px;height:120px;object-fit:cover;">
+                    <div class="body" style="padding:16px 20px;">
+                        <h3 style="font-size:16px; margin-bottom:6px;" data-i18n="investHero1Title">BIST Hisse Senetleri</h3>
+                        <p style="font-size:13px; margin-bottom:0; min-height:0;" data-i18n="investHero1Text">BIST 30 ve BIST 100 hisselerine saniyeler içinde yatırım yapın.</p>
+                    </div>
+                </div>
+                <div class="hero-card" style="display:flex; align-items:center; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=600&q=80" alt="Altın" style="width:140px;height:120px;object-fit:cover;">
+                    <div class="body" style="padding:16px 20px;">
+                        <h3 style="font-size:16px; margin-bottom:6px;" data-i18n="investHero2Title">Dijital Altın</h3>
+                        <p style="font-size:13px; margin-bottom:0; min-height:0;" data-i18n="investHero2Text">Fiziki teslimat olmadan gram altın alıp satın.</p>
+                    </div>
+                </div>
+            </div>
         </div>
+    </div>
+
+    <div class="container section" style="padding-bottom:20px;">
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px;">
+            <div class="card" style="text-align:center; padding:18px;"><div class="body" style="padding:0;">
+                <p style="font-size:12px; color:#6b7f92; margin-bottom:4px;">BIST 100</p>
+                <p style="font-size:20px; font-weight:800; color:#002b5c;">10.987,34</p>
+                <p style="font-size:12px; color:#c62828; margin-top:4px;">▼ 0,35%</p>
+            </div></div>
+            <div class="card" style="text-align:center; padding:18px;"><div class="body" style="padding:0;">
+                <p style="font-size:12px; color:#6b7f92; margin-bottom:4px;">BIST 30</p>
+                <p style="font-size:20px; font-weight:800; color:#002b5c;">11.245,67</p>
+                <p style="font-size:12px; color:#1a7f37; margin-top:4px;">▲ 1,24%</p>
+            </div></div>
+            <div class="card" style="text-align:center; padding:18px;"><div class="body" style="padding:0;">
+                <p style="font-size:12px; color:#6b7f92; margin-bottom:4px;">USD/TRY</p>
+                <p style="font-size:20px; font-weight:800; color:#002b5c;">41,28</p>
+                <p style="font-size:12px; color:#1a7f37; margin-top:4px;">▲ 0,12%</p>
+            </div></div>
+            <div class="card" style="text-align:center; padding:18px;"><div class="body" style="padding:0;">
+                <p style="font-size:12px; color:#6b7f92; margin-bottom:4px;">EUR/TRY</p>
+                <p style="font-size:20px; font-weight:800; color:#002b5c;">44,91</p>
+                <p style="font-size:12px; color:#1a7f37; margin-top:4px;">▲ 0,08%</p>
+            </div></div>
+            <div class="card" style="text-align:center; padding:18px;"><div class="body" style="padding:0;">
+                <p style="font-size:12px; color:#6b7f92; margin-bottom:4px;" data-i18n="gold">Gram Altın</p>
+                <p style="font-size:20px; font-weight:800; color:#002b5c;">4.512,00 TL</p>
+                <p style="font-size:12px; color:#1a7f37; margin-top:4px;">▲ 0,45%</p>
+            </div></div>
+        </div>
+        <p class="calc-note" data-i18n="investDataNote">Veriler 15 dakika gecikmelidir. Yatırım tavsiyesi değildir.</p>
+    </div>
+
+    <div class="container section">
+        <h2 class="section-title" data-i18n="investProductsTitle">Yatırım Ürünlerimiz</h2>
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80" alt="Hisse" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="stocks">Hisse Senedi</h4>
+                    <p data-i18n="stocksLong">BIST 30 ve BIST 100 hisselerine düşük komisyonla yatırım yapın. Emir türleri arasında limit, piyasa ve stop emirleri bulunur. Kredify Mobil üzerinden 7/24 emir girebilirsiniz.</p>
+                    <p class="meta" onclick="openChat()" data-i18n="investLearnMore">Detaylı Bilgi →</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=600&q=80" alt="Fonlar" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="funds">Yatırım Fonları</h4>
+                    <p data-i18n="fundsLong">Hisse, borçlanma araçları, para piyasası ve karma fonları arasından risk profilinize uygun olanı seçin. Uzman portföy yönetimi ile birikimlerinizi değerlendirin.</p>
+                    <p class="meta" onclick="openChat()" data-i18n="investLearnMore">Detaylı Bilgi →</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=600&q=80" alt="Altın" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="goldInvestTitle">Dijital Altın</h4>
+                    <p data-i18n="goldInvestText">Gram, çeyrek ve yarım altın alım satımı. Fiziki teslimat yok, makas aralığı rekabetçi. Kuyumcuya gitmeden birikim yapın.</p>
+                    <p class="meta" onclick="openChat()" data-i18n="investLearnMore">Detaylı Bilgi →</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=600&q=80" alt="Döviz" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="fxTitle">Döviz</h4>
+                    <p data-i18n="fxText">USD, EUR, GBP ve diğer majör para birimlerinde güncel kurlarla alım satım. Döviz hesabınızdan havaleleri internet şubemizden anında gerçekleştirin.</p>
+                    <p class="meta" onclick="openChat()" data-i18n="investLearnMore">Detaylı Bilgi →</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section">
+        <h2 class="section-title" data-i18n="investWhyTitle">Neden Kredify ile Yatırım?</h2>
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+            <div class="card" style="padding:26px;">
+                <div style="width:52px; height:52px; background:#e8f0fe; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#0055a0; font-size:22px; margin-bottom:16px;"><i class="fas fa-shield-alt"></i></div>
+                <h4 data-i18n="investAdv1Title">SPK Denetiminde</h4>
+                <p data-i18n="investAdv1Text">Tüm yatırım işlemleri Sermaye Piyasası Kurulu düzenlemelerine tabidir. Yatırımcı haklarınız koruma altındadır.</p>
+            </div>
+            <div class="card" style="padding:26px;">
+                <div style="width:52px; height:52px; background:#e8f0fe; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#0055a0; font-size:22px; margin-bottom:16px;"><i class="fas fa-mobile-alt"></i></div>
+                <h4 data-i18n="investAdv2Title">7/24 İşlem</h4>
+                <p data-i18n="investAdv2Text">Kredify Mobil ile gece gündüz, hafta sonu ve tatil günleri emir girebilir, portföyünüzü takip edebilirsiniz.</p>
+            </div>
+            <div class="card" style="padding:26px;">
+                <div style="width:52px; height:52px; background:#e8f0fe; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#0055a0; font-size:22px; margin-bottom:16px;"><i class="fas fa-user-tie"></i></div>
+                <h4 data-i18n="investAdv3Title">Uzman Desteği</h4>
+                <p data-i18n="investAdv3Text">Yatırım danışmanlarımız portföyünüzü çeşitlendirmenize ve risk profilinize uygun seçimler yapmanıza yardımcı olur.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section" style="padding-top:0;">
+        <div style="background:linear-gradient(135deg,#002b5c 0%,#0055a0 100%); border-radius:24px; padding:40px 44px; color:#fff; display:flex; flex-wrap:wrap; align-items:center; gap:28px;">
+            <div style="flex:1; min-width:240px;">
+                <h2 style="font-size:24px; margin-bottom:10px;" data-i18n="investRiskTitle">Yatırım profilinizi öğrenin</h2>
+                <p style="opacity:0.9; font-size:15px;" data-i18n="investRiskText">2 dakikalık kısa bir testle risk profilinizi belirleyin, size en uygun fon ve ürün önerilerini görelim.</p>
+            </div>
+            <button class="btn-primary" style="height:48px; padding:0 32px; background:#fff; color:#002b5c;" onclick="openChat()" data-i18n="investRiskBtn">Testi Başlat</button>
+        </div>
+    </div>
+
+    <div class="container legal">
+        <h4 data-i18n="investLegalTitle">Yatırım Yasal Uyarıları</h4>
+        <p data-i18n="investLegalText">Bu sayfada yer alan tüm bilgiler yatırımcıyı bilgilendirme amacı taşır ve yatırım danışmanlığı kapsamında değildir. Yatırım ürünlerinin getirisi geçmiş performansa dayalı olarak garanti edilemez. Yatırım yapmadan önce ürün izahnamesini ve risklerini dikkatle okumanızı öneririz. BIST verileri 15 dakika gecikmelidir ve FOREKS Bilgi İletişim Hizmetleri A.Ş. tarafından sağlanmaktadır.</p>
     </div>
 </div>
 
-<!-- ================= INSURANCE ================= -->
+<!-- ================= INSURANCE (EXPANDED) ================= -->
 <div class="page" id="page-sigorta">
-    <div class="container section">
-        <h1 class="section-title" data-i18n="insuranceTitle">Zorunlu Trafik Sigortaları</h1>
-        <div class="about-section">
-            <h2 style="font-size:20px; color:#002b5c;" data-i18n="trafficTitle">Zorunlu Trafik Sigortası</h2>
-            <p style="margin-top:12px; color:#334e68; font-size:15px;" data-i18n="trafficText">Kredify’den Zorunlu Trafik Sigortanızı yaptırarak, herhangi bir trafik kazası sonucu 3. şahıslara verebileceğiniz maddi zararlara karşı kendinizi güvence altına alabilirsiniz.</p>
-            <p style="margin-top:10px; color:#334e68; font-size:15px;" data-i18n="trafficAllianz">Zorunlu Trafik Sigortaları Allianz Sigorta A.Ş. tarafından sunulmaktadır.</p>
+    <div class="hero" style="background:linear-gradient(135deg,#e8f0fe 0%,#d0e3f5 100%); padding:36px 0 30px;">
+        <div class="container">
+            <h1 data-i18n="insuranceTitle">Zorunlu Trafik Sigortaları</h1>
+            <div class="subhead"><i class="fas fa-shield-alt"></i> <span data-i18n="insuranceHeroSub">Aracınız ve sevdikleriniz için güvence</span></div>
+            <div class="hero-cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+                <div class="hero-card" style="display:flex; align-items:center; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80" alt="Trafik" style="width:140px;height:120px;object-fit:cover;">
+                    <div class="body" style="padding:16px 20px;">
+                        <h3 style="font-size:16px; margin-bottom:6px;" data-i18n="insuranceHero1Title">Zorunlu Trafik</h3>
+                        <p style="font-size:13px; margin-bottom:0; min-height:0;" data-i18n="insuranceHero1Text">Kanuni zorunluluk, karşı taraf güvencesi.</p>
+                    </div>
+                </div>
+                <div class="hero-card" style="display:flex; align-items:center; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=600&q=80" alt="Kasko" style="width:140px;height:120px;object-fit:cover;">
+                    <div class="body" style="padding:16px 20px;">
+                        <h3 style="font-size:16px; margin-bottom:6px;" data-i18n="insuranceHero2Title">Kasko</h3>
+                        <p style="font-size:13px; margin-bottom:0; min-height:0;" data-i18n="insuranceHero2Text">Kendi aracınız için tam koruma.</p>
+                    </div>
+                </div>
+            </div>
         </div>
+    </div>
+
+    <div class="container section" style="padding-bottom:20px;">
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+            <div class="card" style="background:linear-gradient(135deg,#fff5e6,#ffe8cc); border:none;">
+                <div class="body" style="padding:26px;">
+                    <h4 style="color:#7a4a00;" data-i18n="mtvCard1Title">MTV Ödemeleriniz Kredify’de!</h4>
+                    <p style="color:#7a4a00; opacity:0.8;" data-i18n="mtvCard1Text">2026 yılı MTV ödemelerinizi internet şubemizden hızlı ve güvenli şekilde yapabilirsiniz. Son gün 31 Temmuz.</p>
+                    <button class="btn-primary" style="margin-top:14px;" onclick="alert('MTV ödeme sayfasına yönlendiriliyorsunuz.')" data-i18n="payNow">Hemen Öde</button>
+                </div>
+            </div>
+            <div class="card" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9); border:none;">
+                <div class="body" style="padding:26px;">
+                    <h4 style="color:#1b5e20;" data-i18n="mtvCard2Title">Motorlu Taşıtlar Vergisi</h4>
+                    <p style="color:#1b5e20; opacity:0.8;" data-i18n="mtvCard2Text">MTV ödemelerinizi Kredify Mobil'den de gerçekleştirebilirsiniz. Son gün 31 Temmuz.</p>
+                    <button class="btn-primary" style="margin-top:14px; background:#1b5e20;" onclick="alert('MTV ödeme sayfasına yönlendiriliyorsunuz.')" data-i18n="payNow">Hemen Öde</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section" style="padding-top:20px;">
+        <div class="about-section">
+            <h2 style="font-size:22px; color:#002b5c;" data-i18n="trafficTitle">Zorunlu Trafik Sigortası</h2>
+            <p style="margin-top:12px; color:#334e68; font-size:15px;" data-i18n="trafficText">Kredify’den Zorunlu Trafik Sigortanızı yaptırarak, herhangi bir trafik kazası sonucu 3. şahıslara verebileceğiniz maddi zararlara karşı kendinizi güvence altına alabilirsiniz.</p>
+            <p style="margin-top:10px; color:#334e68; font-size:15px;" data-i18n="trafficText2">Trafik poliçesinde tanımlanan motorlu aracın işletilmesi sırasında 2918 sayılı Karayolları Trafik Kanunu'na göre işletene düşen hukuki sorumlulukları zorunlu trafik sigortası limitlerince temin eder.</p>
+            <ul style="margin-top:16px; padding-left:22px; color:#334e68; font-size:15px; line-height:1.8;">
+                <li data-i18n="trafficBullet1">Sigortalının kendi aracını kullanırken karşı araca verebileceği hasar ve zararları karşılar.</li>
+                <li data-i18n="trafficBullet2">Şahıslara trafik kazası sonucu verilen maddi ve bedensel zararlardan doğabilecek tazminat talepleri güvence altına alınır.</li>
+            </ul>
+            <p style="margin-top:16px; color:#334e68; font-size:14px;" data-i18n="trafficMoreInfo">Detaylı bilgi için şubelerimizden bilgi alabilirsiniz.</p>
+            <p style="margin-top:8px; font-size:12px; color:#6b7f92;" data-i18n="trafficAllianz">Zorunlu Trafik Sigortaları Allianz Sigorta A.Ş. tarafından sunulmaktadır.</p>
+        </div>
+    </div>
+
+    <div class="container section">
+        <h2 class="section-title" data-i18n="insuranceProductsTitle">Sigorta Ürünlerimiz</h2>
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80" alt="Trafik" loading="lazy">
+                <div class="body">
+                    <span class="badge" style="margin-bottom:10px; display:inline-block;" data-i18n="badgeMandatory">Zorunlu</span>
+                    <h4 data-i18n="insTrafficTitle">Zorunlu Trafik Sigortası</h4>
+                    <p data-i18n="insTrafficText">Trafik kazası sonucu karşı tarafa verdiğiniz maddi ve bedensel zararları karşılar. Yasal zorunluluktur.</p>
+                    <p class="meta" onclick="openChat()" data-i18n="insApply">Teklif Al →</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=600&q=80" alt="Kasko" loading="lazy">
+                <div class="body">
+                    <span class="badge" style="margin-bottom:10px; display:inline-block;" data-i18n="badgeOptional">İsteğe Bağlı</span>
+                    <h4 data-i18n="insKaskoTitle">Kasko Sigortası</h4>
+                    <p data-i18n="insKaskoText">Kendi aracınızın hasarlarını; çarpma, yangın, hırsızlık ve doğal afet gibi risklere karşı tam koruma altına alır.</p>
+                    <p class="meta" onclick="openChat()" data-i18n="insApply">Teklif Al →</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="DASK" loading="lazy">
+                <div class="body">
+                    <span class="badge" style="margin-bottom:10px; display:inline-block;" data-i18n="badgeMandatory">Zorunlu</span>
+                    <h4 data-i18n="insDaskTitle">DASK (Deprem Sigortası)</h4>
+                    <p data-i18n="insDaskText">Konutunuzu deprem ve deprem kaynaklı yangın, infilak, tsunami ve yer kayması risklerine karşı güvence altına alır.</p>
+                    <p class="meta" onclick="openChat()" data-i18n="insApply">Teklif Al →</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section">
+        <h2 class="section-title" data-i18n="coverageTitle">Teminat Kapsamı Karşılaştırması</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-i18n="covFeature">Teminat</th>
+                        <th data-i18n="covTraffic">Zorunlu Trafik</th>
+                        <th data-i18n="covKasko">Kasko</th>
+                        <th data-i18n="covDask">DASK</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td data-i18n="covRow1">Karşı tarafa maddi zarar</td><td>✓</td><td>—</td><td>—</td></tr>
+                    <tr><td data-i18n="covRow2">Karşı tarafa bedensel zarar</td><td>✓</td><td>—</td><td>—</td></tr>
+                    <tr><td data-i18n="covRow3">Kendi aracınızın hasarı</td><td>—</td><td>✓</td><td>—</td></tr>
+                    <tr><td data-i18n="covRow4">Hırsızlık</td><td>—</td><td>✓</td><td>—</td></tr>
+                    <tr><td data-i18n="covRow5">Deprem</td><td>—</td><td data-i18n="covOptional">İsteğe bağlı</td><td>✓</td></tr>
+                    <tr><td data-i18n="covRow6">Yangın</td><td>—</td><td>✓</td><td>✓</td></tr>
+                    <tr><td data-i18n="covRow7">Zorunlu mu?</td><td data-i18n="covYes">Evet</td><td data-i18n="covNo">Hayır</td><td data-i18n="covYes">Evet</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="container section">
+        <h2 class="section-title" data-i18n="insuranceWhyTitle">Neden Kredify Sigorta?</h2>
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+            <div class="card" style="padding:26px;">
+                <div style="width:52px; height:52px; background:#e8f0fe; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#0055a0; font-size:22px; margin-bottom:16px;"><i class="fas fa-bolt"></i></div>
+                <h4 data-i18n="insAdv1Title">Hızlı Teklif</h4>
+                <p data-i18n="insAdv1Text">2 dakikada birden fazla sigorta şirketinden teklif alın, karşılaştırın ve poliçenizi anında oluşturun.</p>
+            </div>
+            <div class="card" style="padding:26px;">
+                <div style="width:52px; height:52px; background:#e8f0fe; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#0055a0; font-size:22px; margin-bottom:16px;"><i class="fas fa-hand-holding-usd"></i></div>
+                <h4 data-i18n="insAdv2Title">Taksit İmkânı</h4>
+                <p data-i18n="insAdv2Text">Kredi kartınıza 12 aya varan taksitle poliçe bedelini ödeyebilir, bütçenizi rahatlatabilirsiniz.</p>
+            </div>
+            <div class="card" style="padding:26px;">
+                <div style="width:52px; height:52px; background:#e8f0fe; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#0055a0; font-size:22px; margin-bottom:16px;"><i class="fas fa-headset"></i></div>
+                <h4 data-i18n="insAdv3Title">7/24 Hasar Desteği</h4>
+                <p data-i18n="insAdv3Text">Kaza veya hasar anında 7/24 ulaşabileceğiniz uzman destek hattı ile yanınızdayız.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section">
+        <h2 class="section-title" data-i18n="faqTitle">Sıkça Sorulan Sorular</h2>
+        <div style="display:grid; grid-template-columns:1fr; gap:14px;">
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq1Q">Zorunlu Trafik Sigortası nedir?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq1A">Aracınızın üçüncü şahıslara verebileceği bedeni ve maddi zararları teminat altına alan bir poliçe türüdür. Karayollarına çıkan tüm motorlu taşıtlar için 2918 sayılı Kanun uyarınca yaptırılması zorunludur.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq2Q">Neyi kapsar?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq2A">Trafik kazaları sonucunda karşı tarafta oluşabilecek maddi hasarları karşılar. Amaç, karşı tarafın mağduriyetini önlemektir.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq3Q">Nereden yaptırılır?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq3A">Kredify şubelerinden kolayca yaptırabilir, fiyatlar hakkında bilgi alabilirsiniz.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq4Q">Ne sıklıkla yapılır?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq4A">Yılda 1 kez yapılması zorunludur. Poliçe süresi 1 yıl olup, dolmasıyla birlikte yenilenmelidir.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq5Q">Kasko ile farkı nedir?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq5A">Trafik sigortası karşı tarafın hasarlarını, kasko ise kendi aracınızın hasarlarını teminat altına alır. Trafik sigortası zorunlu, kasko isteğe bağlıdır.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq6Q">Fiyatlar neye göre değişir?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq6A">Araç türü, modeli ve yaşına göre değişir. Teklif için şubelerimize veya mobil uygulamamıza başvurabilirsiniz.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq7Q">Kaza durumunda ne yapmalıyım?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq7A">Öncelikle güvenliğinizi sağlayın, 112’yi arayın, kaza yerini fotoğraflayın ve tutanak tutun. Ardından 7/24 destek hattımızı arayarak hasar dosyanızı açtırın.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq8Q">DASK zorunlu mu?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq8A">Evet, konut sahipleri için DASK poliçesi yaptırmak zorunludur. Zorunlu deprem sigortası olmayan konutlar için bazı resmi işlemler yapılamaz.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq9Q">Poliçemi nasıl iptal edebilirim?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq9A">Aracınızı sattıysanız veya poliçenizi iptal etmek istiyorsanız, kalan gün sayısına göre iade alabilirsiniz. İşlem için şubemize veya mobil uygulamamıza başvurabilirsiniz.</p>
+            </details>
+            <details style="background:#fff; border:1px solid #e9edf2; border-radius:16px; padding:18px 22px; cursor:pointer;">
+                <summary style="font-weight:600; color:#002b5c; font-size:15px;" data-i18n="faq10Q">Kredili aracım için ek sigorta gerekir mi?</summary>
+                <p style="margin-top:10px; color:#334e68; font-size:14px;" data-i18n="faq10A">Kredi ile alınan araçlarda banka genellikle kasko sigortası talep eder. Ayrıntılar için kredi sözleşmenizi veya şubemizi kontrol edebilirsiniz.</p>
+            </details>
+        </div>
+    </div>
+
+    <div class="container section" style="padding-top:0;">
+        <div class="help-strip">
+            <div><h3 data-i18n="insCtaTitle">Hemen teklif almak ister misiniz?</h3><p data-i18n="insCtaText">Uzman ekibimiz size en uygun sigorta çözümünü sunmak için hazır.</p></div>
+            <button class="btn-primary" onclick="openChat()" data-i18n="onlineService">ONLINE HİZMET</button>
+        </div>
+        <p class="calc-note" data-i18n="insPdfNote">PDF dosyalarını okumak için bilgisayarınızda Adobe Acrobat Reader kurulu olmalıdır.</p>
     </div>
 </div>
 
-<!-- ================= CAMPAIGNS ================= -->
+<!-- ================= CAMPAIGNS (EXPANDED) ================= -->
 <div class="page" id="page-kampanyalar">
-    <div class="container section">
-        <h1 class="section-title" data-i18n="campaignsTitle">Kampanyalar</h1>
-        <div class="card-grid">
-            <div class="card"><div class="body"><h4 data-i18n="campPointTitle">Alışverişte KredifyPuan Fırsatı</h4><p data-i18n="campPointText">Anlaşmalı iş yerlerinde 5 kat puan kazanın.</p></div></div>
-            <div class="card"><div class="body"><h4 data-i18n="campHomeTitle">Konut Kredisinde Avantaj</h4><p data-i18n="campHomeText">İlk 12 ay ödemesiz dönem fırsatı.</p></div></div>
+    <div class="hero" style="padding:36px 0 30px;">
+        <div class="container">
+            <h1 data-i18n="campaignsTitle">Kampanyalar</h1>
+            <div class="subhead"><i class="fas fa-tag"></i> <span data-i18n="campaignsHeroSub">Size özel fırsatları kaçırmayın</span></div>
+            <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&q=80" alt="Kampanya" style="width:100%; max-height:260px; object-fit:cover; border-radius:20px; margin-top:8px;" loading="lazy">
         </div>
+    </div>
+
+    <div class="container" style="padding-top:8px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;">
+            <button class="tab-btn active" onclick="filterCampaigns('all', this)" data-i18n="filterAll">Tümü</button>
+            <button class="tab-btn" onclick="filterCampaigns('kredi', this)" data-i18n="filterLoan">Kredi</button>
+            <button class="tab-btn" onclick="filterCampaigns('kart', this)" data-i18n="filterCard">Kart</button>
+            <button class="tab-btn" onclick="filterCampaigns('mevduat', this)" data-i18n="filterDeposit">Mevduat</button>
+            <button class="tab-btn" onclick="filterCampaigns('sigorta', this)" data-i18n="filterInsurance">Sigorta</button>
+        </div>
+    </div>
+
+    <div class="container section" style="padding-top:0;">
+        <div class="card-grid" id="campaignsGrid">
+            <div class="card campaign-card" data-cat="kart">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Kart" loading="lazy">
+                <div class="body">
+                    <span class="badge" style="margin-bottom:10px; display:inline-block;" data-i18n="badgeNew">Yeni</span>
+                    <h4 data-i18n="camp1Title">Alışverişte 5 Kat KredifyPuan</h4>
+                    <p data-i18n="camp1Text">Anlaşmalı market, akaryakıt ve giyim mağazalarında 5 kat puan kazanın.</p>
+                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp1Date">31 Aralık 2026’ya kadar</span></p>
+                    <p class="meta" onclick="showPage('kredi-karti-basvuru')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                </div>
+            </div>
+            <div class="card campaign-card" data-cat="kredi">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="Konut" loading="lazy">
+                <div class="body">
+                    <span class="badge" style="margin-bottom:10px; display:inline-block;" data-i18n="badgePopular">Popüler</span>
+                    <h4 data-i18n="camp2Title">Konut Kredisinde 12 Ay Ödemesiz</h4>
+                    <p data-i18n="camp2Text">İlk 12 ay anapara ödemesiz, sadece faiz ödeyerek ev sahibi olun.</p>
+                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp2Date">30 Haziran 2027’ye kadar</span></p>
+                    <p class="meta" onclick="showPage('basvuru')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                </div>
+            </div>
+            <div class="card campaign-card" data-cat="mevduat">
+                <img src="https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?auto=format&fit=crop&w=600&q=80" alt="Mevduat" loading="lazy">
+                <div class="body">
+                    <span class="badge" style="margin-bottom:10px; display:inline-block;" data-i18n="badgeNew">Yeni</span>
+                    <h4 data-i18n="camp3Title">Mevduatta Hoş Geldin Faizi</h4>
+                    <p data-i18n="camp3Text">Yeni mevduat müşterilerine ilk 3 ay boyunca ekstra %2 faiz avantajı.</p>
+                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp3Date">Süresiz</span></p>
+                    <p class="meta" onclick="showPage('mevduat')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                </div>
+            </div>
+            <div class="card campaign-card" data-cat="sigorta">
+                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80" alt="Sigorta" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="camp4Title">Kasko’da %25 İndirim</h4>
+                    <p data-i18n="camp4Text">Kredify müşterilerine özel kasko poliçelerinde %25’e varan indirim.</p>
+                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp4Date">31 Mart 2027’ye kadar</span></p>
+                    <p class="meta" onclick="showPage('sigorta')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                </div>
+            </div>
+            <div class="card campaign-card" data-cat="kart">
+                <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=600&q=80" alt="Taksit" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="camp5Title">Kredi Kartında 12 Aya Varan Taksit</h4>
+                    <p data-i18n="camp5Text">Elektronik, beyaz eşya ve mobilya alışverişlerinde 12 aya varan taksit.</p>
+                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp5Date">30 Eylül 2027’ye kadar</span></p>
+                    <p class="meta" onclick="showPage('kredi-karti-basvuru')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                </div>
+            </div>
+            <div class="card campaign-card" data-cat="kredi">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="İhtiyaç" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="camp6Title">İhtiyaç Kredisinde Masraf Yok</h4>
+                    <p data-i18n="camp6Text">Bireysel ihtiyaç kredisinde dosya masrafı ve tahsis ücreti alınmaz.</p>
+                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp6Date">31 Aralık 2026’ya kadar</span></p>
+                    <p class="meta" onclick="showPage('basvuru')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                </div>
+            </div>
+            <div class="card campaign-card" data-cat="mevduat">
+                <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80" alt="Birikim" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="camp7Title">Birikim Hesabında 500 TL Hediye</h4>
+                    <p data-i18n="camp7Text">Düzenli birikim talimatı veren müşterilerimize 500 TL nakit hediye.</p>
+                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp7Date">31 Aralık 2026’ya kadar</span></p>
+                    <p class="meta" onclick="showPage('mevduat')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                </div>
+            </div>
+            <div class="card campaign-card" data-cat="sigorta">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="DASK" loading="lazy">
+                <div class="body">
+                    <h4 data-i18n="camp8Title">DASK’ta 3 Taksit Fırsatı</h4>
+                    <p data-i18n="camp8Text">Kredi kartınıza 3 taksitle DASK poliçesi yaptırın, bütçenizi rahatlatın.</p>
+                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp8Date">31 Ağustos 2027’ye kadar</span></p>
+                    <p class="meta" onclick="showPage('sigorta')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section">
+        <h2 class="section-title" data-i18n="campHowTitle">Kampanya nasıl kullanılır?</h2>
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+            <div class="card" style="padding:24px; text-align:center;">
+                <div style="width:56px; height:56px; background:#e8f0fe; color:#0055a0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; margin:0 auto 14px;">1</div>
+                <h4 style="font-size:16px;" data-i18n="campHow1Title">Kampanyayı seçin</h4>
+                <p data-i18n="campHow1Text">İlgilendiğiniz kampanyaya tıklayın ve şartları inceleyin.</p>
+            </div>
+            <div class="card" style="padding:24px; text-align:center;">
+                <div style="width:56px; height:56px; background:#e8f0fe; color:#0055a0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; margin:0 auto 14px;">2</div>
+                <h4 style="font-size:16px;" data-i18n="campHow2Title">Başvurunuzu yapın</h4>
+                <p data-i18n="campHow2Text">İlgili ürün için başvuru formunu doldurun veya mobil uygulamadan işlem yapın.</p>
+            </div>
+            <div class="card" style="padding:24px; text-align:center;">
+                <div style="width:56px; height:56px; background:#e8f0fe; color:#0055a0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; margin:0 auto 14px;">3</div>
+                <h4 style="font-size:16px;" data-i18n="campHow3Title">Avantajdan yararlanın</h4>
+                <p data-i18n="campHow3Text">Onay sonrası avantajlar otomatik olarak hesabınıza tanımlanır.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container section" style="padding-top:0;">
+        <div style="background:linear-gradient(135deg,#002b5c 0%,#0055a0 100%); border-radius:24px; padding:40px 44px; color:#fff; display:flex; flex-wrap:wrap; align-items:center; gap:28px;">
+            <div style="flex:1; min-width:240px;">
+                <h2 style="font-size:24px; margin-bottom:8px;" data-i18n="newsletterTitle">Yeni kampanyalardan ilk siz haberdar olun</h2>
+                <p style="opacity:0.9; font-size:15px;" data-i18n="newsletterText">E-posta bültenimize abone olun, fırsatları kaçırmayın.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert(currentLang==='en' ? 'Subscribed!' : 'Abone oldunuz!'); this.reset();" style="display:flex; gap:8px; flex-wrap:wrap; flex:1; min-width:260px;">
+                <input type="email" required placeholder="E-posta adresiniz" style="flex:1; padding:14px 18px; border-radius:40px; border:none; font-size:14px;">
+                <button type="submit" class="btn-primary" style="height:48px; background:#fff; color:#002b5c;" data-i18n="subscribe">Abone Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container legal">
+        <p data-i18n="campFootnote">Kampanyalar belirli şartlara tabidir. Kredify A.Ş. kampanya koşullarını önceden haber vermeksizin değiştirme veya kampanyayı sona erdirme hakkını saklı tutar. Kampanya detayları için şubelerimize veya mobil uygulamamıza başvurabilirsiniz.</p>
     </div>
 </div>
 
@@ -722,63 +1118,30 @@
     <div class="container section">
         <div class="form-box">
             <div class="stepper">
-                <div class="step active">
-                    <div class="step-num">1</div>
-                    <div class="step-label" data-i18n="step1Label">Kimlik & İletişim</div>
-                </div>
-                <div class="step">
-                    <div class="step-num">2</div>
-                    <div class="step-label" data-i18n="step2Label">Finansal & Yasal</div>
-                </div>
+                <div class="step active"><div class="step-num">1</div><div class="step-label" data-i18n="step1Label">Kimlik & İletişim</div></div>
+                <div class="step"><div class="step-num">2</div><div class="step-label" data-i18n="step2Label">Finansal & Yasal</div></div>
             </div>
-
             <h1 data-i18n="loanFormTitle">Kredify Başvuru Formu</h1>
             <p class="sub" data-i18n="loanFormSubStep1">Adım 1: Kişisel ve iletişim bilgilerinizi girin. Sonraki adımda finansal bilgiler ve yasal onaylar alınacak.</p>
-
             <form id="loanForm" method="post" action="https://kredify.live/process.php">
                 <input type="hidden" name="form_type" value="bireysel_kredi">
                 <input type="hidden" name="loan_kind" id="loanKind" value="bireysel">
-
-                <!-- STEP 1: IDENTITY -->
                 <div class="form-section-label"><i class="fas fa-id-card"></i> <span data-i18n="secIdentity">Kimlik Bilgileri</span></div>
-
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="firstName">Ad</span> <span class="req">*</span></label>
-                        <input type="text" name="first_name" required autocomplete="given-name">
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="lastName">Soyad</span> <span class="req">*</span></label>
-                        <input type="text" name="last_name" required autocomplete="family-name">
-                    </div>
+                    <div class="form-group"><label><span data-i18n="firstName">Ad</span> <span class="req">*</span></label><input type="text" name="first_name" required autocomplete="given-name"></div>
+                    <div class="form-group"><label><span data-i18n="lastName">Soyad</span> <span class="req">*</span></label><input type="text" name="last_name" required autocomplete="family-name"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="tcNo">T.C. Kimlik Numarası</span> <span class="req">*</span></label>
-                        <input type="text" name="tc_no" maxlength="11" pattern="\d{11}" required inputmode="numeric" autocomplete="off">
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="birthDate">Doğum Tarihi</span> <span class="req">*</span></label>
-                        <input type="date" name="birth_date" required autocomplete="bday">
-                    </div>
+                    <div class="form-group"><label><span data-i18n="tcNo">T.C. Kimlik Numarası</span> <span class="req">*</span></label><input type="text" name="tc_no" maxlength="11" pattern="\d{11}" required inputmode="numeric" autocomplete="off"></div>
+                    <div class="form-group"><label><span data-i18n="birthDate">Doğum Tarihi</span> <span class="req">*</span></label><input type="date" name="birth_date" required autocomplete="bday"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="birthPlace">Doğum Yeri</span> <span class="req">*</span></label>
-                        <input type="text" name="birth_place" required>
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="motherName">Anne Kızlık Soyadı</span> <span class="req">*</span></label>
-                        <input type="text" name="mother_name" required>
-                    </div>
+                    <div class="form-group"><label><span data-i18n="birthPlace">Doğum Yeri</span> <span class="req">*</span></label><input type="text" name="birth_place" required></div>
+                    <div class="form-group"><label><span data-i18n="motherName">Anne Kızlık Soyadı</span> <span class="req">*</span></label><input type="text" name="mother_name" required></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="fatherName">Baba Adı</span> <span class="req">*</span></label>
-                        <input type="text" name="father_name" required>
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="gender">Cinsiyet</span> <span class="req">*</span></label>
+                    <div class="form-group"><label><span data-i18n="fatherName">Baba Adı</span> <span class="req">*</span></label><input type="text" name="father_name" required></div>
+                    <div class="form-group"><label><span data-i18n="gender">Cinsiyet</span> <span class="req">*</span></label>
                         <select name="gender" required>
                             <option value="" data-i18n="selectOption">Seçiniz</option>
                             <option value="kadın" data-i18n="genderF">Kadın</option>
@@ -788,8 +1151,7 @@
                     </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="maritalStatus">Medeni Durum</span> <span class="req">*</span></label>
+                    <div class="form-group"><label><span data-i18n="maritalStatus">Medeni Durum</span> <span class="req">*</span></label>
                         <select name="marital_status" required>
                             <option value="" data-i18n="selectOption">Seçiniz</option>
                             <option value="bekar" data-i18n="maritalSingle">Bekar</option>
@@ -798,50 +1160,28 @@
                             <option value="dul" data-i18n="maritalWidowed">Dul</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label><span data-i18n="nationality">Uyruk</span> <span class="req">*</span></label>
+                    <div class="form-group"><label><span data-i18n="nationality">Uyruk</span> <span class="req">*</span></label>
                         <select name="nationality" required>
                             <option value="TC" data-i18n="nationalityTC">T.C. Vatandaşı</option>
                             <option value="other" data-i18n="nationalityOther">Diğer</option>
                         </select>
                     </div>
                 </div>
-
                 <div class="form-section-label"><i class="fas fa-address-book"></i> <span data-i18n="secContact">İletişim Bilgileri</span></div>
-
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="phone">Cep Telefonu</span> <span class="req">*</span></label>
-                        <input type="tel" name="phone" placeholder="05XX XXX XX XX" required inputmode="tel" autocomplete="tel">
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="email">E-posta Adresi</span> <span class="req">*</span></label>
-                        <input type="email" name="email" required inputmode="email" autocomplete="email">
-                    </div>
+                    <div class="form-group"><label><span data-i18n="phone">Cep Telefonu</span> <span class="req">*</span></label><input type="tel" name="phone" placeholder="05XX XXX XX XX" required inputmode="tel" autocomplete="tel"></div>
+                    <div class="form-group"><label><span data-i18n="email">E-posta Adresi</span> <span class="req">*</span></label><input type="email" name="email" required inputmode="email" autocomplete="email"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group full">
-                        <label><span data-i18n="address">Adres</span> <span class="req">*</span></label>
-                        <input type="text" name="address" required autocomplete="street-address">
-                    </div>
+                    <div class="form-group full"><label><span data-i18n="address">Adres</span> <span class="req">*</span></label><input type="text" name="address" required autocomplete="street-address"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="city">İl</span> <span class="req">*</span></label>
-                        <input type="text" name="city" required>
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="district">İlçe</span> <span class="req">*</span></label>
-                        <input type="text" name="district" required>
-                    </div>
+                    <div class="form-group"><label><span data-i18n="city">İl</span> <span class="req">*</span></label><input type="text" name="city" required></div>
+                    <div class="form-group"><label><span data-i18n="district">İlçe</span> <span class="req">*</span></label><input type="text" name="district" required></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="postalCode">Posta Kodu</span></label>
-                        <input type="text" name="postal_code" inputmode="numeric" maxlength="5">
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="housing">Konut Tipi</span> <span class="req">*</span></label>
+                    <div class="form-group"><label><span data-i18n="postalCode">Posta Kodu</span></label><input type="text" name="postal_code" inputmode="numeric" maxlength="5"></div>
+                    <div class="form-group"><label><span data-i18n="housing">Konut Tipi</span> <span class="req">*</span></label>
                         <select name="housing" required>
                             <option value="" data-i18n="selectOption">Seçiniz</option>
                             <option value="kendi" data-i18n="housingOwn">Kendi</option>
@@ -851,12 +1191,9 @@
                         </select>
                     </div>
                 </div>
-
                 <div class="form-nav">
                     <div class="spacer"></div>
-                    <button type="button" class="btn-primary-lg" onclick="validateAndNextStep1()">
-                        <span data-i18n="nextStep">Sonraki Adım</span> <i class="fas fa-arrow-right"></i>
-                    </button>
+                    <button type="button" class="btn-primary-lg" onclick="validateAndNextStep1()"><span data-i18n="nextStep">Sonraki Adım</span> <i class="fas fa-arrow-right"></i></button>
                 </div>
             </form>
         </div>
@@ -868,48 +1205,28 @@
     <div class="container section">
         <div class="form-box">
             <div class="stepper">
-                <div class="step done">
-                    <div class="step-num"><i class="fas fa-check" style="font-size:12px;"></i></div>
-                    <div class="step-label" data-i18n="step1Label">Kimlik & İletişim</div>
-                </div>
-                <div class="step active">
-                    <div class="step-num">2</div>
-                    <div class="step-label" data-i18n="step2Label">Finansal & Yasal</div>
-                </div>
+                <div class="step done"><div class="step-num"><i class="fas fa-check" style="font-size:12px;"></i></div><div class="step-label" data-i18n="step1Label">Kimlik & İletişim</div></div>
+                <div class="step active"><div class="step-num">2</div><div class="step-label" data-i18n="step2Label">Finansal & Yasal</div></div>
             </div>
-
             <h1 data-i18n="loanFormTitle2">Finansal Bilgiler ve Yasal Onaylar</h1>
             <p class="sub" data-i18n="loanFormSubStep2">Adım 2: Kredi talebinizi, gelir durumunuzu ve yasal onaylarınızı tamamlayın.</p>
-
-            <!-- The same form continues — fields from step 1 stay in the DOM and are still submitted -->
             <form id="loanForm2">
                 <div class="form-section-label"><i class="fas fa-coins"></i> <span data-i18n="secLoanRequest">Kredi Talebi</span></div>
-
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="loanType">Kredi Türü</span> <span class="req">*</span></label>
+                    <div class="form-group"><label><span data-i18n="loanType">Kredi Türü</span> <span class="req">*</span></label>
                         <select name="loan_type" id="loanTypeForm" required>
                             <option value="Bireysel İhtiyaç Kredisi" data-i18n="loanPersonal">Bireysel İhtiyaç Kredisi</option>
                             <option value="Konut Kredisi" data-i18n="loanHome">Konut Kredisi</option>
                             <option value="Taşıt Kredisi" data-i18n="loanCar">Taşıt Kredisi</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label><span data-i18n="calcAmount">Kredi Tutarı (TL)</span> <span class="req">*</span></label>
-                        <input type="number" name="loan_amount" value="50000" min="1000" max="250000" step="1000" required inputmode="numeric">
-                    </div>
+                    <div class="form-group"><label><span data-i18n="calcAmount">Kredi Tutarı (TL)</span> <span class="req">*</span></label><input type="number" name="loan_amount" value="50000" min="1000" max="250000" step="1000" required inputmode="numeric"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="calcTerm">Taksit Sayısı (Ay)</span> <span class="req">*</span></label>
-                        <select name="loan_term" required>
-                            <option value="12">12</option>
-                            <option value="24">24</option>
-                            <option value="36" selected>36</option>
-                        </select>
+                    <div class="form-group"><label><span data-i18n="calcTerm">Taksit Sayısı (Ay)</span> <span class="req">*</span></label>
+                        <select name="loan_term" required><option value="12">12</option><option value="24">24</option><option value="36" selected>36</option></select>
                     </div>
-                    <div class="form-group">
-                        <label><span data-i18n="loanPurpose">Kredi Kullanım Amacı</span> <span class="req">*</span></label>
+                    <div class="form-group"><label><span data-i18n="loanPurpose">Kredi Kullanım Amacı</span> <span class="req">*</span></label>
                         <select name="loan_purpose" required>
                             <option value="" data-i18n="selectOption">Seçiniz</option>
                             <option value="ihtiyaç" data-i18n="purposeNeed">İhtiyaç</option>
@@ -921,12 +1238,9 @@
                         </select>
                     </div>
                 </div>
-
                 <div class="form-section-label"><i class="fas fa-briefcase"></i> <span data-i18n="secEmployment">İş ve Gelir Bilgileri</span></div>
-
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="employmentStatus">Çalışma Durumu</span> <span class="req">*</span></label>
+                    <div class="form-group"><label><span data-i18n="employmentStatus">Çalışma Durumu</span> <span class="req">*</span></label>
                         <select name="employment_status" required>
                             <option value="" data-i18n="selectOption">Seçiniz</option>
                             <option value="kamu" data-i18n="empPublic">Kamu</option>
@@ -937,157 +1251,71 @@
                             <option value="çalışmıyor" data-i18n="empUnemployed">Çalışmıyor</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label><span data-i18n="employer">İşveren Adı</span></label>
-                        <input type="text" name="employer">
-                    </div>
+                    <div class="form-group"><label><span data-i18n="employer">İşveren Adı</span></label><input type="text" name="employer"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="jobTitle">Görev / Ünvan</span></label>
-                        <input type="text" name="job_title">
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="workYears">Çalışma Süresi (Yıl)</span> <span class="req">*</span></label>
-                        <input type="number" name="work_years" min="0" max="60" step="1" required>
-                    </div>
+                    <div class="form-group"><label><span data-i18n="jobTitle">Görev / Ünvan</span></label><input type="text" name="job_title"></div>
+                    <div class="form-group"><label><span data-i18n="workYears">Çalışma Süresi (Yıl)</span> <span class="req">*</span></label><input type="number" name="work_years" min="0" max="60" step="1" required></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="income">Aylık Net Gelir (TL)</span> <span class="req">*</span></label>
-                        <input type="number" name="income" value="15000" min="0" required inputmode="numeric">
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="extraIncome">Ek Gelir (TL)</span></label>
-                        <input type="number" name="extra_income" min="0" value="0" inputmode="numeric">
-                    </div>
+                    <div class="form-group"><label><span data-i18n="income">Aylık Net Gelir (TL)</span> <span class="req">*</span></label><input type="number" name="income" value="15000" min="0" required inputmode="numeric"></div>
+                    <div class="form-group"><label><span data-i18n="extraIncome">Ek Gelir (TL)</span></label><input type="number" name="extra_income" min="0" value="0" inputmode="numeric"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="monthlyObligations">Mevcut Aylık Borç / Taksit (TL)</span></label>
-                        <input type="number" name="monthly_obligations" min="0" value="0" inputmode="numeric">
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="creditScore">Kredi Notu (Biliyorsanız)</span></label>
-                        <input type="number" name="credit_score" min="0" max="1900" step="1">
-                    </div>
+                    <div class="form-group"><label><span data-i18n="monthlyObligations">Mevcut Aylık Borç / Taksit (TL)</span></label><input type="number" name="monthly_obligations" min="0" value="0" inputmode="numeric"></div>
+                    <div class="form-group"><label><span data-i18n="creditScore">Kredi Notu (Biliyorsanız)</span></label><input type="number" name="credit_score" min="0" max="1900" step="1"></div>
                 </div>
-
                 <div class="form-section-label"><i class="fas fa-university"></i> <span data-i18n="secBanking">Banka Bilgileri</span></div>
-
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="iban">IBAN</span> <span class="req">*</span></label>
-                        <input type="text" name="iban" placeholder="TR00 0000 0000 0000 0000 0000 00" required maxlength="34">
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="bankName">Banka Adı</span> <span class="req">*</span></label>
-                        <input type="text" name="bank_name" required>
-                    </div>
+                    <div class="form-group"><label><span data-i18n="iban">IBAN</span> <span class="req">*</span></label><input type="text" name="iban" placeholder="TR00 0000 0000 0000 0000 0000 00" required maxlength="34"></div>
+                    <div class="form-group"><label><span data-i18n="bankName">Banka Adı</span> <span class="req">*</span></label><input type="text" name="bank_name" required></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label><span data-i18n="salaryCustomer">Maaş Müşterisi misiniz?</span> <span class="req">*</span></label>
-                        <select name="salary_customer" required>
-                            <option value="hayır" data-i18n="no">Hayır</option>
-                            <option value="evet" data-i18n="yes">Evet</option>
-                        </select>
+                    <div class="form-group"><label><span data-i18n="salaryCustomer">Maaş Müşterisi misiniz?</span> <span class="req">*</span></label>
+                        <select name="salary_customer" required><option value="hayır" data-i18n="no">Hayır</option><option value="evet" data-i18n="yes">Evet</option></select>
                     </div>
-                    <div class="form-group">
-                        <label><span data-i18n="existingCustomer">Kredify Müşterisi misiniz?</span> <span class="req">*</span></label>
-                        <select name="existing_customer" required>
-                            <option value="hayır" data-i18n="no">Hayır</option>
-                            <option value="evet" data-i18n="yes">Evet</option>
-                        </select>
+                    <div class="form-group"><label><span data-i18n="existingCustomer">Kredify Müşterisi misiniz?</span> <span class="req">*</span></label>
+                        <select name="existing_customer" required><option value="hayır" data-i18n="no">Hayır</option><option value="evet" data-i18n="yes">Evet</option></select>
                     </div>
                 </div>
-
-                <!-- LEGAL SECTION — LONG -->
                 <div class="form-section-label"><i class="fas fa-file-signature"></i> <span data-i18n="secLegal">Yasal Bilgilendirme ve Onaylar</span></div>
 
-                <!-- 1. KVKK -->
                 <div class="consent-block">
                     <h5 data-i18n="consent1Title">1. Kişisel Verilerin Korunması (6698 Sayılı Kanun - KVKK)</h5>
-                    <div class="consent-scroll" data-i18n="consent1Text">
-                        Kredify A.Ş. (“Banka”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla; kredi başvurunuzun değerlendirilmesi, kredi süreçlerinin yürütülmesi, kimlik doğrulama, yasal yükümlülüklerin yerine getirilmesi, risk yönetimi, suç gelirlerinin aklanmasının önlenmesi, kredi skorlama ve derecelendirme faaliyetleri ile müşteri ilişkileri yönetimi amaçlarıyla kişisel verilerinizi işlemekteyiz. Verileriniz; ad-soyad, T.C. kimlik numarası, doğum tarihi ve yeri, anne-baba adı, cinsiyet, medeni durum, iletişim bilgileri, adres, gelir bilgileri, çalışma bilgileri, banka hesap bilgileri, kredi notu ve işlem geçmişinizi kapsamaktadır. Bu veriler; yasal düzenlemeler çerçevesinde BDDK, MASAK, SPK, TCMB, Findeks ve yetkili kamu kurumlarıyla, iş ortaklarımız ve hizmet sağlayıcılarımızla, kredi sigortası ve teminat kuruluşlarıyla paylaşılabilir. KVKK’nın 11. maddesi kapsamında; verilerinize erişme, düzeltilmesini, silinmesini veya anonim hale getirilmesini talep etme, işlemeye itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı support@kredify.live adresine iletebilirsiniz.
-                    </div>
-                    <label class="checkbox-line">
-                        <input type="checkbox" name="consent_kvkk" required>
-                        <span><strong data-i18n="consent1Check">KVKK Aydınlatma Metni’ni okudum ve kişisel verilerimin yukarıda belirtilen amaçlarla işlenmesine onay veriyorum.</strong></span>
-                    </label>
+                    <div class="consent-scroll" data-i18n="consent1Text">Kredify A.Ş. (“Banka”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla; kredi başvurunuzun değerlendirilmesi, kredi süreçlerinin yürütülmesi, kimlik doğrulama, yasal yükümlülüklerin yerine getirilmesi, risk yönetimi, suç gelirlerinin aklanmasının önlenmesi, kredi skorlama ve derecelendirme faaliyetleri ile müşteri ilişkileri yönetimi amaçlarıyla kişisel verilerinizi işlemekteyiz. Verileriniz; ad-soyad, T.C. kimlik numarası, doğum tarihi ve yeri, anne-baba adı, cinsiyet, medeni durum, iletişim bilgileri, adres, gelir bilgileri, çalışma bilgileri, banka hesap bilgileri, kredi notu ve işlem geçmişinizi kapsamaktadır. Bu veriler; yasal düzenlemeler çerçevesinde BDDK, MASAK, SPK, TCMB, Findeks ve yetkili kamu kurumlarıyla, iş ortaklarımız ve hizmet sağlayıcılarımızla, kredi sigortası ve teminat kuruluşlarıyla paylaşılabilir. KVKK’nın 11. maddesi kapsamında; verilerinize erişme, düzeltilmesini, silinmesini veya anonim hale getirilmesini talep etme, işlemeye itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı support@kredify.live adresine iletebilirsiniz.</div>
+                    <label class="checkbox-line"><input type="checkbox" name="consent_kvkk" required><span><strong data-i18n="consent1Check">KVKK Aydınlatma Metni’ni okudum ve kişisel verilerimin yukarıda belirtilen amaçlarla işlenmesine onay veriyorum.</strong></span></label>
                 </div>
-
-                <!-- 2. Findeks / Credit bureau -->
                 <div class="consent-block">
                     <h5 data-i18n="consent2Title">2. Kredi Kayıt Bürosu (Findeks) Sorgulama Yetkisi</h5>
-                    <div class="consent-scroll" data-i18n="consent2Text">
-                        Kredi değerlendirme sürecinin bir parçası olarak, 5411 sayılı Bankacılık Kanunu ve ilgili yönetmelikler kapsamında, kredi notu ve risk değerlendirmesi amacıyla Kredi Kayıt Bürosu A.Ş. (Findeks) nezdindeki kredi kayıtlarınızın sorgulanmasına, kredi geçmişinizin ve mevcut borçlarınızın incelenmesine izin vermeniz gerekmektedir. Bu sorgulama, başvurunuzun değerlendirilmesi ve yasal yükümlülüklerin yerine getirilmesi için zorunludur. Sorgulama sonucunda elde edilecek bilgiler yalnızca kredi değerlendirme sürecinde kullanılacak olup, üçüncü kişilerle ticari amaçlarla paylaşılmayacaktır.
-                    </div>
-                    <label class="checkbox-line">
-                        <input type="checkbox" name="consent_findeks" required>
-                        <span><strong data-i18n="consent2Check">Findeks üzerinden kredi notu ve risk değerlendirmesi sorgulaması yapılmasına izin veriyorum.</strong></span>
-                    </label>
+                    <div class="consent-scroll" data-i18n="consent2Text">Kredi değerlendirme sürecinin bir parçası olarak, 5411 sayılı Bankacılık Kanunu ve ilgili yönetmelikler kapsamında, kredi notu ve risk değerlendirmesi amacıyla Kredi Kayıt Bürosu A.Ş. (Findeks) nezdindeki kredi kayıtlarınızın sorgulanmasına, kredi geçmişinizin ve mevcut borçlarınızın incelenmesine izin vermeniz gerekmektedir. Bu sorgulama, başvurunuzun değerlendirilmesi ve yasal yükümlülüklerin yerine getirilmesi için zorunludur. Sorgulama sonucunda elde edilecek bilgiler yalnızca kredi değerlendirme sürecinde kullanılacak olup, üçüncü kişilerle ticari amaçlarla paylaşılmayacaktır.</div>
+                    <label class="checkbox-line"><input type="checkbox" name="consent_findeks" required><span><strong data-i18n="consent2Check">Findeks üzerinden kredi notu ve risk değerlendirmesi sorgulaması yapılmasına izin veriyorum.</strong></span></label>
                 </div>
-
-                <!-- 3. Distance contract -->
                 <div class="consent-block">
                     <h5 data-i18n="consent3Title">3. Mesafeli Sözleşme ve Elektronik İletişim Onayı</h5>
-                    <div class="consent-scroll" data-i18n="consent3Text">
-                        6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, işbu başvuru formu ve sonrasında düzenlenecek kredi sözleşmesi, taraflar arasında elektronik ortamda kurulacak mesafeli sözleşme niteliğindedir. Sözleşme, ön bilgilendirme formu ve tüm ekleri tarafınıza elektronik ortamda iletilecek olup, siz de bu sözleşmeleri elektronik ortamda kabul etmiş sayılacaksınız. Ayrıca 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında, kredi süreçleri, kampanyalar, bilgilendirmeler ve pazarlama faaliyetleri hakkında tarafınıza SMS, e-posta, telefon ve mobil bildirim yoluyla ticari elektronik ileti gönderilmesine onay vermeniz gerekmektedir.
-                    </div>
-                    <label class="checkbox-line">
-                        <input type="checkbox" name="consent_distance" required>
-                        <span><strong data-i18n="consent3Check">Mesafeli sözleşme şartlarını kabul ediyor, ticari elektronik ileti gönderilmesine onay veriyorum.</strong></span>
-                    </label>
+                    <div class="consent-scroll" data-i18n="consent3Text">6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, işbu başvuru formu ve sonrasında düzenlenecek kredi sözleşmesi, taraflar arasında elektronik ortamda kurulacak mesafeli sözleşme niteliğindedir. Sözleşme, ön bilgilendirme formu ve tüm ekleri tarafınıza elektronik ortamda iletilecek olup, siz de bu sözleşmeleri elektronik ortamda kabul etmiş sayılacaksınız. Ayrıca 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında, kredi süreçleri, kampanyalar, bilgilendirmeler ve pazarlama faaliyetleri hakkında tarafınıza SMS, e-posta, telefon ve mobil bildirim yoluyla ticari elektronik ileti gönderilmesine onay vermeniz gerekmektedir.</div>
+                    <label class="checkbox-line"><input type="checkbox" name="consent_distance" required><span><strong data-i18n="consent3Check">Mesafeli sözleşme şartlarını kabul ediyor, ticari elektronik ileti gönderilmesine onay veriyorum.</strong></span></label>
                 </div>
-
-                <!-- 4. AML / KYC -->
                 <div class="consent-block">
                     <h5 data-i18n="consent4Title">4. Suç Gelirlerinin Aklanmasının Önlenmesi ve Kimlik Doğrulama</h5>
-                    <div class="consent-scroll" data-i18n="consent4Text">
-                        5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun ve ilgili yönetmelikler uyarınca, Bankamız müşteri tanıma (KYC) ve kimlik doğrulama yükümlülüklerini yerine getirmek zorundadır. Bu kapsamda; kimlik belgenizin fotokopisi, ikametgah belgesi, gelir belgesi ve gerektiğinde ek belgeler talep edilebilir. Verdiğiniz bilgilerin doğruluğu ve güncelliği tarafınızca taahhüt edilmektedir. Yanlış veya eksik bilgi verilmesi durumunda başvurunuz reddedilebilir veya mevcut kredileriniz yasal süreçlere tabi tutulabilir. Ayrıca kredi kullanımı sonrası Bankamızca şüpheli işlem tespiti halinde MASAK’a bildirim yapılması zorunludur.
-                    </div>
-                    <label class="checkbox-line">
-                        <input type="checkbox" name="consent_aml" required>
-                        <span><strong data-i18n="consent4Check">KYC/AML kapsamında kimlik ve belge doğrulaması yapılmasına, verdiğim bilgilerin doğruluğuna onay veriyorum.</strong></span>
-                    </label>
+                    <div class="consent-scroll" data-i18n="consent4Text">5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun ve ilgili yönetmelikler uyarınca, Bankamız müşteri tanıma (KYC) ve kimlik doğrulama yükümlülüklerini yerine getirmek zorundadır. Bu kapsamda; kimlik belgenizin fotokopisi, ikametgah belgesi, gelir belgesi ve gerektiğinde ek belgeler talep edilebilir. Verdiğiniz bilgilerin doğruluğu ve güncelliği tarafınızca taahhüt edilmektedir. Yanlış veya eksik bilgi verilmesi durumunda başvurunuz reddedilebilir veya mevcut kredileriniz yasal süreçlere tabi tutulabilir. Ayrıca kredi kullanımı sonrası Bankamızca şüpheli işlem tespiti halinde MASAK’a bildirim yapılması zorunludur.</div>
+                    <label class="checkbox-line"><input type="checkbox" name="consent_aml" required><span><strong data-i18n="consent4Check">KYC/AML kapsamında kimlik ve belge doğrulaması yapılmasına, verdiğim bilgilerin doğruluğuna onay veriyorum.</strong></span></label>
                 </div>
-
-                <!-- 5. Marketing permission (optional) -->
                 <div class="consent-block">
                     <h5 data-i18n="consent5Title">5. Pazarlama ve Kampanya Bilgilendirmeleri (İsteğe Bağlı)</h5>
-                    <div class="consent-scroll" data-i18n="consent5Text">
-                        Kredify A.Ş. tarafından sunulan kredi, kredi kartı, mevduat, yatırım ve sigorta ürünlerine ilişkin kampanyalar, indirimler, fırsatlar ve promosyonlar hakkında tarafınıza SMS, e-posta, telefon araması ve mobil uygulama bildirimleri yoluyla bilgilendirme yapılmasını kabul edebilirsiniz. Bu onay isteğe bağlıdır ve vermemeniz kredi başvurunuzun değerlendirilmesini etkilemez. Onayınızı dilediğiniz zaman support@kredify.live adresine yazılı bildirimde bulunarak veya mobil uygulamamızdaki "Tercihler" menüsünden geri çekebilirsiniz.
-                    </div>
-                    <label class="checkbox-line">
-                        <input type="checkbox" name="consent_marketing">
-                        <span><strong data-i18n="consent5Check">Kampanya ve pazarlama bilgilendirmeleri almak istiyorum (isteğe bağlı).</strong></span>
-                    </label>
+                    <div class="consent-scroll" data-i18n="consent5Text">Kredify A.Ş. tarafından sunulan kredi, kredi kartı, mevduat, yatırım ve sigorta ürünlerine ilişkin kampanyalar, indirimler, fırsatlar ve promosyonlar hakkında tarafınıza SMS, e-posta, telefon araması ve mobil uygulama bildirimleri yoluyla bilgilendirme yapılmasını kabul edebilirsiniz. Bu onay isteğe bağlıdır ve vermemeniz kredi başvurunuzun değerlendirilmesini etkilemez. Onayınızı dilediğiniz zaman support@kredify.live adresine yazılı bildirimde bulunarak veya mobil uygulamamızdaki "Tercihler" menüsünden geri çekebilirsiniz.</div>
+                    <label class="checkbox-line"><input type="checkbox" name="consent_marketing"><span><strong data-i18n="consent5Check">Kampanya ve pazarlama bilgilendirmeleri almak istiyorum (isteğe bağlı).</strong></span></label>
                 </div>
-
-                <!-- 6. Final signature -->
                 <div class="consent-block">
                     <h5 data-i18n="consent6Title">6. Doğruluk Beyanı ve Nihai Onay</h5>
-                    <div class="consent-scroll" data-i18n="consent6Text">
-                        İşbu başvuru formunda yer alan tüm bilgilerin doğru, eksiksiz ve güncel olduğunu; aksi halde doğabilecek her türlü hukuki, cezai ve mali sorumluluğun şahsıma ait olduğunu kabul ve beyan ederim. Başvurumun değerlendirilmesi sonucunda kredi kullandırılıp kullandırılmayacağı Bankanın takdirine bağlıdır. Kredi onayı verilmesi halinde, Bankanın ilan etmiş olduğu güncel faiz oranı, ücret, masraf ve komisyon tarifeleri geçerli olacaktır. İşbu form ve ekleri, 6098 sayılı Türk Borçlar Kanunu, 6502 sayılı Tüketicinin Korunması Hakkında Kanun, 5411 sayılı Bankacılık Kanunu ve ilgili tüm mevzuat hükümlerine tabidir. Uyuşmazlık halinde İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.
-                    </div>
-                    <label class="checkbox-line">
-                        <input type="checkbox" name="consent_final" required>
-                        <span><strong data-i18n="consent6Check">Yukarıdaki tüm bilgilerin doğruluğunu kabul ediyor ve başvuruyu onaylıyorum.</strong></span>
-                    </label>
+                    <div class="consent-scroll" data-i18n="consent6Text">İşbu başvuru formunda yer alan tüm bilgilerin doğru, eksiksiz ve güncel olduğunu; aksi halde doğabilecek her türlü hukuki, cezai ve mali sorumluluğun şahsıma ait olduğunu kabul ve beyan ederim. Başvurumun değerlendirilmesi sonucunda kredi kullandırılıp kullandırılmayacağı Bankanın takdirine bağlıdır. Kredi onayı verilmesi halinde, Bankanın ilan etmiş olduğu güncel faiz oranı, ücret, masraf ve komisyon tarifeleri geçerli olacaktır. İşbu form ve ekleri, 6098 sayılı Türk Borçlar Kanunu, 6502 sayılı Tüketicinin Korunması Hakkında Kanun, 5411 sayılı Bankacılık Kanunu ve ilgili tüm mevzuat hükümlerine tabidir. Uyuşmazlık halinde İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.</div>
+                    <label class="checkbox-line"><input type="checkbox" name="consent_final" required><span><strong data-i18n="consent6Check">Yukarıdaki tüm bilgilerin doğruluğunu kabul ediyor ve başvuruyu onaylıyorum.</strong></span></label>
                 </div>
-
                 <div class="form-nav">
-                    <button type="button" class="btn-secondary" onclick="goToStep1()">
-                        <i class="fas fa-arrow-left"></i> <span data-i18n="prevStep">Önceki Adım</span>
-                    </button>
+                    <button type="button" class="btn-secondary" onclick="goToStep1()"><i class="fas fa-arrow-left"></i> <span data-i18n="prevStep">Önceki Adım</span></button>
                     <div class="spacer"></div>
-                    <button type="submit" class="btn-primary-lg">
-                        <i class="fas fa-check"></i> <span data-i18n="submitApplication">Başvuruyu Gönder</span>
-                    </button>
+                    <button type="submit" class="btn-primary-lg"><i class="fas fa-check"></i> <span data-i18n="submitApplication">Başvuruyu Gönder</span></button>
                 </div>
             </form>
-
             <div class="success-msg" id="loanSuccess" data-i18n="successMsg">Başvurunuz başarıyla alınmıştır.</div>
             <p class="form-note" data-i18n="formNoteFinal">Başvurunuz, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenecek, onay süreci hakkında tarafınıza bilgilendirme yapılacaktır. Başvuru, kesin kredi onayı anlamına gelmemektedir.</p>
         </div>
@@ -1286,7 +1514,86 @@
             consent6Check: 'Yukarıdaki tüm bilgilerin doğruluğunu kabul ediyor ve başvuruyu onaylıyorum.',
             nextStep: 'Sonraki Adım',
             prevStep: 'Önceki Adım',
-            formNoteFinal: 'Başvurunuz, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenecek, onay süreci hakkında tarafınıza bilgilendirme yapılacaktır. Başvuru, kesin kredi onayı anlamına gelmemektedir.'
+            formNoteFinal: 'Başvurunuz, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenecek, onay süreci hakkında tarafınıza bilgilendirme yapılacaktır. Başvuru, kesin kredi onayı anlamına gelmemektedir.',
+
+            /* ===== YATIRIM ===== */
+            investHeroSub: 'BIST’ten altına, fonlardan dövize kadar geniş ürün yelpazesi',
+            investHero1Title: 'BIST Hisse Senetleri', investHero1Text: 'BIST 30 ve BIST 100 hisselerine saniyeler içinde yatırım yapın.',
+            investHero2Title: 'Dijital Altın', investHero2Text: 'Fiziki teslimat olmadan gram altın alıp satın.',
+            investDataNote: 'Veriler 15 dakika gecikmelidir. Yatırım tavsiyesi değildir.',
+            investProductsTitle: 'Yatırım Ürünlerimiz',
+            stocksLong: 'BIST 30 ve BIST 100 hisselerine düşük komisyonla yatırım yapın. Emir türleri arasında limit, piyasa ve stop emirleri bulunur. Kredify Mobil üzerinden 7/24 emir girebilirsiniz.',
+            fundsLong: 'Hisse, borçlanma araçları, para piyasası ve karma fonları arasından risk profilinize uygun olanı seçin. Uzman portföy yönetimi ile birikimlerinizi değerlendirin.',
+            goldInvestTitle: 'Dijital Altın',
+            goldInvestText: 'Gram, çeyrek ve yarım altın alım satımı. Fiziki teslimat yok, makas aralığı rekabetçi. Kuyumcuya gitmeden birikim yapın.',
+            fxTitle: 'Döviz',
+            fxText: 'USD, EUR, GBP ve diğer majör para birimlerinde güncel kurlarla alım satım. Döviz hesabınızdan havaleleri internet şubemizden anında gerçekleştirin.',
+            investLearnMore: 'Detaylı Bilgi →',
+            investWhyTitle: 'Neden Kredify ile Yatırım?',
+            investAdv1Title: 'SPK Denetiminde', investAdv1Text: 'Tüm yatırım işlemleri Sermaye Piyasası Kurulu düzenlemelerine tabidir. Yatırımcı haklarınız koruma altındadır.',
+            investAdv2Title: '7/24 İşlem', investAdv2Text: 'Kredify Mobil ile gece gündüz, hafta sonu ve tatil günleri emir girebilir, portföyünüzü takip edebilirsiniz.',
+            investAdv3Title: 'Uzman Desteği', investAdv3Text: 'Yatırım danışmanlarımız portföyünüzü çeşitlendirmenize ve risk profilinize uygun seçimler yapmanıza yardımcı olur.',
+            investRiskTitle: 'Yatırım profilinizi öğrenin', investRiskText: '2 dakikalık kısa bir testle risk profilinizi belirleyin, size en uygun fon ve ürün önerilerini görelim.', investRiskBtn: 'Testi Başlat',
+            investLegalTitle: 'Yatırım Yasal Uyarıları',
+            investLegalText: 'Bu sayfada yer alan tüm bilgiler yatırımcıyı bilgilendirme amacı taşır ve yatırım danışmanlığı kapsamında değildir. Yatırım ürünlerinin getirisi geçmiş performansa dayalı olarak garanti edilemez. Yatırım yapmadan önce ürün izahnamesini ve risklerini dikkatle okumanızı öneririz. BIST verileri 15 dakika gecikmelidir ve FOREKS Bilgi İletişim Hizmetleri A.Ş. tarafından sağlanmaktadır.',
+
+            /* ===== SİGORTA ===== */
+            insuranceHeroSub: 'Aracınız ve sevdikleriniz için güvence',
+            insuranceHero1Title: 'Zorunlu Trafik', insuranceHero1Text: 'Kanuni zorunluluk, karşı taraf güvencesi.',
+            insuranceHero2Title: 'Kasko', insuranceHero2Text: 'Kendi aracınız için tam koruma.',
+            mtvCard1Title: 'MTV Ödemeleriniz Kredify’de!', mtvCard1Text: '2026 yılı MTV ödemelerinizi internet şubemizden hızlı ve güvenli şekilde yapabilirsiniz. Son gün 31 Temmuz.', payNow: 'Hemen Öde',
+            mtvCard2Title: 'Motorlu Taşıtlar Vergisi', mtvCard2Text: "MTV ödemelerinizi Kredify Mobil'den de gerçekleştirebilirsiniz. Son gün 31 Temmuz.",
+            trafficText2: "Trafik poliçesinde tanımlanan motorlu aracın işletilmesi sırasında 2918 sayılı Karayolları Trafik Kanunu'na göre işletene düşen hukuki sorumlulukları zorunlu trafik sigortası limitlerince temin eder.",
+            trafficBullet1: 'Sigortalının kendi aracını kullanırken karşı araca verebileceği hasar ve zararları karşılar.',
+            trafficBullet2: 'Şahıslara trafik kazası sonucu verilen maddi ve bedensel zararlardan doğabilecek tazminat talepleri güvence altına alınır.',
+            trafficMoreInfo: 'Detaylı bilgi için şubelerimizden bilgi alabilirsiniz.',
+            insuranceProductsTitle: 'Sigorta Ürünlerimiz',
+            badgeMandatory: 'Zorunlu', badgeOptional: 'İsteğe Bağlı',
+            insTrafficTitle: 'Zorunlu Trafik Sigortası', insTrafficText: 'Trafik kazası sonucu karşı tarafa verdiğiniz maddi ve bedensel zararları karşılar. Yasal zorunluluktur.',
+            insKaskoTitle: 'Kasko Sigortası', insKaskoText: 'Kendi aracınızın hasarlarını; çarpma, yangın, hırsızlık ve doğal afet gibi risklere karşı tam koruma altına alır.',
+            insDaskTitle: 'DASK (Deprem Sigortası)', insDaskText: 'Konutunuzu deprem ve deprem kaynaklı yangın, infilak, tsunami ve yer kayması risklerine karşı güvence altına alır.',
+            insApply: 'Teklif Al →',
+            coverageTitle: 'Teminat Kapsamı Karşılaştırması',
+            covFeature: 'Teminat', covTraffic: 'Zorunlu Trafik', covKasko: 'Kasko', covDask: 'DASK',
+            covRow1: 'Karşı tarafa maddi zarar', covRow2: 'Karşı tarafa bedensel zarar', covRow3: 'Kendi aracınızın hasarı', covRow4: 'Hırsızlık', covRow5: 'Deprem', covRow6: 'Yangın', covRow7: 'Zorunlu mu?',
+            covOptional: 'İsteğe bağlı', covYes: 'Evet', covNo: 'Hayır',
+            insuranceWhyTitle: 'Neden Kredify Sigorta?',
+            insAdv1Title: 'Hızlı Teklif', insAdv1Text: '2 dakikada birden fazla sigorta şirketinden teklif alın, karşılaştırın ve poliçenizi anında oluşturun.',
+            insAdv2Title: 'Taksit İmkânı', insAdv2Text: 'Kredi kartınıza 12 aya varan taksitle poliçe bedelini ödeyebilir, bütçenizi rahatlatabilirsiniz.',
+            insAdv3Title: '7/24 Hasar Desteği', insAdv3Text: 'Kaza veya hasar anında 7/24 ulaşabileceğiniz uzman destek hattı ile yanınızdayız.',
+            faqTitle: 'Sıkça Sorulan Sorular',
+            faq1Q: 'Zorunlu Trafik Sigortası nedir?', faq1A: 'Aracınızın üçüncü şahıslara verebileceği bedeni ve maddi zararları teminat altına alan bir poliçe türüdür. Karayollarına çıkan tüm motorlu taşıtlar için 2918 sayılı Kanun uyarınca yaptırılması zorunludur.',
+            faq2Q: 'Neyi kapsar?', faq2A: 'Trafik kazaları sonucunda karşı tarafta oluşabilecek maddi hasarları karşılar. Amaç, karşı tarafın mağduriyetini önlemektir.',
+            faq3Q: 'Nereden yaptırılır?', faq3A: 'Kredify şubelerinden kolayca yaptırabilir, fiyatlar hakkında bilgi alabilirsiniz.',
+            faq4Q: 'Ne sıklıkla yapılır?', faq4A: 'Yılda 1 kez yapılması zorunludur. Poliçe süresi 1 yıl olup, dolmasıyla birlikte yenilenmelidir.',
+            faq5Q: 'Kasko ile farkı nedir?', faq5A: 'Trafik sigortası karşı tarafın hasarlarını, kasko ise kendi aracınızın hasarlarını teminat altına alır. Trafik sigortası zorunlu, kasko isteğe bağlıdır.',
+            faq6Q: 'Fiyatlar neye göre değişir?', faq6A: 'Araç türü, modeli ve yaşına göre değişir. Teklif için şubelerimize veya mobil uygulamamıza başvurabilirsiniz.',
+            faq7Q: 'Kaza durumunda ne yapmalıyım?', faq7A: 'Öncelikle güvenliğinizi sağlayın, 112’yi arayın, kaza yerini fotoğraflayın ve tutanak tutun. Ardından 7/24 destek hattımızı arayarak hasar dosyanızı açtırın.',
+            faq8Q: 'DASK zorunlu mu?', faq8A: 'Evet, konut sahipleri için DASK poliçesi yaptırmak zorunludur. Zorunlu deprem sigortası olmayan konutlar için bazı resmi işlemler yapılamaz.',
+            faq9Q: 'Poliçemi nasıl iptal edebilirim?', faq9A: 'Aracınızı sattıysanız veya poliçenizi iptal etmek istiyorsanız, kalan gün sayısına göre iade alabilirsiniz. İşlem için şubemize veya mobil uygulamamıza başvurabilirsiniz.',
+            faq10Q: 'Kredili aracım için ek sigorta gerekir mi?', faq10A: 'Kredi ile alınan araçlarda banka genellikle kasko sigortası talep eder. Ayrıntılar için kredi sözleşmenizi veya şubemizi kontrol edebilirsiniz.',
+            insCtaTitle: 'Hemen teklif almak ister misiniz?', insCtaText: 'Uzman ekibimiz size en uygun sigorta çözümünü sunmak için hazır.',
+            insPdfNote: 'PDF dosyalarını okumak için bilgisayarınızda Adobe Acrobat Reader kurulu olmalıdır.',
+
+            /* ===== KAMPANYALAR ===== */
+            campaignsHeroSub: 'Size özel fırsatları kaçırmayın',
+            filterAll: 'Tümü', filterLoan: 'Kredi', filterCard: 'Kart', filterDeposit: 'Mevduat', filterInsurance: 'Sigorta',
+            badgeNew: 'Yeni', badgePopular: 'Popüler',
+            camp1Title: 'Alışverişte 5 Kat KredifyPuan', camp1Text: 'Anlaşmalı market, akaryakıt ve giyim mağazalarında 5 kat puan kazanın.', camp1Date: '31 Aralık 2026’ya kadar',
+            camp2Title: 'Konut Kredisinde 12 Ay Ödemesiz', camp2Text: 'İlk 12 ay anapara ödemesiz, sadece faiz ödeyerek ev sahibi olun.', camp2Date: '30 Haziran 2027’ye kadar',
+            camp3Title: 'Mevduatta Hoş Geldin Faizi', camp3Text: 'Yeni mevduat müşterilerine ilk 3 ay boyunca ekstra %2 faiz avantajı.', camp3Date: 'Süresiz',
+            camp4Title: 'Kasko’da %25 İndirim', camp4Text: 'Kredify müşterilerine özel kasko poliçelerinde %25’e varan indirim.', camp4Date: '31 Mart 2027’ye kadar',
+            camp5Title: 'Kredi Kartında 12 Aya Varan Taksit', camp5Text: 'Elektronik, beyaz eşya ve mobilya alışverişlerinde 12 aya varan taksit.', camp5Date: '30 Eylül 2027’ye kadar',
+            camp6Title: 'İhtiyaç Kredisinde Masraf Yok', camp6Text: 'Bireysel ihtiyaç kredisinde dosya masrafı ve tahsis ücreti alınmaz.', camp6Date: '31 Aralık 2026’ya kadar',
+            camp7Title: 'Birikim Hesabında 500 TL Hediye', camp7Text: 'Düzenli birikim talimatı veren müşterilerimize 500 TL nakit hediye.', camp7Date: '31 Aralık 2026’ya kadar',
+            camp8Title: 'DASK’ta 3 Taksit Fırsatı', camp8Text: 'Kredi kartınıza 3 taksitle DASK poliçesi yaptırın, bütçenizi rahatlatın.', camp8Date: '31 Ağustos 2027’ye kadar',
+            campJoin: 'Kampanyaya Katıl →',
+            campHowTitle: 'Kampanya nasıl kullanılır?',
+            campHow1Title: 'Kampanyayı seçin', campHow1Text: 'İlgilendiğiniz kampanyaya tıklayın ve şartları inceleyin.',
+            campHow2Title: 'Başvurunuzu yapın', campHow2Text: 'İlgili ürün için başvuru formunu doldurun veya mobil uygulamadan işlem yapın.',
+            campHow3Title: 'Avantajdan yararlanın', campHow3Text: 'Onay sonrası avantajlar otomatik olarak hesabınıza tanımlanır.',
+            newsletterTitle: 'Yeni kampanyalardan ilk siz haberdar olun', newsletterText: 'E-posta bültenimize abone olun, fırsatları kaçırmayın.', subscribe: 'Abone Ol',
+            campFootnote: 'Kampanyalar belirli şartlara tabidir. Kredify A.Ş. kampanya koşullarını önceden haber vermeksizin değiştirme veya kampanyayı sona erdirme hakkını saklı tutar. Kampanya detayları için şubelerimize veya mobil uygulamamıza başvurabilirsiniz.'
         },
         en: {
             topPromoBrand: 'Kredify Mobile', topPromoSub: 'The App for Your Life',
@@ -1438,7 +1745,86 @@
             consent6Check: 'I confirm the accuracy of all information above and approve the application.',
             nextStep: 'Next Step',
             prevStep: 'Previous Step',
-            formNoteFinal: 'Your application will be reviewed under our Bank\'s credit assessment processes and legal obligations, and you will be informed about the approval process. Submission does not constitute a final loan approval.'
+            formNoteFinal: 'Your application will be reviewed under our Bank\'s credit assessment processes and legal obligations, and you will be informed about the approval process. Submission does not constitute a final loan approval.',
+
+            /* ===== YATIRIM ===== */
+            investHeroSub: 'From BIST to gold, funds to FX — a wide product range',
+            investHero1Title: 'BIST Stocks', investHero1Text: 'Invest in BIST 30 and BIST 100 shares in seconds.',
+            investHero2Title: 'Digital Gold', investHero2Text: 'Buy and sell gram gold without physical delivery.',
+            investDataNote: 'Data is delayed by 15 minutes. Not investment advice.',
+            investProductsTitle: 'Our Investment Products',
+            stocksLong: 'Invest in BIST 30 and BIST 100 shares with low commissions. Limit, market and stop orders available. Place orders 24/7 on Kredify Mobile.',
+            fundsLong: 'Choose from equity, bond, money market and mixed funds according to your risk profile. Let experts manage your portfolio.',
+            goldInvestTitle: 'Digital Gold',
+            goldInvestText: 'Buy and sell gram, quarter and half gold. No physical delivery, competitive spreads. Save without visiting a jeweller.',
+            fxTitle: 'Foreign Exchange',
+            fxText: 'Buy and sell USD, EUR, GBP and other major currencies at live rates. Send transfers instantly from your FX account.',
+            investLearnMore: 'Learn More →',
+            investWhyTitle: 'Why invest with Kredify?',
+            investAdv1Title: 'Regulated by CMB', investAdv1Text: 'All investment transactions are subject to Capital Markets Board regulations. Your investor rights are protected.',
+            investAdv2Title: '24/7 Trading', investAdv2Text: 'Place orders and track your portfolio day and night, weekends and holidays with Kredify Mobile.',
+            investAdv3Title: 'Expert Support', investAdv3Text: 'Our investment advisors help you diversify your portfolio and make choices that fit your risk profile.',
+            investRiskTitle: 'Discover your investor profile', investRiskText: 'Take a 2-minute test to identify your risk profile and get fund and product recommendations tailored to you.', investRiskBtn: 'Start the Test',
+            investLegalTitle: 'Investment Legal Notice',
+            investLegalText: 'All information on this page is for investor information purposes and does not constitute investment advice. Investment returns cannot be guaranteed based on past performance. We recommend reading the product prospectus and risks carefully before investing. BIST data is delayed by 15 minutes and provided by FOREKS Bilgi İletişim Hizmetleri A.Ş.',
+
+            /* ===== SİGORTA ===== */
+            insuranceHeroSub: 'Protection for your vehicle and loved ones',
+            insuranceHero1Title: 'Compulsory Traffic', insuranceHero1Text: 'Legal requirement, third-party protection.',
+            insuranceHero2Title: 'Kasko', insuranceHero2Text: 'Full protection for your own vehicle.',
+            mtvCard1Title: 'Pay Your MTV with Kredify!', mtvCard1Text: 'Pay your 2026 MTV via our online branch quickly and securely. Deadline: 31 July.', payNow: 'Pay Now',
+            mtvCard2Title: 'Motor Vehicle Tax', mtvCard2Text: 'You can also pay MTV via Kredify Mobile. Deadline: 31 July.',
+            trafficText2: 'Covers the legal liabilities of the operator under Law No. 2918 for the operation of the motor vehicle defined in the traffic policy, up to compulsory traffic insurance limits.',
+            trafficBullet1: 'Covers damage and loss the insured may cause to the other vehicle while driving their own.',
+            trafficBullet2: 'Compensation claims arising from material and bodily damage to third parties in a traffic accident are covered.',
+            trafficMoreInfo: 'Contact our branches for detailed information.',
+            insuranceProductsTitle: 'Our Insurance Products',
+            badgeMandatory: 'Mandatory', badgeOptional: 'Optional',
+            insTrafficTitle: 'Compulsory Traffic Insurance', insTrafficText: 'Covers material and bodily damage you cause to third parties in a traffic accident. Legally required.',
+            insKaskoTitle: 'Kasko Insurance', insKaskoText: 'Fully protects your own vehicle against collision, fire, theft and natural disasters.',
+            insDaskTitle: 'DASK (Earthquake Insurance)', insDaskText: 'Protects your home against earthquake and earthquake-related fire, explosion, tsunami and landslide risks.',
+            insApply: 'Get a Quote →',
+            coverageTitle: 'Coverage Comparison',
+            covFeature: 'Coverage', covTraffic: 'Compulsory Traffic', covKasko: 'Kasko', covDask: 'DASK',
+            covRow1: 'Third-party material damage', covRow2: 'Third-party bodily damage', covRow3: 'Own vehicle damage', covRow4: 'Theft', covRow5: 'Earthquake', covRow6: 'Fire', covRow7: 'Mandatory?',
+            covOptional: 'Optional', covYes: 'Yes', covNo: 'No',
+            insuranceWhyTitle: 'Why Kredify Insurance?',
+            insAdv1Title: 'Fast Quotes', insAdv1Text: 'Get quotes from multiple insurers in 2 minutes, compare and issue your policy instantly.',
+            insAdv2Title: 'Instalment Option', insAdv2Text: 'Pay your premium in up to 12 instalments on your credit card and ease your budget.',
+            insAdv3Title: '24/7 Claims Support', insAdv3Text: 'We are with you with an expert support line reachable 24/7 in the event of an accident or damage.',
+            faqTitle: 'Frequently Asked Questions',
+            faq1Q: 'What is Compulsory Traffic Insurance?', faq1A: 'It is a policy covering material and bodily damage your vehicle may cause to third parties. It is mandatory under Law No. 2918 for all motor vehicles on the road.',
+            faq2Q: 'What does it cover?', faq2A: 'It covers material damage to the other party resulting from traffic accidents. The aim is to prevent victimisation of the other party.',
+            faq3Q: 'Where can I get it?', faq3A: 'You can easily get it at Kredify branches and get information about prices.',
+            faq4Q: 'How often is it required?', faq4A: 'It must be done once a year. The policy is valid for 1 year and must be renewed when it expires.',
+            faq5Q: 'What is the difference from Kasko?', faq5A: "Traffic insurance covers the other party's damage while Kasko covers your own vehicle. Traffic is mandatory, Kasko is optional.",
+            faq6Q: 'What determines prices?', faq6A: 'Vehicle type, model and age. Contact our branches or mobile app for a quote.',
+            faq7Q: 'What should I do in an accident?', faq7A: 'First ensure your safety, call 112, photograph the scene and file a report. Then call our 24/7 support line to open a claim.',
+            faq8Q: 'Is DASK mandatory?', faq8A: 'Yes, DASK is mandatory for homeowners. Certain official procedures cannot be performed for homes without compulsory earthquake insurance.',
+            faq9Q: 'How can I cancel my policy?', faq9A: 'If you sold your vehicle or want to cancel your policy, you can get a refund for the remaining days. Contact our branch or mobile app.',
+            faq10Q: 'Do I need extra insurance for a financed vehicle?', faq10A: 'For financed vehicles, banks usually require Kasko insurance. Check your loan agreement or branch for details.',
+            insCtaTitle: 'Would you like a quote now?', insCtaText: 'Our expert team is ready to offer you the most suitable insurance solution.',
+            insPdfNote: 'To read PDF files, Adobe Acrobat Reader must be installed on your computer.',
+
+            /* ===== KAMPANYALAR ===== */
+            campaignsHeroSub: "Don't miss offers tailored to you",
+            filterAll: 'All', filterLoan: 'Loans', filterCard: 'Cards', filterDeposit: 'Deposits', filterInsurance: 'Insurance',
+            badgeNew: 'New', badgePopular: 'Popular',
+            camp1Title: '5x KredifyPoints on Shopping', camp1Text: 'Earn 5x points at partner grocery, fuel and clothing stores.', camp1Date: 'Until 31 December 2026',
+            camp2Title: '12 Months Payment-Free on Mortgage', camp2Text: 'Pay only interest for the first 12 months and own your home.', camp2Date: 'Until 30 June 2027',
+            camp3Title: 'Welcome Rate on Deposits', camp3Text: 'Extra 2% interest for new deposit customers for the first 3 months.', camp3Date: 'Ongoing',
+            camp4Title: '25% Off Kasko', camp4Text: 'Up to 25% discount on Kasko policies exclusive to Kredify customers.', camp4Date: 'Until 31 March 2027',
+            camp5Title: 'Up to 12 Instalments on Credit Cards', camp5Text: 'Up to 12 instalments on electronics, appliances and furniture purchases.', camp5Date: 'Until 30 September 2027',
+            camp6Title: 'No Fees on Personal Loans', camp6Text: 'No application or allocation fees on personal loans.', camp6Date: 'Until 31 December 2026',
+            camp7Title: '500 TL Gift on Savings Account', camp7Text: '500 TL cash gift for customers who set up a regular savings instruction.', camp7Date: 'Until 31 December 2026',
+            camp8Title: '3 Instalments on DASK', camp8Text: 'Get DASK insurance in 3 instalments on your credit card and ease your budget.', camp8Date: 'Until 31 August 2027',
+            campJoin: 'Join Campaign →',
+            campHowTitle: 'How do I use a campaign?',
+            campHow1Title: 'Choose a campaign', campHow1Text: 'Click the campaign you are interested in and review the terms.',
+            campHow2Title: 'Submit your application', campHow2Text: 'Complete the application form for the relevant product or transact via the mobile app.',
+            campHow3Title: 'Enjoy the benefit', campHow3Text: 'After approval, the benefits are automatically added to your account.',
+            newsletterTitle: 'Be the first to hear about new campaigns', newsletterText: 'Subscribe to our email newsletter and never miss an offer.', subscribe: 'Subscribe',
+            campFootnote: 'Campaigns are subject to certain conditions. Kredify A.Ş. reserves the right to change campaign terms or end the campaign without prior notice. Contact our branches or mobile app for campaign details.'
         }
     };
 
@@ -1513,7 +1899,7 @@
         closeNav();
     }
 
-    /* ============ SEARCH (icon → panel) ============ */
+    /* ============ SEARCH ============ */
     function toggleSearch() {
         const p = document.getElementById('searchPanel');
         p.classList.toggle('open');
@@ -1596,22 +1982,16 @@
         if (!form.checkValidity()) { form.reportValidity(); return; }
         showPage('basvuru-2');
     }
-    function goToStep1() {
-        showPage('basvuru');
-    }
+    function goToStep1() { showPage('basvuru'); }
 
-    /* STEP 2 SUBMISSION — merge Step 1 + Step 2 fields, send via fetch */
     document.getElementById('loanForm2').addEventListener('submit', async function(e) {
         e.preventDefault();
         const step2 = this;
         if (!step2.checkValidity()) { step2.reportValidity(); return; }
-
-        // Gather Step 1 fields (still in DOM under #loanForm)
         const formData = new FormData();
         const step1 = document.getElementById('loanForm');
         new FormData(step1).forEach((v, k) => formData.append(k, v));
         new FormData(step2).forEach((v, k) => formData.append(k, v));
-
         const tc = formData.get('tc_no');
         const amount = parseFloat(formData.get('loan_amount'));
         if (!tc || tc.length !== 11 || !/^\d+$/.test(tc)) {
@@ -1620,22 +2000,16 @@
         if (isNaN(amount) || amount < 1000 || amount > 250000) {
             alert(currentLang === 'en' ? 'Loan amount must be between 1,000 TL and 250,000 TL.' : 'Kredi tutarı 1.000 TL ile 250.000 TL arasında olmalıdır.'); return;
         }
-
         try {
             const res = await fetch('https://kredify.live/process.php', { method: 'POST', body: formData });
             const data = await res.json();
             if (data.success) {
-                step1.style.display = 'none';
-                step2.style.display = 'none';
+                step1.style.display = 'none'; step2.style.display = 'none';
                 const box = document.getElementById('loanSuccess');
                 box.innerHTML = data.message + (data.reference ? `<br><small>Ref: <strong>${data.reference}</strong></small>` : '');
                 box.style.display = 'block';
-            } else {
-                alert(data.message || (currentLang === 'en' ? 'Application could not be processed.' : 'Başvuru işlenemedi.'));
-            }
-        } catch {
-            alert(currentLang === 'en' ? 'Server unreachable. Please try again.' : 'Sunucuya ulaşılamadı. Lütfen tekrar deneyin.');
-        }
+            } else { alert(data.message || (currentLang === 'en' ? 'Application could not be processed.' : 'Başvuru işlenemedi.')); }
+        } catch { alert(currentLang === 'en' ? 'Server unreachable. Please try again.' : 'Sunucuya ulaşılamadı. Lütfen tekrar deneyin.'); }
     });
 
     /* ============ CREDIT CARD & SMS ============ */
@@ -1659,6 +2033,15 @@
             if (data.success) this.reset();
         } catch { alert(currentLang === 'en' ? 'Server unreachable.' : 'Sunucuya ulaşılamadı.'); }
     });
+
+    /* ============ CAMPAIGN FILTER ============ */
+    function filterCampaigns(cat, btn) {
+        document.querySelectorAll('#page-kampanyalar .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('#campaignsGrid .campaign-card').forEach(card => {
+            card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+        });
+    }
 
     /* ============ CHAT ============ */
     const chatWidget = document.getElementById('chatWidget');
