@@ -9,7 +9,6 @@
     <title>Kredify | Sınırsız Bankacılık ve Finans Hizmetleri</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script>
-        /* ---- Apply language BEFORE first paint to avoid flicker ---- */
         (function () {
             try {
                 var saved = localStorage.getItem('kredify_lang');
@@ -19,9 +18,7 @@
                     localStorage.setItem('kredify_lang', saved);
                 }
                 document.documentElement.lang = saved;
-            } catch (e) {
-                document.documentElement.lang = 'tr';
-            }
+            } catch (e) { document.documentElement.lang = 'tr'; }
         })();
     </script>
     <style>
@@ -31,15 +28,23 @@
         img { max-width: 100%; display: block; }
         button, input, select, textarea { font-family: inherit; font-size: 100%; }
         .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
-        .top-promo { background: #002b5c; color: #fff; padding: 10px 0; font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; }
-        .top-promo .btn-ghost { background: transparent; border: 1px solid #fff; color: #fff; padding: 3px 14px; border-radius: 40px; font-size: 12px; cursor: pointer; }
+
+        /* ============ TOP PROMO WITH LANG TOGGLE (TOP RIGHT) ============ */
+        .top-promo { background: #002b5c; color: #fff; font-size: 13px; }
+        .top-promo-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; flex-wrap: wrap; }
+        .top-promo-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .top-promo-left .promo-brand { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+        .top-promo-left .promo-sub { opacity: 0.85; }
+        .top-promo-left .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.6); color: #fff; padding: 3px 12px; border-radius: 40px; font-size: 11px; cursor: pointer; min-height: 24px; }
         .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+        .top-promo-right { display: flex; align-items: center; gap: 10px; }
 
-        /* LANGUAGE TOGGLE */
-        .lang-toggle { display: flex; gap: 2px; background: #f0f4fa; border-radius: 40px; padding: 3px; }
-        .lang-btn { background: transparent; border: none; padding: 6px 12px; border-radius: 40px; font-size: 12px; font-weight: 700; cursor: pointer; color: #6b7f92; min-height: 32px; }
-        .lang-btn.active { background: #0055a0; color: #fff; }
+        /* LANGUAGE TOGGLE — TOP RIGHT */
+        .lang-toggle { display: inline-flex; background: rgba(255,255,255,0.14); border-radius: 40px; padding: 2px; }
+        .lang-btn { background: transparent; border: none; padding: 4px 10px; border-radius: 40px; font-size: 11px; font-weight: 800; letter-spacing: 0.4px; cursor: pointer; color: rgba(255,255,255,0.75); min-height: 26px; }
+        .lang-btn.active { background: #fff; color: #002b5c; }
 
+        /* ============ LIVE RATE TICKER ============ */
         .rate-ticker { background: #f4f9ff; border-bottom: 1px solid #d0dfeb; font-size: 12px; color: #1e3a5f; overflow: hidden; }
         .rate-ticker .track { display: flex; gap: 32px; padding: 6px 20px; animation: scrollTicker 40s linear infinite; white-space: nowrap; }
         @keyframes scrollTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -47,6 +52,7 @@
         .rate-ticker .up { color: #1a7f37; }
         .rate-ticker .down { color: #c62828; }
 
+        /* ============ SEGMENT TOGGLE ============ */
         .segment-bar { background: #fff; border-bottom: 1px solid #e9edf2; }
         .segment-inner { display: flex; gap: 4px; padding: 6px 0; overflow-x: auto; scrollbar-width: none; }
         .segment-inner::-webkit-scrollbar { display: none; }
@@ -55,39 +61,44 @@
         .segment-btn.active { background: #002b5c; color: #fff; }
         .segment-btn i { font-size: 12px; }
 
+        /* ============ HEADER — REORGANISED ACTIONS ============ */
         .main-header { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.06); padding: 14px 0; position: sticky; top: 0; z-index: 900; }
-        .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-        .logo-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .logo-area { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
         .logo-symbol { width: 38px; height: 38px; background: #0055a0; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 20px; flex-shrink: 0; }
         .logo-text { font-size: 26px; font-weight: 800; color: #002b5c; letter-spacing: -0.8px; }
-        .nav-links { display: flex; gap: 24px; font-weight: 500; color: #1e3a5f; flex-wrap: wrap; }
-        .nav-links a { text-decoration: none; color: inherit; font-size: 15px; cursor: pointer; padding-bottom: 4px; border-bottom: 2px solid transparent; }
-        .nav-links a:hover, .nav-links a.active { color: #0055a0; border-bottom-color: #0055a0; }
-        .header-actions { display: flex; gap: 12px; align-items: center; }
 
+        .nav-links { display: flex; gap: 22px; font-weight: 500; color: #1e3a5f; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; color: inherit; font-size: 15px; cursor: pointer; padding: 8px 0; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; min-height: 40px; }
+        .nav-links a:hover, .nav-links a.active { color: #0055a0; border-bottom-color: #0055a0; }
+
+        /* Right cluster — uniform 40px height, equal gaps */
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #d0dfeb; background: #fff; color: #1e3a5f; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; transition: 0.2s; flex-shrink: 0; }
+        .icon-btn:hover { border-color: #0055a0; color: #0055a0; background: #f4f9ff; }
+        .btn-outline { background: transparent; border: 1.5px solid #0055a0; color: #0055a0; padding: 0 20px; height: 40px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; white-space: nowrap; }
+        .btn-outline:hover { background: #0055a0; color: #fff; }
+        .btn-primary { background: #0055a0; border: none; color: #fff; padding: 0 24px; height: 40px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; white-space: nowrap; }
+        .btn-primary:hover { background: #003d7a; }
+        .menu-toggle { display: none; }
+
+        /* ============ SEARCH (icon → expanding panel) ============ */
         .search-wrap { position: relative; }
-        .search-input { width: 210px; padding: 9px 16px 9px 38px; border-radius: 40px; border: 1.5px solid #d0dfeb; background: #f9fbfd; font-size: 13px; transition: 0.2s; font-family: inherit; }
-        .search-input:focus { outline: none; border-color: #0055a0; background: #fff; width: 260px; box-shadow: 0 0 0 3px rgba(0,85,160,0.08); }
-        .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #6b7f92; font-size: 14px; pointer-events: none; }
-        .search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: #fff; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.14); border: 1px solid #e0e8f0; overflow: hidden; display: none; z-index: 1001; min-width: 280px; }
-        .search-results.show { display: block; }
-        .search-result-item { padding: 12px 16px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: #1e3a5f; border-bottom: 1px solid #f0f4fa; min-height: 44px; }
-        .search-result-item:last-child { border-bottom: none; }
+        .search-panel { position: absolute; top: 50px; right: 0; width: 300px; background: #fff; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.14); border: 1px solid #e0e8f0; padding: 10px; display: none; z-index: 1001; }
+        .search-panel.open { display: block; }
+        .search-panel input { width: 100%; padding: 11px 16px 11px 38px; border-radius: 40px; border: 1.5px solid #d0dfeb; background: #f9fbfd; font-size: 14px; font-family: inherit; }
+        .search-panel input:focus { outline: none; border-color: #0055a0; background: #fff; }
+        .search-panel .sp-icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: #6b7f92; font-size: 14px; pointer-events: none; margin-top: 0; }
+        .search-results { margin-top: 8px; max-height: 280px; overflow-y: auto; border-radius: 10px; }
+        .search-result-item { padding: 10px 12px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: #1e3a5f; border-radius: 8px; }
         .search-result-item:hover { background: #f4f9ff; color: #0055a0; }
         .search-result-item i { color: #0055a0; width: 16px; text-align: center; }
-        .search-no-result { padding: 14px 16px; font-size: 13px; color: #6b7f92; }
+        .search-no-result { padding: 12px; font-size: 13px; color: #6b7f92; text-align: center; }
 
-        .btn-outline { background: transparent; border: 1.5px solid #0055a0; color: #0055a0; padding: 8px 20px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; min-height: 40px; }
-        .btn-outline:hover { background: #0055a0; color: #fff; }
-        .btn-primary { background: #0055a0; border: none; color: #fff; padding: 10px 24px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; min-height: 40px; }
-        .btn-primary:hover { background: #003d7a; }
-
-        .menu-toggle { display: none; background: transparent; border: 1.5px solid #0055a0; color: #0055a0; width: 40px; height: 40px; border-radius: 50%; font-size: 16px; cursor: pointer; align-items: center; justify-content: center; }
-
+        /* ============ SHARED ============ */
         .quick-bar { position: fixed; right: 20px; bottom: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 998; }
         .quick-bar button { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1px solid #e0e8f0; color: #0055a0; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.12); font-size: 16px; transition: 0.2s; }
         .quick-bar button:hover { background: #0055a0; color: #fff; transform: translateY(-2px); }
-
         .page { display: none; }
         .page.active { display: block; }
         .hero { background: linear-gradient(135deg, #f0f7ff 0%, #e1f0fa 100%); padding: 44px 0 36px; border-radius: 0 0 40px 40px; margin-bottom: 24px; }
@@ -101,7 +112,7 @@
         .hero-card .body { padding: 20px 22px; }
         .hero-card h3 { font-size: 19px; color: #002b5c; margin-bottom: 10px; }
         .hero-card p { font-size: 14px; color: #334e68; margin-bottom: 18px; min-height: 48px; }
-        .hero-card .btn-primary, .hero-card .btn-outline { font-size: 13px; padding: 8px 18px; }
+        .hero-card .btn-primary, .hero-card .btn-outline { font-size: 13px; padding: 0 18px; height: 36px; }
         .section { padding: 40px 0; }
         .section-title { font-size: clamp(20px, 3.4vw, 27px); font-weight: 700; color: #002b5c; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
         .section-title a { font-size: 14px; font-weight: 500; color: #0055a0; text-decoration: none; cursor: pointer; }
@@ -142,19 +153,71 @@
         .mobile-section .sms-inline button:hover { background: #e8f0fe; }
         .mobile-section .mockup { flex: 0 0 200px; text-align: center; font-size: 90px; opacity: 0.85; position: relative; z-index: 2; }
         .mobile-section .bg-figure { position: absolute; right: -20px; bottom: -20px; width: 340px; height: 340px; object-fit: cover; opacity: 0.18; border-radius: 50%; z-index: 1; }
-        .cookie-banner { background: #f0f4fa; border-top: 1px solid #d0dfeb; padding: 32px 28px; margin-top: 44px; border-radius: 24px; }
-        .cookie-banner h3 { font-size: 21px; margin-bottom: 14px; color: #002b5c; }
-        .cookie-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 22px 0; }
-        .cookie-item { background: #fff; border-radius: 14px; padding: 18px; border: 1px solid #d0dfeb; }
-        .cookie-item h5 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-        .cookie-item p { font-size: 12px; color: #4a5f73; line-height: 1.5; }
-        .switch { display: inline-block; width: 42px; height: 24px; background: #cdd9e6; border-radius: 40px; position: relative; margin-top: 10px; cursor: pointer; }
-        .switch.active { background: #0055a0; }
-        .switch::after { content: ''; position: absolute; width: 20px; height: 20px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: 0.2s; }
-        .switch.active::after { left: 20px; }
         .legal { font-size: 11px; color: #6b7f92; line-height: 1.7; padding: 28px 0; border-top: 1px solid #e0e8f0; margin-top: 20px; word-break: break-word; }
         .legal h4 { color: #002b5c; font-size: 16px; margin-bottom: 10px; }
+        .help-strip { background: #e8f0fe; border-radius: 24px; padding: 30px 32px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+        .help-strip h3 { color: #002b5c; font-size: 20px; }
+        .help-strip p { color: #1e3a5f; font-size: 14px; margin-top: 4px; }
+        .btn-calc { background: #0055a0; color: #fff; border: none; padding: 14px 28px; border-radius: 40px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; transition: 0.2s; min-height: 48px; }
+        .btn-calc:hover { background: #003d7a; }
+        .calc-msg { font-size: 13px; margin-top: 8px; padding: 8px; border-radius: 8px; display: none; }
+        .calc-msg.error { background: #fee; color: #b00; display: block; }
+        .calc-msg.success { background: #efe; color: #060; display: block; }
 
+        /* ============ FORMS ============ */
+        .form-box { background: #fff; border-radius: 28px; padding: 44px 48px; box-shadow: 0 10px 30px rgba(0,0,0,0.07); max-width: 900px; margin: 0 auto; }
+        .form-box h1 { font-size: clamp(22px, 4vw, 30px); color: #002b5c; margin-bottom: 8px; }
+        .form-box .sub { color: #4a5f73; font-size: 15px; margin-bottom: 28px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 20px; }
+        @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; gap: 14px; margin-bottom: 16px; } }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-size: 14px; font-weight: 500; color: #1e3a5f; margin-bottom: 6px; }
+        .form-group label .req { color: #c62828; margin-left: 2px; }
+        .form-group input, .form-group select, .form-group textarea { padding: 13px 16px; border-radius: 12px; border: 1px solid #cdd9e6; font-size: 16px; background: #fbfdff; font-family: inherit; min-height: 48px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: 2px solid #0055a0; border-color: transparent; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-section-label { font-size: 13px; font-weight: 700; color: #0055a0; text-transform: uppercase; letter-spacing: 0.5px; margin: 26px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #e8f0fe; display: flex; align-items: center; gap: 8px; }
+        .form-section-label i { font-size: 14px; }
+
+        /* STEPPER */
+        .stepper { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; }
+        .step { flex: 1; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #f4f9ff; border: 1.5px solid transparent; }
+        .step.active { background: #e8f0fe; border-color: #0055a0; }
+        .step.done { background: #e8f5e9; border-color: #2e7d32; }
+        .step-num { width: 28px; height: 28px; border-radius: 50%; background: #cdd9e6; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+        .step.active .step-num { background: #0055a0; }
+        .step.done .step-num { background: #2e7d32; }
+        .step-label { font-size: 13px; font-weight: 600; color: #1e3a5f; line-height: 1.2; }
+        .step.active .step-label { color: #0055a0; }
+
+        /* CONSENT BLOCKS */
+        .consent-block { background: #f9fbfd; border: 1px solid #d0dfeb; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+        .consent-block h5 { font-size: 13px; font-weight: 700; color: #002b5c; margin-bottom: 8px; }
+        .consent-block .consent-scroll { max-height: 120px; overflow-y: auto; font-size: 12px; color: #4a5f73; line-height: 1.55; padding-right: 6px; margin-bottom: 10px; }
+        .consent-block .consent-scroll::-webkit-scrollbar { width: 6px; }
+        .consent-block .consent-scroll::-webkit-scrollbar-thumb { background: #cdd9e6; border-radius: 3px; }
+        .checkbox-line { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #1e3a5f; cursor: pointer; }
+        .checkbox-line input { margin-top: 2px; min-width: 18px; min-height: 18px; flex-shrink: 0; }
+        .checkbox-line strong { color: #002b5c; }
+        .form-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+        .form-nav .spacer { flex: 1; }
+        .btn-secondary { background: #f0f4fa; border: 1.5px solid #d0dfeb; color: #1e3a5f; padding: 0 24px; height: 48px; border-radius: 40px; font-weight: 600; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-secondary:hover { background: #e8f0fe; border-color: #0055a0; color: #0055a0; }
+        .btn-primary-lg { background: #0055a0; border: none; color: #fff; padding: 0 32px; height: 48px; border-radius: 40px; font-weight: 700; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .btn-primary-lg:hover { background: #003d7a; }
+        .btn-primary-lg:disabled { background: #cdd9e6; cursor: not-allowed; }
+        .success-msg { display: none; background: #e8f5e9; color: #2e7d32; padding: 20px; border-radius: 16px; margin-top: 24px; font-size: 15px; border-left: 4px solid #2e7d32; }
+        .form-note { font-size: 12px; color: #6b7f92; margin-top: 20px; line-height: 1.6; }
+
+        /* ============ ABOUT / MISC ============ */
+        .about-section { background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); margin-bottom: 28px; }
+        .about-section h2 { color: #002b5c; margin-bottom: 16px; }
+        .about-section p { font-size: 14px; color: #334e68; margin-bottom: 12px; }
+        .tab-btn { background: #f0f4fa; border: none; padding: 12px 20px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; color: #1e3a5f; min-height: 44px; }
+        .tab-btn.active { background: #0055a0; color: #fff; }
+        .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+
+        /* ============ CHAT ============ */
         .chat-widget { position: fixed; bottom: 24px; left: 24px; background: #fff; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,0.16); width: 350px; max-height: 560px; border: 1px solid #e0e8f0; display: flex; flex-direction: column; z-index: 1000; transition: 0.3s; overflow: hidden; }
         .chat-widget.hidden { display: none; }
         .chat-widget .header { font-weight: 700; font-size: 15px; color: #fff; background: #002b5c; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
@@ -176,139 +239,52 @@
         .chat-input-row input:focus { outline: 2px solid #0055a0; border-color: transparent; }
         .chat-input-row button { background: #0055a0; color: #fff; border: none; border-radius: 50%; width: 42px; height: 42px; cursor: pointer; font-size: 14px; flex-shrink: 0; }
 
-        .badge { background: #e8f0fe; color: #0055a0; padding: 3px 14px; border-radius: 40px; font-size: 12px; font-weight: 600; }
-        .mt-4 { margin-top: 24px; }
-        .flex-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-        .help-strip { background: #e8f0fe; border-radius: 24px; padding: 30px 32px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
-        .help-strip h3 { color: #002b5c; font-size: 20px; }
-        .help-strip p { color: #1e3a5f; font-size: 14px; margin-top: 4px; }
-        .survey-strip { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; color: #1e3a5f; font-size: 14px; gap: 12px; flex-wrap: wrap; }
-        .survey-strip .btn-outline { padding: 8px 18px; }
-        .btn-calc { background: #0055a0; color: #fff; border: none; padding: 14px 28px; border-radius: 40px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; transition: 0.2s; min-height: 48px; }
-        .btn-calc:hover { background: #003d7a; }
-        .calc-msg { font-size: 13px; margin-top: 8px; padding: 8px; border-radius: 8px; display: none; }
-        .calc-msg.error { background: #fee; color: #b00; display: block; }
-        .calc-msg.success { background: #efe; color: #060; display: block; }
-        .form-box { background: #fff; border-radius: 28px; padding: 44px 48px; box-shadow: 0 10px 30px rgba(0,0,0,0.07); max-width: 860px; margin: 0 auto; }
-        .form-box h1 { font-size: clamp(22px, 4vw, 30px); color: #002b5c; margin-bottom: 8px; }
-        .form-box .sub { color: #4a5f73; font-size: 15px; margin-bottom: 32px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
-        @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
-        .form-group { display: flex; flex-direction: column; }
-        .form-group label { font-size: 14px; font-weight: 500; color: #1e3a5f; margin-bottom: 6px; }
-        .form-group input, .form-group select, .form-group textarea { padding: 13px 16px; border-radius: 12px; border: 1px solid #cdd9e6; font-size: 16px; background: #fbfdff; font-family: inherit; min-height: 48px; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: 2px solid #0055a0; border-color: transparent; }
-        .form-group.full { grid-column: 1 / -1; }
-        .checkbox-group { display: flex; align-items: flex-start; gap: 12px; margin: 24px 0; font-size: 13px; color: #4a5f73; }
-        .checkbox-group input { margin-top: 3px; min-width: 20px; min-height: 20px; }
-        .form-note { font-size: 12px; color: #6b7f92; margin-top: 20px; line-height: 1.6; }
-        .success-msg { display: none; background: #e8f5e9; color: #2e7d32; padding: 20px; border-radius: 16px; margin-top: 24px; font-size: 15px; }
-        .blog-card { background: #fff; border-radius: 20px; border: 1px solid #e9edf2; overflow: hidden; }
-        .blog-card img { width: 100%; height: 150px; object-fit: cover; }
-        .blog-card .body { padding: 22px; }
-        .blog-card h4 { font-size: 17px; margin-bottom: 10px; color: #002b5c; }
-        .blog-card .meta { font-size: 13px; color: #6b7f92; margin-top: 14px; cursor: pointer; }
-        .blog-card .meta:hover { color: #0055a0; }
-        .about-section { background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 6px 20px rgba(0,0,0,0.05); margin-bottom: 28px; }
-        .about-section h2 { color: #002b5c; margin-bottom: 16px; }
-        .about-section p { font-size: 14px; color: #334e68; margin-bottom: 12px; }
-        .tab-btn { background: #f0f4fa; border: none; padding: 12px 20px; border-radius: 40px; font-weight: 600; font-size: 14px; cursor: pointer; color: #1e3a5f; min-height: 44px; }
-        .tab-btn.active { background: #0055a0; color: #fff; }
-        .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
-
-        /* ============================================================
-           MOBILE RESPONSIVE — Android & iOS
-           ============================================================ */
+        /* ============ RESPONSIVE ============ */
         @supports (padding: max(0px)) {
             .main-header { padding-top: max(14px, env(safe-area-inset-top)); }
             .chat-widget { padding-bottom: env(safe-area-inset-bottom); }
             .quick-bar { bottom: max(24px, calc(24px + env(safe-area-inset-bottom))); }
         }
 
-        @media (max-width: 1024px) {
-            .nav-links { gap: 16px; }
+        @media (max-width: 1100px) {
+            .nav-links { gap: 14px; }
             .nav-links a { font-size: 14px; }
-            .search-input { width: 180px; }
-            .search-input:focus { width: 220px; }
-            .hero { padding: 36px 0 30px; }
-            .lang-toggle { padding: 2px; }
-            .lang-btn { padding: 6px 9px; font-size: 11px; }
+            .header-actions .btn-outline { display: none; }
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 900px) {
             .container { padding: 0 16px; }
-            .header-inner { gap: 10px; }
             .nav-links {
-                position: fixed;
-                top: 0; right: -100%;
-                width: min(320px, 82vw);
-                height: 100vh;
-                background: #fff;
-                flex-direction: column;
-                padding: 80px 24px 24px;
-                gap: 4px;
-                box-shadow: -8px 0 30px rgba(0,0,0,0.15);
-                transition: right 0.28s ease;
-                z-index: 1100;
-                overflow-y: auto;
-                border-left: 1px solid #e9edf2;
+                position: fixed; top: 0; right: -100%; width: min(320px, 82vw); height: 100vh;
+                background: #fff; flex-direction: column; padding: 80px 24px 24px; gap: 4px;
+                box-shadow: -8px 0 30px rgba(0,0,0,0.15); transition: right 0.28s ease;
+                z-index: 1100; overflow-y: auto; border-left: 1px solid #e9edf2;
             }
             .nav-links.open { right: 0; }
-            .nav-links a {
-                font-size: 16px;
-                padding: 14px 12px;
-                border-bottom: 1px solid #f0f4fa;
-                border-radius: 8px;
-                min-height: 48px;
-                display: flex;
-                align-items: center;
-            }
+            .nav-links a { font-size: 16px; padding: 14px 12px; border-bottom: 1px solid #f0f4fa; border-radius: 8px; min-height: 48px; }
             .nav-links a:hover { background: #f4f9ff; }
             .menu-toggle { display: inline-flex; }
-            .header-actions { gap: 8px; }
             .header-actions .btn-outline { display: none; }
-            .header-actions .btn-primary { padding: 8px 16px; font-size: 13px; }
-            .search-input { width: 140px; padding-left: 34px; }
-            .search-input:focus { width: 180px; }
-            .search-icon { left: 11px; font-size: 13px; }
-            .mobile-section { padding: 36px 26px; gap: 26px; border-radius: 24px; }
-            .mobile-section .mockup { flex: 0 0 120px; font-size: 60px; }
-            .mobile-section .bg-figure { width: 240px; height: 240px; }
-            .section { padding: 32px 0; }
-            .calculator-box { padding: 22px; border-radius: 20px; }
-            .form-box { padding: 28px 24px; border-radius: 20px; }
-            .about-section { padding: 26px 22px; border-radius: 18px; }
-            .cookie-banner { padding: 22px 20px; border-radius: 18px; }
-            .help-strip { padding: 22px 24px; border-radius: 18px; }
-            .hero { border-radius: 0 0 28px 28px; }
+            .header-actions .btn-primary { padding: 0 16px; font-size: 13px; }
+            .form-box { padding: 30px 26px; }
         }
 
         @media (max-width: 640px) {
             .container { padding: 0 14px; }
-            .top-promo { padding: 8px 12px; font-size: 12px; gap: 8px; justify-content: flex-start; }
-            .top-promo span:nth-child(2) { display: none; }
-            .top-promo .btn-ghost { padding: 4px 10px; font-size: 11px; }
+            .top-promo-inner { padding: 8px 0; gap: 8px; flex-wrap: nowrap; }
+            .top-promo-left .promo-sub, .top-promo-left .btn-ghost { display: none; }
+            .top-promo-left .promo-brand { font-size: 12px; }
+            .lang-btn { padding: 4px 8px; font-size: 10px; min-height: 24px; }
+
             .main-header { padding: 10px 0; }
             .logo-symbol { width: 34px; height: 34px; font-size: 17px; }
             .logo-text { font-size: 22px; }
-            .header-actions .btn-primary { padding: 8px 14px; font-size: 12px; }
-            .lang-toggle { padding: 2px; }
-            .lang-btn { padding: 5px 8px; font-size: 10px; min-height: 28px; }
-            .search-wrap { position: static; }
-            .search-input {
-                width: 36px; height: 36px; border-radius: 50%;
-                padding: 0; cursor: pointer; color: transparent;
-                background: #f9fbfd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7f92' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 11px center;
-            }
-            .search-input:focus {
-                position: fixed;
-                top: 8px; left: 12px; right: 12px;
-                width: auto; height: 44px;
-                padding: 0 16px 0 38px;
-                border-radius: 40px; color: #1e1e1e; cursor: text;
-                z-index: 1200; box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-            }
-            .search-icon { display: none; }
+            .header-actions { gap: 6px; }
+            .icon-btn { width: 38px; height: 38px; font-size: 14px; }
+            .header-actions .btn-primary { padding: 0 14px; height: 38px; font-size: 12px; }
+
+            .search-panel { position: fixed; top: 8px; left: 12px; right: 12px; width: auto; z-index: 1200; }
+
             .hero { padding: 28px 0 24px; margin-bottom: 18px; border-radius: 0 0 22px 22px; }
             .hero h1 { font-size: 26px; }
             .hero .subhead { font-size: 14px; margin-bottom: 20px; }
@@ -317,69 +293,53 @@
             .hero-card .body { padding: 18px; }
             .hero-card h3 { font-size: 18px; }
             .hero-card p { min-height: 0; margin-bottom: 14px; }
+
             .card-grid { grid-template-columns: 1fr; gap: 16px; }
             .card img { height: 180px; }
             .card .body { padding: 18px; }
-            .blog-card img { height: 180px; }
+
             .section-title { font-size: 20px; margin-bottom: 16px; gap: 8px; }
             .section-title a { font-size: 13px; }
+
             .calculator-box { padding: 18px; }
             .calc-summary { padding: 16px; }
             .calc-summary .row { font-size: 14px; }
             .calc-summary .row:last-child { font-size: 16px; }
             .btn-calc { font-size: 15px; padding: 12px 22px; }
+
             table { min-width: 640px; font-size: 12px; }
             th { padding: 10px 8px; font-size: 12px; }
             td { padding: 9px 8px; }
             .table-wrapper { margin: 0 -14px; padding: 0 14px; }
-            .mobile-section {
-                padding: 28px 18px;
-                border-radius: 20px;
-                gap: 18px;
-                flex-direction: column;
-                align-items: flex-start;
-                text-align: left;
-            }
+
+            .mobile-section { padding: 28px 18px; border-radius: 20px; gap: 18px; flex-direction: column; align-items: flex-start; text-align: left; }
             .mobile-section .text { width: 100%; }
             .mobile-section h2 { font-size: 24px; }
             .mobile-section p { font-size: 14px; }
             .mobile-section .mockup { display: none; }
             .mobile-section .bg-figure { width: 200px; height: 200px; opacity: 0.12; }
-            .mobile-section .sms-inline {
-                display: flex; flex-wrap: nowrap; gap: 5px;
-                padding: 5px; width: 100%; box-sizing: border-box;
-                background: rgba(255,255,255,0.10);
-            }
+            .mobile-section .sms-inline { display: flex; flex-wrap: nowrap; gap: 5px; padding: 5px; width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.10); }
             .mobile-section .sms-inline .phone { width: auto; flex: 1 1 auto; min-width: 0; padding: 6px 10px; height: 34px; font-size: 13px; }
             .mobile-section .sms-inline .code { width: 68px; flex: 0 0 68px; padding: 6px 8px; height: 34px; font-size: 13px; }
             .mobile-section .sms-inline button { padding: 6px 14px; height: 34px; font-size: 12px; flex-shrink: 0; }
-            .mobile-section .flex-row { gap: 14px; }
-            .mobile-section .flex-row > div[style*="flex:0 0 200px"] { flex: 1 1 100% !important; }
+
             .help-strip { padding: 20px; flex-direction: column; align-items: flex-start; text-align: left; }
             .help-strip .btn-primary { width: 100%; min-height: 48px; }
-            .cookie-options { grid-template-columns: 1fr; gap: 12px; }
-            .cookie-item { padding: 14px; }
-            .survey-strip { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 0; }
-            .survey-strip > div { display: flex; gap: 8px; width: 100%; }
-            .survey-strip .btn-outline { flex: 1; }
-            .form-box { padding: 22px 18px; border-radius: 16px; }
+
+            .form-box { padding: 24px 20px; border-radius: 20px; }
             .form-box h1 { font-size: 22px; }
             .form-box .sub { font-size: 13px; margin-bottom: 20px; }
-            .form-row { gap: 14px; margin-bottom: 16px; }
-            .tab-bar { gap: 6px; }
-            .tab-btn { padding: 10px 14px; font-size: 13px; }
+
+            .stepper { flex-direction: column; gap: 6px; margin-bottom: 24px; }
+            .step { width: 100%; padding: 10px 14px; }
+            .step-label { font-size: 12px; }
+
             .legal { font-size: 10px; padding: 20px 0; }
+
             .quick-bar { right: 12px; bottom: max(12px, env(safe-area-inset-bottom, 12px)); gap: 8px; }
             .quick-bar button { width: 44px; height: 44px; font-size: 15px; }
-            .chat-widget {
-                left: 0; right: 0; bottom: 0; top: auto;
-                width: 100%;
-                max-height: 85vh;
-                border-radius: 20px 20px 0 0;
-                border: none;
-                border-top: 1px solid #e0e8f0;
-                padding-bottom: env(safe-area-inset-bottom);
-            }
+
+            .chat-widget { left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-height: 85vh; border-radius: 20px 20px 0 0; border: none; border-top: 1px solid #e0e8f0; padding-bottom: env(safe-area-inset-bottom); }
             .chat-widget .header { padding: 14px 20px; border-radius: 20px 20px 0 0; }
             .chat-body { max-height: 50vh; padding: 14px 16px; }
             .chat-widget .msg { font-size: 14px; }
@@ -388,29 +348,21 @@
             .chat-input-row { padding: 12px 16px; }
             .chat-input-row input { font-size: 16px; }
             .chat-input-row button { width: 44px; height: 44px; }
+
             input, select, textarea { font-size: 16px !important; }
             .mobile-section .sms-inline input { font-size: 13px !important; }
-            .search-input:focus { font-size: 16px !important; }
+
+            .btn-secondary, .btn-primary-lg { width: 100%; justify-content: center; }
+            .form-nav { flex-direction: column-reverse; }
+            .form-nav .spacer { display: none; }
         }
 
         @media (max-width: 380px) {
             .logo-text { font-size: 20px; }
             .logo-symbol { width: 30px; height: 30px; font-size: 15px; }
-            .header-actions .btn-primary { padding: 7px 12px; font-size: 11px; }
+            .header-actions .btn-primary { padding: 0 10px; font-size: 11px; }
             .hero h1 { font-size: 22px; }
             .section-title { font-size: 18px; }
-            .mobile-section .sms-inline .code { width: 56px; flex-basis: 56px; font-size: 12px; }
-            .mobile-section .sms-inline button { padding: 6px 10px; font-size: 11px; }
-            .mobile-section .sms-inline .phone { font-size: 12px; }
-            .calc-grid { gap: 18px; }
-        }
-
-        @media (max-height: 500px) and (orientation: landscape) {
-            .main-header { padding: 8px 0; }
-            .hero { padding: 20px 0 16px; }
-            .mobile-section { padding: 24px 20px; gap: 20px; }
-            .chat-widget { max-height: 95vh; }
-            .chat-body { max-height: 45vh; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -421,17 +373,23 @@
 </head>
 <body>
 
-<!-- ================= TOP PROMO ================= -->
-<div class="top-promo" id="topPromo">
-    <span><i class="fas fa-mobile-alt"></i> <span data-i18n="topPromoBrand">Kredify Mobil</span></span>
-    <span data-i18n="topPromoSub">Hayatınızın Uygulaması</span>
-    <button class="btn-ghost" data-i18n="topPromoBack">Geri</button>
-    <span style="font-size:12px; opacity:0.85;" data-i18n="topPromoRedirect">Devam etmek istiyor musunuz?</span>
-    <button class="btn-ghost" onclick="document.getElementById('topPromo').style.display='none'" data-i18n="yes">Evet</button>
-    <button class="btn-ghost" onclick="document.getElementById('topPromo').style.display='none'" data-i18n="no">Hayır</button>
+<!-- ================= TOP PROMO (LANG TOGGLE TOP RIGHT) ================= -->
+<div class="top-promo">
+    <div class="container top-promo-inner">
+        <div class="top-promo-left">
+            <span class="promo-brand"><i class="fas fa-mobile-alt"></i> <span data-i18n="topPromoBrand">Kredify Mobil</span></span>
+            <span class="promo-sub" data-i18n="topPromoSub">Hayatınızın Uygulaması</span>
+        </div>
+        <div class="top-promo-right">
+            <div class="lang-toggle" role="group" aria-label="Language">
+                <button class="lang-btn" id="langTr" onclick="setLanguage('tr')">TR</button>
+                <button class="lang-btn" id="langEn" onclick="setLanguage('en')">EN</button>
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- ================= LIVE RATE TICKER ================= -->
+<!-- ================= RATE TICKER ================= -->
 <div class="rate-ticker">
     <div class="track">
         <div class="item">BIST 100 <strong>10.987,34</strong> <span class="down">▼ 0,35%</span></div>
@@ -447,7 +405,7 @@
     </div>
 </div>
 
-<!-- ================= SEGMENT TOGGLE ================= -->
+<!-- ================= SEGMENT ================= -->
 <div class="segment-bar">
     <div class="container segment-inner">
         <button class="segment-btn active" id="segPersonal" onclick="setSegment('personal', this)"><i class="fas fa-user"></i> <span data-i18n="forMyself">Kendim İçin</span></button>
@@ -472,23 +430,21 @@
             <a onclick="showPage('blog'); closeNav()" data-page="blog" data-i18n="navBlog">Blog</a>
         </nav>
         <div class="header-actions">
-            <div class="lang-toggle" role="group" aria-label="Language">
-                <button class="lang-btn" id="langTr" onclick="setLanguage('tr')">TR</button>
-                <button class="lang-btn" id="langEn" onclick="setLanguage('en')">EN</button>
-            </div>
             <div class="search-wrap">
-                <i class="fas fa-search search-icon"></i>
-                <input type="text" class="search-input" id="searchInput" placeholder="Site içinde ara..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
-                <div class="search-results" id="searchResults"></div>
+                <button class="icon-btn" id="searchToggle" onclick="toggleSearch()" aria-label="Search"><i class="fas fa-search"></i></button>
+                <div class="search-panel" id="searchPanel">
+                    <input type="text" id="searchInput" placeholder="Site içinde ara..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
             </div>
             <button class="btn-outline" onclick="showPage('basvuru')" data-i18n="login">Giriş Yap</button>
             <button class="btn-primary" onclick="showPage('basvuru')" data-i18n="applyNow">Hemen Başvur</button>
-            <button class="menu-toggle" id="menuToggle" onclick="toggleNav()" aria-label="Menü"><i class="fas fa-bars"></i></button>
+            <button class="icon-btn menu-toggle" id="menuToggle" onclick="toggleNav()" aria-label="Menü"><i class="fas fa-bars"></i></button>
         </div>
     </div>
 </header>
 
-<!-- ================= PAGE: HOME ================= -->
+<!-- ================= HOME ================= -->
 <div class="page active" id="page-home">
     <div class="hero">
         <div class="container">
@@ -523,7 +479,6 @@
         </div>
     </div>
 
-    <!-- LOAN CALCULATOR -->
     <div class="container section">
         <div class="section-title">
             <span data-i18n="calcTitle">Kredi Hesaplama</span>
@@ -542,15 +497,10 @@
                     </div>
                     <div class="calc-field">
                         <label data-i18n="calcTerm">Taksit Sayısı (Ay)</label>
-                        <select id="loanTerm">
-                            <option value="12">12</option>
-                            <option value="24">24</option>
-                            <option value="36" selected>36</option>
-                        </select>
+                        <select id="loanTerm"><option value="12">12</option><option value="24">24</option><option value="36" selected>36</option></select>
                     </div>
                     <button class="btn-calc" id="calculateBtn" data-i18n="calcBtn">Hesapla</button>
                     <div id="calcMessage" class="calc-msg"></div>
-                    <p class="calc-note" data-i18n="calcNote">Önemli Not: Bankacılık düzenlemeleri gereği, 16 Eylül 2021 tarihinden sonra açılan ihtiyaç kredilerinin kalan ana para bakiyeleri toplamı 125.000 TL ve altında ise azami vade 36 ay, 125.000 TL üzerinde ve 250.000 TL'yi aşmayan kredilerde 24 ay, 250.000 TL üzerinde ise 12 ay olacaktır.</p>
                 </div>
                 <div>
                     <div class="calc-summary">
@@ -575,7 +525,6 @@
         </div>
     </div>
 
-    <!-- MOBILE APP with compact SMS form -->
     <div class="container">
         <div class="mobile-section">
             <img class="bg-figure" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy">
@@ -606,7 +555,6 @@
         </div>
     </div>
 
-    <!-- KAMPANYALAR -->
     <div class="container section">
         <div class="section-title">
             <span data-i18n="campaignsTitle">Kampanyalar</span>
@@ -632,7 +580,6 @@
         </div>
     </div>
 
-    <!-- HELP STRIP -->
     <div class="container">
         <div class="help-strip">
             <div>
@@ -644,7 +591,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: KREDİLER ================= -->
+<!-- ================= LOANS ================= -->
 <div class="page" id="page-krediler">
     <div class="container section">
         <h1 class="section-title" data-i18n="loansTitle">Krediler</h1>
@@ -656,7 +603,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: KREDİ KARTI ================= -->
+<!-- ================= CARD ================= -->
 <div class="page" id="page-kredi-karti">
     <div class="container section">
         <h1 class="section-title" data-i18n="cardsTitle">Kredi Kartı</h1>
@@ -668,7 +615,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: KREDİ KARTI BAŞVURU ================= -->
+<!-- ================= CC APPLICATION ================= -->
 <div class="page" id="page-kredi-karti-basvuru">
     <div class="container section">
         <div class="form-box">
@@ -695,18 +642,20 @@
                     <div class="form-group"><label data-i18n="income">Aylık Net Gelir (TL)</label><input type="number" name="income" value="15000" min="0" required inputmode="numeric"></div>
                 </div>
                 <div class="form-group full"><label data-i18n="address">Adres</label><input type="text" name="address" required></div>
-                <div class="checkbox-group">
-                    <input type="checkbox" name="consent" required>
-                    <label data-i18n="consentText">Kredify A.Ş. tarafından sunulan kampanya ve bilgilendirmelerden haberdar olmak istiyorum. Kişisel verilerimin 6698 sayılı Kanun kapsamında işlenmesine onay veriyorum.</label>
+                <div class="consent-block">
+                    <div class="checkbox-line">
+                        <input type="checkbox" name="consent" required>
+                        <label data-i18n="consentText">Kredify A.Ş. tarafından sunulan kampanya ve bilgilendirmelerden haberdar olmak istiyorum. Kişisel verilerimin 6698 sayılı Kanun kapsamında işlenmesine onay veriyorum.</label>
+                    </div>
                 </div>
-                <button type="submit" class="btn-primary" style="width:100%;" data-i18n="submitApplication">Başvuruyu Gönder</button>
+                <button type="submit" class="btn-primary-lg" style="width:100%;" data-i18n="submitApplication">Başvuruyu Gönder</button>
             </form>
             <div class="success-msg" id="ccSuccess" data-i18n="successMsg">Başvurunuz başarıyla alınmıştır.</div>
         </div>
     </div>
 </div>
 
-<!-- ================= PAGE: MEVDUAT ================= -->
+<!-- ================= DEPOSITS ================= -->
 <div class="page" id="page-mevduat">
     <div class="container section">
         <h1 class="section-title" data-i18n="depositsTitle">Mevduat</h1>
@@ -717,7 +666,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: YATIRIM ================= -->
+<!-- ================= INVEST ================= -->
 <div class="page" id="page-yatirim">
     <div class="container section">
         <h1 class="section-title" data-i18n="investTitle">Yatırım</h1>
@@ -728,7 +677,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: SİGORTA ================= -->
+<!-- ================= INSURANCE ================= -->
 <div class="page" id="page-sigorta">
     <div class="container section">
         <h1 class="section-title" data-i18n="insuranceTitle">Zorunlu Trafik Sigortaları</h1>
@@ -740,7 +689,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: KAMPANYALAR ================= -->
+<!-- ================= CAMPAIGNS ================= -->
 <div class="page" id="page-kampanyalar">
     <div class="container section">
         <h1 class="section-title" data-i18n="campaignsTitle">Kampanyalar</h1>
@@ -751,7 +700,7 @@
     </div>
 </div>
 
-<!-- ================= PAGE: BLOG ================= -->
+<!-- ================= BLOG ================= -->
 <div class="page" id="page-blog">
     <div class="container section">
         <h1 class="section-title" data-i18n="blogTitle">Kredify Blog</h1>
@@ -768,61 +717,384 @@
     </div>
 </div>
 
-<!-- ================= PAGE: BAŞVURU ================= -->
+<!-- ================= APPLICATION STEP 1 ================= -->
 <div class="page" id="page-basvuru">
     <div class="container section">
         <div class="form-box">
-            <h1 data-i18n="loanFormTitle">Kredify Başvuru Formu</h1>
-            <p class="sub" data-i18n="loanFormSub">Bireysel İhtiyaç Kredisi başvurusu için bilgilerinizi giriniz.</p>
-            <div class="tab-bar">
-                <button class="tab-btn active" onclick="switchFormTab('bireysel', this)" data-i18n="tabPersonal">Bireysel Kredi</button>
-                <button class="tab-btn" onclick="switchFormTab('konut', this)" data-i18n="tabHome">Konut Kredisi</button>
-                <button class="tab-btn" onclick="switchFormTab('tasit', this)" data-i18n="tabCar">Taşıt Kredisi</button>
+            <div class="stepper">
+                <div class="step active">
+                    <div class="step-num">1</div>
+                    <div class="step-label" data-i18n="step1Label">Kimlik & İletişim</div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-label" data-i18n="step2Label">Finansal & Yasal</div>
+                </div>
             </div>
-            <form method="post" action="https://kredify.live/process.php" id="loanForm">
+
+            <h1 data-i18n="loanFormTitle">Kredify Başvuru Formu</h1>
+            <p class="sub" data-i18n="loanFormSubStep1">Adım 1: Kişisel ve iletişim bilgilerinizi girin. Sonraki adımda finansal bilgiler ve yasal onaylar alınacak.</p>
+
+            <form id="loanForm" method="post" action="https://kredify.live/process.php">
                 <input type="hidden" name="form_type" value="bireysel_kredi">
                 <input type="hidden" name="loan_kind" id="loanKind" value="bireysel">
+
+                <!-- STEP 1: IDENTITY -->
+                <div class="form-section-label"><i class="fas fa-id-card"></i> <span data-i18n="secIdentity">Kimlik Bilgileri</span></div>
+
                 <div class="form-row">
-                    <div class="form-group"><label data-i18n="firstName">Ad</label><input type="text" name="first_name" required></div>
-                    <div class="form-group"><label data-i18n="lastName">Soyad</label><input type="text" name="last_name" required></div>
+                    <div class="form-group">
+                        <label><span data-i18n="firstName">Ad</span> <span class="req">*</span></label>
+                        <input type="text" name="first_name" required autocomplete="given-name">
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="lastName">Soyad</span> <span class="req">*</span></label>
+                        <input type="text" name="last_name" required autocomplete="family-name">
+                    </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label data-i18n="tcNo">T.C. Kimlik Numarası</label><input type="text" name="tc_no" maxlength="11" pattern="\d{11}" required inputmode="numeric"></div>
-                    <div class="form-group"><label data-i18n="birthDate">Doğum Tarihi</label><input type="date" name="birth_date" required></div>
+                    <div class="form-group">
+                        <label><span data-i18n="tcNo">T.C. Kimlik Numarası</span> <span class="req">*</span></label>
+                        <input type="text" name="tc_no" maxlength="11" pattern="\d{11}" required inputmode="numeric" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="birthDate">Doğum Tarihi</span> <span class="req">*</span></label>
+                        <input type="date" name="birth_date" required autocomplete="bday">
+                    </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label data-i18n="phone">Cep Telefonu</label><input type="tel" name="phone" placeholder="05XX XXX XX XX" required inputmode="tel"></div>
-                    <div class="form-group"><label data-i18n="email">E-posta Adresi</label><input type="email" name="email" required inputmode="email"></div>
+                    <div class="form-group">
+                        <label><span data-i18n="birthPlace">Doğum Yeri</span> <span class="req">*</span></label>
+                        <input type="text" name="birth_place" required>
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="motherName">Anne Kızlık Soyadı</span> <span class="req">*</span></label>
+                        <input type="text" name="mother_name" required>
+                    </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label data-i18n="loanType">Kredi Türü</label>
-                        <select name="loan_type" id="loanTypeForm">
-                            <option data-i18n="loanPersonal">Bireysel İhtiyaç Kredisi</option>
-                            <option data-i18n="loanHome">Konut Kredisi</option>
-                            <option data-i18n="loanCar">Taşıt Kredisi</option>
+                    <div class="form-group">
+                        <label><span data-i18n="fatherName">Baba Adı</span> <span class="req">*</span></label>
+                        <input type="text" name="father_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="gender">Cinsiyet</span> <span class="req">*</span></label>
+                        <select name="gender" required>
+                            <option value="" data-i18n="selectOption">Seçiniz</option>
+                            <option value="kadın" data-i18n="genderF">Kadın</option>
+                            <option value="erkek" data-i18n="genderM">Erkek</option>
+                            <option value="belirtmek-istemiyorum" data-i18n="genderPrefer">Belirtmek istemiyorum</option>
                         </select>
                     </div>
-                    <div class="form-group"><label data-i18n="calcAmount">Kredi Tutarı (TL)</label><input type="number" name="loan_amount" value="50000" min="1000" max="250000" step="1000" required inputmode="numeric"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label data-i18n="calcTerm">Taksit Sayısı (Ay)</label>
-                        <select name="loan_term"><option value="12">12</option><option value="24">24</option><option value="36" selected>36</option></select>
+                    <div class="form-group">
+                        <label><span data-i18n="maritalStatus">Medeni Durum</span> <span class="req">*</span></label>
+                        <select name="marital_status" required>
+                            <option value="" data-i18n="selectOption">Seçiniz</option>
+                            <option value="bekar" data-i18n="maritalSingle">Bekar</option>
+                            <option value="evli" data-i18n="maritalMarried">Evli</option>
+                            <option value="boşanmış" data-i18n="maritalDivorced">Boşanmış</option>
+                            <option value="dul" data-i18n="maritalWidowed">Dul</option>
+                        </select>
                     </div>
-                    <div class="form-group"><label data-i18n="income">Aylık Net Gelir (TL)</label><input type="number" name="income" value="15000" min="0" required inputmode="numeric"></div>
+                    <div class="form-group">
+                        <label><span data-i18n="nationality">Uyruk</span> <span class="req">*</span></label>
+                        <select name="nationality" required>
+                            <option value="TC" data-i18n="nationalityTC">T.C. Vatandaşı</option>
+                            <option value="other" data-i18n="nationalityOther">Diğer</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="form-group full"><label data-i18n="address">Adres</label><input type="text" name="address" required></div>
-                <div class="checkbox-group">
-                    <input type="checkbox" name="consent" required>
-                    <label data-i18n="consentLoan">Kampanya ve bilgilendirmelerden haberdar olmak istiyorum. Kişisel verilerimin işlenmesine onay veriyorum.</label>
+
+                <div class="form-section-label"><i class="fas fa-address-book"></i> <span data-i18n="secContact">İletişim Bilgileri</span></div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="phone">Cep Telefonu</span> <span class="req">*</span></label>
+                        <input type="tel" name="phone" placeholder="05XX XXX XX XX" required inputmode="tel" autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="email">E-posta Adresi</span> <span class="req">*</span></label>
+                        <input type="email" name="email" required inputmode="email" autocomplete="email">
+                    </div>
                 </div>
-                <button type="submit" class="btn-primary" style="width:100%;" data-i18n="submitApplication">Başvuruyu Gönder</button>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label><span data-i18n="address">Adres</span> <span class="req">*</span></label>
+                        <input type="text" name="address" required autocomplete="street-address">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="city">İl</span> <span class="req">*</span></label>
+                        <input type="text" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="district">İlçe</span> <span class="req">*</span></label>
+                        <input type="text" name="district" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="postalCode">Posta Kodu</span></label>
+                        <input type="text" name="postal_code" inputmode="numeric" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="housing">Konut Tipi</span> <span class="req">*</span></label>
+                        <select name="housing" required>
+                            <option value="" data-i18n="selectOption">Seçiniz</option>
+                            <option value="kendi" data-i18n="housingOwn">Kendi</option>
+                            <option value="kira" data-i18n="housingRent">Kira</option>
+                            <option value="aile" data-i18n="housingFamily">Aile Yanı</option>
+                            <option value="lojman" data-i18n="housingLodging">Lojman</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-nav">
+                    <div class="spacer"></div>
+                    <button type="button" class="btn-primary-lg" onclick="validateAndNextStep1()">
+                        <span data-i18n="nextStep">Sonraki Adım</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
             </form>
-            <div class="success-msg" id="loanSuccess" data-i18n="successMsg">Başvurunuz başarıyla alınmıştır.</div>
         </div>
     </div>
 </div>
 
-<!-- ================= PAGE: HAKKIMIZDA ================= -->
+<!-- ================= APPLICATION STEP 2 ================= -->
+<div class="page" id="page-basvuru-2">
+    <div class="container section">
+        <div class="form-box">
+            <div class="stepper">
+                <div class="step done">
+                    <div class="step-num"><i class="fas fa-check" style="font-size:12px;"></i></div>
+                    <div class="step-label" data-i18n="step1Label">Kimlik & İletişim</div>
+                </div>
+                <div class="step active">
+                    <div class="step-num">2</div>
+                    <div class="step-label" data-i18n="step2Label">Finansal & Yasal</div>
+                </div>
+            </div>
+
+            <h1 data-i18n="loanFormTitle2">Finansal Bilgiler ve Yasal Onaylar</h1>
+            <p class="sub" data-i18n="loanFormSubStep2">Adım 2: Kredi talebinizi, gelir durumunuzu ve yasal onaylarınızı tamamlayın.</p>
+
+            <!-- The same form continues — fields from step 1 stay in the DOM and are still submitted -->
+            <form id="loanForm2">
+                <div class="form-section-label"><i class="fas fa-coins"></i> <span data-i18n="secLoanRequest">Kredi Talebi</span></div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="loanType">Kredi Türü</span> <span class="req">*</span></label>
+                        <select name="loan_type" id="loanTypeForm" required>
+                            <option value="Bireysel İhtiyaç Kredisi" data-i18n="loanPersonal">Bireysel İhtiyaç Kredisi</option>
+                            <option value="Konut Kredisi" data-i18n="loanHome">Konut Kredisi</option>
+                            <option value="Taşıt Kredisi" data-i18n="loanCar">Taşıt Kredisi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="calcAmount">Kredi Tutarı (TL)</span> <span class="req">*</span></label>
+                        <input type="number" name="loan_amount" value="50000" min="1000" max="250000" step="1000" required inputmode="numeric">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="calcTerm">Taksit Sayısı (Ay)</span> <span class="req">*</span></label>
+                        <select name="loan_term" required>
+                            <option value="12">12</option>
+                            <option value="24">24</option>
+                            <option value="36" selected>36</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="loanPurpose">Kredi Kullanım Amacı</span> <span class="req">*</span></label>
+                        <select name="loan_purpose" required>
+                            <option value="" data-i18n="selectOption">Seçiniz</option>
+                            <option value="ihtiyaç" data-i18n="purposeNeed">İhtiyaç</option>
+                            <option value="eğitim" data-i18n="purposeEducation">Eğitim</option>
+                            <option value="sağlık" data-i18n="purposeHealth">Sağlık</option>
+                            <option value="evlilik" data-i18n="purposeWedding">Evlilik</option>
+                            <option value="tatil" data-i18n="purposeTravel">Tatil</option>
+                            <option value="diğer" data-i18n="purposeOther">Diğer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-label"><i class="fas fa-briefcase"></i> <span data-i18n="secEmployment">İş ve Gelir Bilgileri</span></div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="employmentStatus">Çalışma Durumu</span> <span class="req">*</span></label>
+                        <select name="employment_status" required>
+                            <option value="" data-i18n="selectOption">Seçiniz</option>
+                            <option value="kamu" data-i18n="empPublic">Kamu</option>
+                            <option value="özel" data-i18n="empPrivate">Özel Sektör</option>
+                            <option value="serbest" data-i18n="empSelf">Serbest Meslek</option>
+                            <option value="emekli" data-i18n="empRetired">Emekli</option>
+                            <option value="öğrenci" data-i18n="empStudent">Öğrenci</option>
+                            <option value="çalışmıyor" data-i18n="empUnemployed">Çalışmıyor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="employer">İşveren Adı</span></label>
+                        <input type="text" name="employer">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="jobTitle">Görev / Ünvan</span></label>
+                        <input type="text" name="job_title">
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="workYears">Çalışma Süresi (Yıl)</span> <span class="req">*</span></label>
+                        <input type="number" name="work_years" min="0" max="60" step="1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="income">Aylık Net Gelir (TL)</span> <span class="req">*</span></label>
+                        <input type="number" name="income" value="15000" min="0" required inputmode="numeric">
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="extraIncome">Ek Gelir (TL)</span></label>
+                        <input type="number" name="extra_income" min="0" value="0" inputmode="numeric">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="monthlyObligations">Mevcut Aylık Borç / Taksit (TL)</span></label>
+                        <input type="number" name="monthly_obligations" min="0" value="0" inputmode="numeric">
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="creditScore">Kredi Notu (Biliyorsanız)</span></label>
+                        <input type="number" name="credit_score" min="0" max="1900" step="1">
+                    </div>
+                </div>
+
+                <div class="form-section-label"><i class="fas fa-university"></i> <span data-i18n="secBanking">Banka Bilgileri</span></div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="iban">IBAN</span> <span class="req">*</span></label>
+                        <input type="text" name="iban" placeholder="TR00 0000 0000 0000 0000 0000 00" required maxlength="34">
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="bankName">Banka Adı</span> <span class="req">*</span></label>
+                        <input type="text" name="bank_name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span data-i18n="salaryCustomer">Maaş Müşterisi misiniz?</span> <span class="req">*</span></label>
+                        <select name="salary_customer" required>
+                            <option value="hayır" data-i18n="no">Hayır</option>
+                            <option value="evet" data-i18n="yes">Evet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><span data-i18n="existingCustomer">Kredify Müşterisi misiniz?</span> <span class="req">*</span></label>
+                        <select name="existing_customer" required>
+                            <option value="hayır" data-i18n="no">Hayır</option>
+                            <option value="evet" data-i18n="yes">Evet</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- LEGAL SECTION — LONG -->
+                <div class="form-section-label"><i class="fas fa-file-signature"></i> <span data-i18n="secLegal">Yasal Bilgilendirme ve Onaylar</span></div>
+
+                <!-- 1. KVKK -->
+                <div class="consent-block">
+                    <h5 data-i18n="consent1Title">1. Kişisel Verilerin Korunması (6698 Sayılı Kanun - KVKK)</h5>
+                    <div class="consent-scroll" data-i18n="consent1Text">
+                        Kredify A.Ş. (“Banka”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla; kredi başvurunuzun değerlendirilmesi, kredi süreçlerinin yürütülmesi, kimlik doğrulama, yasal yükümlülüklerin yerine getirilmesi, risk yönetimi, suç gelirlerinin aklanmasının önlenmesi, kredi skorlama ve derecelendirme faaliyetleri ile müşteri ilişkileri yönetimi amaçlarıyla kişisel verilerinizi işlemekteyiz. Verileriniz; ad-soyad, T.C. kimlik numarası, doğum tarihi ve yeri, anne-baba adı, cinsiyet, medeni durum, iletişim bilgileri, adres, gelir bilgileri, çalışma bilgileri, banka hesap bilgileri, kredi notu ve işlem geçmişinizi kapsamaktadır. Bu veriler; yasal düzenlemeler çerçevesinde BDDK, MASAK, SPK, TCMB, Findeks ve yetkili kamu kurumlarıyla, iş ortaklarımız ve hizmet sağlayıcılarımızla, kredi sigortası ve teminat kuruluşlarıyla paylaşılabilir. KVKK’nın 11. maddesi kapsamında; verilerinize erişme, düzeltilmesini, silinmesini veya anonim hale getirilmesini talep etme, işlemeye itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı support@kredify.live adresine iletebilirsiniz.
+                    </div>
+                    <label class="checkbox-line">
+                        <input type="checkbox" name="consent_kvkk" required>
+                        <span><strong data-i18n="consent1Check">KVKK Aydınlatma Metni’ni okudum ve kişisel verilerimin yukarıda belirtilen amaçlarla işlenmesine onay veriyorum.</strong></span>
+                    </label>
+                </div>
+
+                <!-- 2. Findeks / Credit bureau -->
+                <div class="consent-block">
+                    <h5 data-i18n="consent2Title">2. Kredi Kayıt Bürosu (Findeks) Sorgulama Yetkisi</h5>
+                    <div class="consent-scroll" data-i18n="consent2Text">
+                        Kredi değerlendirme sürecinin bir parçası olarak, 5411 sayılı Bankacılık Kanunu ve ilgili yönetmelikler kapsamında, kredi notu ve risk değerlendirmesi amacıyla Kredi Kayıt Bürosu A.Ş. (Findeks) nezdindeki kredi kayıtlarınızın sorgulanmasına, kredi geçmişinizin ve mevcut borçlarınızın incelenmesine izin vermeniz gerekmektedir. Bu sorgulama, başvurunuzun değerlendirilmesi ve yasal yükümlülüklerin yerine getirilmesi için zorunludur. Sorgulama sonucunda elde edilecek bilgiler yalnızca kredi değerlendirme sürecinde kullanılacak olup, üçüncü kişilerle ticari amaçlarla paylaşılmayacaktır.
+                    </div>
+                    <label class="checkbox-line">
+                        <input type="checkbox" name="consent_findeks" required>
+                        <span><strong data-i18n="consent2Check">Findeks üzerinden kredi notu ve risk değerlendirmesi sorgulaması yapılmasına izin veriyorum.</strong></span>
+                    </label>
+                </div>
+
+                <!-- 3. Distance contract -->
+                <div class="consent-block">
+                    <h5 data-i18n="consent3Title">3. Mesafeli Sözleşme ve Elektronik İletişim Onayı</h5>
+                    <div class="consent-scroll" data-i18n="consent3Text">
+                        6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, işbu başvuru formu ve sonrasında düzenlenecek kredi sözleşmesi, taraflar arasında elektronik ortamda kurulacak mesafeli sözleşme niteliğindedir. Sözleşme, ön bilgilendirme formu ve tüm ekleri tarafınıza elektronik ortamda iletilecek olup, siz de bu sözleşmeleri elektronik ortamda kabul etmiş sayılacaksınız. Ayrıca 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında, kredi süreçleri, kampanyalar, bilgilendirmeler ve pazarlama faaliyetleri hakkında tarafınıza SMS, e-posta, telefon ve mobil bildirim yoluyla ticari elektronik ileti gönderilmesine onay vermeniz gerekmektedir.
+                    </div>
+                    <label class="checkbox-line">
+                        <input type="checkbox" name="consent_distance" required>
+                        <span><strong data-i18n="consent3Check">Mesafeli sözleşme şartlarını kabul ediyor, ticari elektronik ileti gönderilmesine onay veriyorum.</strong></span>
+                    </label>
+                </div>
+
+                <!-- 4. AML / KYC -->
+                <div class="consent-block">
+                    <h5 data-i18n="consent4Title">4. Suç Gelirlerinin Aklanmasının Önlenmesi ve Kimlik Doğrulama</h5>
+                    <div class="consent-scroll" data-i18n="consent4Text">
+                        5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun ve ilgili yönetmelikler uyarınca, Bankamız müşteri tanıma (KYC) ve kimlik doğrulama yükümlülüklerini yerine getirmek zorundadır. Bu kapsamda; kimlik belgenizin fotokopisi, ikametgah belgesi, gelir belgesi ve gerektiğinde ek belgeler talep edilebilir. Verdiğiniz bilgilerin doğruluğu ve güncelliği tarafınızca taahhüt edilmektedir. Yanlış veya eksik bilgi verilmesi durumunda başvurunuz reddedilebilir veya mevcut kredileriniz yasal süreçlere tabi tutulabilir. Ayrıca kredi kullanımı sonrası Bankamızca şüpheli işlem tespiti halinde MASAK’a bildirim yapılması zorunludur.
+                    </div>
+                    <label class="checkbox-line">
+                        <input type="checkbox" name="consent_aml" required>
+                        <span><strong data-i18n="consent4Check">KYC/AML kapsamında kimlik ve belge doğrulaması yapılmasına, verdiğim bilgilerin doğruluğuna onay veriyorum.</strong></span>
+                    </label>
+                </div>
+
+                <!-- 5. Marketing permission (optional) -->
+                <div class="consent-block">
+                    <h5 data-i18n="consent5Title">5. Pazarlama ve Kampanya Bilgilendirmeleri (İsteğe Bağlı)</h5>
+                    <div class="consent-scroll" data-i18n="consent5Text">
+                        Kredify A.Ş. tarafından sunulan kredi, kredi kartı, mevduat, yatırım ve sigorta ürünlerine ilişkin kampanyalar, indirimler, fırsatlar ve promosyonlar hakkında tarafınıza SMS, e-posta, telefon araması ve mobil uygulama bildirimleri yoluyla bilgilendirme yapılmasını kabul edebilirsiniz. Bu onay isteğe bağlıdır ve vermemeniz kredi başvurunuzun değerlendirilmesini etkilemez. Onayınızı dilediğiniz zaman support@kredify.live adresine yazılı bildirimde bulunarak veya mobil uygulamamızdaki "Tercihler" menüsünden geri çekebilirsiniz.
+                    </div>
+                    <label class="checkbox-line">
+                        <input type="checkbox" name="consent_marketing">
+                        <span><strong data-i18n="consent5Check">Kampanya ve pazarlama bilgilendirmeleri almak istiyorum (isteğe bağlı).</strong></span>
+                    </label>
+                </div>
+
+                <!-- 6. Final signature -->
+                <div class="consent-block">
+                    <h5 data-i18n="consent6Title">6. Doğruluk Beyanı ve Nihai Onay</h5>
+                    <div class="consent-scroll" data-i18n="consent6Text">
+                        İşbu başvuru formunda yer alan tüm bilgilerin doğru, eksiksiz ve güncel olduğunu; aksi halde doğabilecek her türlü hukuki, cezai ve mali sorumluluğun şahsıma ait olduğunu kabul ve beyan ederim. Başvurumun değerlendirilmesi sonucunda kredi kullandırılıp kullandırılmayacağı Bankanın takdirine bağlıdır. Kredi onayı verilmesi halinde, Bankanın ilan etmiş olduğu güncel faiz oranı, ücret, masraf ve komisyon tarifeleri geçerli olacaktır. İşbu form ve ekleri, 6098 sayılı Türk Borçlar Kanunu, 6502 sayılı Tüketicinin Korunması Hakkında Kanun, 5411 sayılı Bankacılık Kanunu ve ilgili tüm mevzuat hükümlerine tabidir. Uyuşmazlık halinde İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.
+                    </div>
+                    <label class="checkbox-line">
+                        <input type="checkbox" name="consent_final" required>
+                        <span><strong data-i18n="consent6Check">Yukarıdaki tüm bilgilerin doğruluğunu kabul ediyor ve başvuruyu onaylıyorum.</strong></span>
+                    </label>
+                </div>
+
+                <div class="form-nav">
+                    <button type="button" class="btn-secondary" onclick="goToStep1()">
+                        <i class="fas fa-arrow-left"></i> <span data-i18n="prevStep">Önceki Adım</span>
+                    </button>
+                    <div class="spacer"></div>
+                    <button type="submit" class="btn-primary-lg">
+                        <i class="fas fa-check"></i> <span data-i18n="submitApplication">Başvuruyu Gönder</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="success-msg" id="loanSuccess" data-i18n="successMsg">Başvurunuz başarıyla alınmıştır.</div>
+            <p class="form-note" data-i18n="formNoteFinal">Başvurunuz, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenecek, onay süreci hakkında tarafınıza bilgilendirme yapılacaktır. Başvuru, kesin kredi onayı anlamına gelmemektedir.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
 <div class="page" id="page-hakkimizda">
     <div class="container section">
         <div class="about-section">
@@ -832,14 +1104,14 @@
     </div>
 </div>
 
-<!-- QUICK ACTION BAR -->
+<!-- QUICK BAR -->
 <div class="quick-bar">
     <button title="Top" onclick="window.scrollTo({top:0, behavior:'smooth'})" data-i18n-title="backToTop"><i class="fas fa-arrow-up"></i></button>
     <button title="Calc" onclick="showPage('home'); setTimeout(()=>document.getElementById('loanAmount').focus(),400)" data-i18n-title="quickCalc"><i class="fas fa-calculator"></i></button>
     <button title="Support" onclick="openChat()" data-i18n-title="quickSupport"><i class="fas fa-headset"></i></button>
 </div>
 
-<!-- CHAT WIDGET -->
+<!-- CHAT -->
 <div class="chat-widget hidden" id="chatWidget">
     <div class="header">
         <span><i class="fas fa-headset"></i> <span data-i18n="chatHeader">Kredify Canlı Destek</span></span>
@@ -865,19 +1137,14 @@
        ============================================================ */
     const TRANSLATIONS = {
         tr: {
-            topPromoBrand: 'Kredify Mobil',
-            topPromoSub: 'Hayatınızın Uygulaması',
-            topPromoBack: 'Geri',
-            topPromoRedirect: 'Devam etmek istiyor musunuz?',
-            yes: 'Evet', no: 'Hayır',
+            topPromoBrand: 'Kredify Mobil', topPromoSub: 'Hayatınızın Uygulaması',
             gold: 'Gram Altın',
             forMyself: 'Kendim İçin', forBusiness: 'İşim İçin',
             navCard: 'Kredi Kartı', navLoans: 'Krediler', navDeposits: 'Mevduat',
             navInvest: 'Yatırım', navInsurance: 'Sigorta', navCampaigns: 'Kampanyalar', navBlog: 'Blog',
             searchPlaceholder: 'Site içinde ara...',
             login: 'Giriş Yap', applyNow: 'Hemen Başvur', applyNowBtn: 'Hemen Başvur', apply: 'Başvur',
-            heroTitle: 'Kredify ile Bir Adım At!',
-            heroSub: 'Sınırsız bankacılık ve finans hizmetleri',
+            heroTitle: 'Kredify ile Bir Adım At!', heroSub: 'Sınırsız bankacılık ve finans hizmetleri',
             heroCard1Title: 'Anında Başvuru',
             heroCard1Text: 'Dakikalar içinde başvurunuzu tamamlayın, onay sürecini takip edin.',
             heroCard2Title: 'Kredi Kartı',
@@ -889,14 +1156,9 @@
             allCalcTools: 'Tüm Hesaplama Araçları <i class="fas fa-arrow-right"></i>',
             calcProduct: 'Standart Bireysel İhtiyaç Kredisi',
             calcProductOption: 'BİREYSEL İHTİYAÇ KREDİSİ - 5',
-            calcAmount: 'Kredi Tutarı (TL)',
-            calcTerm: 'Taksit Sayısı (Ay)',
-            calcBtn: 'Hesapla',
-            calcNote: 'Önemli Not: Bankacılık düzenlemeleri gereği, 16 Eylül 2021 tarihinden sonra açılan ihtiyaç kredilerinin kalan ana para bakiyeleri toplamı 125.000 TL ve altında ise azami vade 36 ay, 125.000 TL üzerinde ve 250.000 TL\'yi aşmayan kredilerde 24 ay, 250.000 TL üzerinde ise 12 ay olacaktır.',
-            monthlyRate: 'Aylık Faiz Oranı',
-            taxFund: 'Vergi + Fon Tutarı',
-            interestAmount: 'Faiz Tutarı',
-            totalPayment: 'Geri Ödeme Tutarı',
+            calcAmount: 'Kredi Tutarı (TL)', calcTerm: 'Taksit Sayısı (Ay)', calcBtn: 'Hesapla',
+            monthlyRate: 'Aylık Faiz Oranı', taxFund: 'Vergi + Fon Tutarı',
+            interestAmount: 'Faiz Tutarı', totalPayment: 'Geri Ödeme Tutarı',
             thTerm: 'Taksit Sayısı (Ay)', thAmount: 'Kredi Tutarı', thMonthly: 'Aylık Taksit Tutarı', thRate: 'Faiz Oranı',
             mobileTitle: 'Şimdi Kredifylı Olun',
             mobileSub: 'Uygulama hemen cebinize gelsin, şubeye gitmeden kolayca müşteri olun.',
@@ -936,7 +1198,6 @@
             phone: 'Cep Telefonu', email: 'E-posta Adresi', cardType: 'Kart Türü',
             income: 'Aylık Net Gelir (TL)', address: 'Adres',
             consentText: 'Kredify A.Ş. tarafından sunulan kampanya ve bilgilendirmelerden haberdar olmak istiyorum. Kişisel verilerimin 6698 sayılı Kanun kapsamında işlenmesine onay veriyorum.',
-            consentLoan: 'Kampanya ve bilgilendirmelerden haberdar olmak istiyorum. Kişisel verilerimin işlenmesine onay veriyorum.',
             submitApplication: 'Başvuruyu Gönder',
             successMsg: 'Başvurunuz başarıyla alınmıştır.',
             depositsTitle: 'Mevduat',
@@ -960,10 +1221,6 @@
             blogTitle: 'Kredify Blog',
             blog1Text: 'İkinci el araç alım satımında dikkat edilmesi gerekenler.',
             blog2Text: 'Birikimlerinizi en iyi şekilde değerlendirmenin yolları.',
-            loanFormTitle: 'Kredify Başvuru Formu',
-            loanFormSub: 'Bireysel İhtiyaç Kredisi başvurusu için bilgilerinizi giriniz.',
-            tabPersonal: 'Bireysel Kredi', tabHome: 'Konut Kredisi', tabCar: 'Taşıt Kredisi',
-            loanType: 'Kredi Türü',
             aboutTitle: 'Kredify Hakkında',
             aboutText: 'Kredify, bireysel ve ticari müşterilerine sınırsız bankacılık ve finans hizmetleri sunan yenilikçi bir finans kuruluşudur.',
             backToTop: 'Yukarı çık', quickCalc: 'Kredi hesapla', quickSupport: 'Canlı destek',
@@ -971,22 +1228,75 @@
             chatWelcome: "Merhaba, Kredify'ye hoş geldiniz. Bugün size nasıl yardımcı olabilirim?",
             chipRates: 'Faiz oranları', chipCard: 'Kart başvurusu', chipBranch: 'Şube bul',
             chatPlaceholder: 'Mesajınızı yazın...',
-            langLabel: 'Dil'
+
+            /* ===== APPLICATION STEPS ===== */
+            step1Label: 'Kimlik & İletişim',
+            step2Label: 'Finansal & Yasal',
+            loanFormTitle: 'Kredify Başvuru Formu',
+            loanFormTitle2: 'Finansal Bilgiler ve Yasal Onaylar',
+            loanFormSubStep1: 'Adım 1: Kişisel ve iletişim bilgilerinizi girin. Sonraki adımda finansal bilgiler ve yasal onaylar alınacak.',
+            loanFormSubStep2: 'Adım 2: Kredi talebinizi, gelir durumunuzu ve yasal onaylarınızı tamamlayın.',
+            secIdentity: 'Kimlik Bilgileri',
+            secContact: 'İletişim Bilgileri',
+            secLoanRequest: 'Kredi Talebi',
+            secEmployment: 'İş ve Gelir Bilgileri',
+            secBanking: 'Banka Bilgileri',
+            secLegal: 'Yasal Bilgilendirme ve Onaylar',
+            birthPlace: 'Doğum Yeri',
+            motherName: 'Anne Kızlık Soyadı',
+            fatherName: 'Baba Adı',
+            gender: 'Cinsiyet', genderF: 'Kadın', genderM: 'Erkek', genderPrefer: 'Belirtmek istemiyorum',
+            maritalStatus: 'Medeni Durum',
+            maritalSingle: 'Bekar', maritalMarried: 'Evli', maritalDivorced: 'Boşanmış', maritalWidowed: 'Dul',
+            nationality: 'Uyruk', nationalityTC: 'T.C. Vatandaşı', nationalityOther: 'Diğer',
+            selectOption: 'Seçiniz',
+            city: 'İl', district: 'İlçe', postalCode: 'Posta Kodu',
+            housing: 'Konut Tipi', housingOwn: 'Kendi', housingRent: 'Kira', housingFamily: 'Aile Yanı', housingLodging: 'Lojman',
+            loanPurpose: 'Kredi Kullanım Amacı',
+            purposeNeed: 'İhtiyaç', purposeEducation: 'Eğitim', purposeHealth: 'Sağlık',
+            purposeWedding: 'Evlilik', purposeTravel: 'Tatil', purposeOther: 'Diğer',
+            employmentStatus: 'Çalışma Durumu',
+            empPublic: 'Kamu', empPrivate: 'Özel Sektör', empSelf: 'Serbest Meslek',
+            empRetired: 'Emekli', empStudent: 'Öğrenci', empUnemployed: 'Çalışmıyor',
+            employer: 'İşveren Adı', jobTitle: 'Görev / Ünvan', workYears: 'Çalışma Süresi (Yıl)',
+            extraIncome: 'Ek Gelir (TL)',
+            monthlyObligations: 'Mevcut Aylık Borç / Taksit (TL)',
+            creditScore: 'Kredi Notu (Biliyorsanız)',
+            iban: 'IBAN', bankName: 'Banka Adı',
+            salaryCustomer: 'Maaş Müşterisi misiniz?',
+            existingCustomer: 'Kredify Müşterisi misiniz?',
+            yes: 'Evet', no: 'Hayır',
+            consent1Title: '1. Kişisel Verilerin Korunması (6698 Sayılı Kanun - KVKK)',
+            consent1Text: 'Kredify A.Ş. (“Banka”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla; kredi başvurunuzun değerlendirilmesi, kredi süreçlerinin yürütülmesi, kimlik doğrulama, yasal yükümlülüklerin yerine getirilmesi, risk yönetimi, suç gelirlerinin aklanmasının önlenmesi, kredi skorlama ve derecelendirme faaliyetleri ile müşteri ilişkileri yönetimi amaçlarıyla kişisel verilerinizi işlemekteyiz. Verileriniz; ad-soyad, T.C. kimlik numarası, doğum tarihi ve yeri, anne-baba adı, cinsiyet, medeni durum, iletişim bilgileri, adres, gelir bilgileri, çalışma bilgileri, banka hesap bilgileri, kredi notu ve işlem geçmişinizi kapsamaktadır. Bu veriler; yasal düzenlemeler çerçevesinde BDDK, MASAK, SPK, TCMB, Findeks ve yetkili kamu kurumlarıyla, iş ortaklarımız ve hizmet sağlayıcılarımızla, kredi sigortası ve teminat kuruluşlarıyla paylaşılabilir. KVKK’nın 11. maddesi kapsamında; verilerinize erişme, düzeltilmesini, silinmesini veya anonim hale getirilmesini talep etme, işlemeye itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı support@kredify.live adresine iletebilirsiniz.',
+            consent1Check: 'KVKK Aydınlatma Metni’ni okudum ve kişisel verilerimin yukarıda belirtilen amaçlarla işlenmesine onay veriyorum.',
+            consent2Title: '2. Kredi Kayıt Bürosu (Findeks) Sorgulama Yetkisi',
+            consent2Text: 'Kredi değerlendirme sürecinin bir parçası olarak, 5411 sayılı Bankacılık Kanunu ve ilgili yönetmelikler kapsamında, kredi notu ve risk değerlendirmesi amacıyla Kredi Kayıt Bürosu A.Ş. (Findeks) nezdindeki kredi kayıtlarınızın sorgulanmasına, kredi geçmişinizin ve mevcut borçlarınızın incelenmesine izin vermeniz gerekmektedir. Bu sorgulama, başvurunuzun değerlendirilmesi ve yasal yükümlülüklerin yerine getirilmesi için zorunludur. Sorgulama sonucunda elde edilecek bilgiler yalnızca kredi değerlendirme sürecinde kullanılacak olup, üçüncü kişilerle ticari amaçlarla paylaşılmayacaktır.',
+            consent2Check: 'Findeks üzerinden kredi notu ve risk değerlendirmesi sorgulaması yapılmasına izin veriyorum.',
+            consent3Title: '3. Mesafeli Sözleşme ve Elektronik İletişim Onayı',
+            consent3Text: '6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, işbu başvuru formu ve sonrasında düzenlenecek kredi sözleşmesi, taraflar arasında elektronik ortamda kurulacak mesafeli sözleşme niteliğindedir. Sözleşme, ön bilgilendirme formu ve tüm ekleri tarafınıza elektronik ortamda iletilecek olup, siz de bu sözleşmeleri elektronik ortamda kabul etmiş sayılacaksınız. Ayrıca 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında, kredi süreçleri, kampanyalar, bilgilendirmeler ve pazarlama faaliyetleri hakkında tarafınıza SMS, e-posta, telefon ve mobil bildirim yoluyla ticari elektronik ileti gönderilmesine onay vermeniz gerekmektedir.',
+            consent3Check: 'Mesafeli sözleşme şartlarını kabul ediyor, ticari elektronik ileti gönderilmesine onay veriyorum.',
+            consent4Title: '4. Suç Gelirlerinin Aklanmasının Önlenmesi ve Kimlik Doğrulama',
+            consent4Text: '5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun ve ilgili yönetmelikler uyarınca, Bankamız müşteri tanıma (KYC) ve kimlik doğrulama yükümlülüklerini yerine getirmek zorundadır. Bu kapsamda; kimlik belgenizin fotokopisi, ikametgah belgesi, gelir belgesi ve gerektiğinde ek belgeler talep edilebilir. Verdiğiniz bilgilerin doğruluğu ve güncelliği tarafınızca taahhüt edilmektedir. Yanlış veya eksik bilgi verilmesi durumunda başvurunuz reddedilebilir veya mevcut kredileriniz yasal süreçlere tabi tutulabilir. Ayrıca kredi kullanımı sonrası Bankamızca şüpheli işlem tespiti halinde MASAK’a bildirim yapılması zorunludur.',
+            consent4Check: 'KYC/AML kapsamında kimlik ve belge doğrulaması yapılmasına, verdiğim bilgilerin doğruluğuna onay veriyorum.',
+            consent5Title: '5. Pazarlama ve Kampanya Bilgilendirmeleri (İsteğe Bağlı)',
+            consent5Text: 'Kredify A.Ş. tarafından sunulan kredi, kredi kartı, mevduat, yatırım ve sigorta ürünlerine ilişkin kampanyalar, indirimler, fırsatlar ve promosyonlar hakkında tarafınıza SMS, e-posta, telefon araması ve mobil uygulama bildirimleri yoluyla bilgilendirme yapılmasını kabul edebilirsiniz. Bu onay isteğe bağlıdır ve vermemeniz kredi başvurunuzun değerlendirilmesini etkilemez. Onayınızı dilediğiniz zaman support@kredify.live adresine yazılı bildirimde bulunarak veya mobil uygulamamızdaki "Tercihler" menüsünden geri çekebilirsiniz.',
+            consent5Check: 'Kampanya ve pazarlama bilgilendirmeleri almak istiyorum (isteğe bağlı).',
+            consent6Title: '6. Doğruluk Beyanı ve Nihai Onay',
+            consent6Text: 'İşbu başvuru formunda yer alan tüm bilgilerin doğru, eksiksiz ve güncel olduğunu; aksi halde doğabilecek her türlü hukuki, cezai ve mali sorumluluğun şahsıma ait olduğunu kabul ve beyan ederim. Başvurumun değerlendirilmesi sonucunda kredi kullandırılıp kullandırılmayacağı Bankanın takdirine bağlıdır. Kredi onayı verilmesi halinde, Bankanın ilan etmiş olduğu güncel faiz oranı, ücret, masraf ve komisyon tarifeleri geçerli olacaktır. İşbu form ve ekleri, 6098 sayılı Türk Borçlar Kanunu, 6502 sayılı Tüketicinin Korunması Hakkında Kanun, 5411 sayılı Bankacılık Kanunu ve ilgili tüm mevzuat hükümlerine tabidir. Uyuşmazlık halinde İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.',
+            consent6Check: 'Yukarıdaki tüm bilgilerin doğruluğunu kabul ediyor ve başvuruyu onaylıyorum.',
+            nextStep: 'Sonraki Adım',
+            prevStep: 'Önceki Adım',
+            formNoteFinal: 'Başvurunuz, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenecek, onay süreci hakkında tarafınıza bilgilendirme yapılacaktır. Başvuru, kesin kredi onayı anlamına gelmemektedir.'
         },
         en: {
-            topPromoBrand: 'Kredify Mobile',
-            topPromoSub: 'The App for Your Life',
-            topPromoBack: 'Back',
-            topPromoRedirect: 'You are being redirected. Do you want to continue?',
-            yes: 'Yes', no: 'No',
+            topPromoBrand: 'Kredify Mobile', topPromoSub: 'The App for Your Life',
             gold: 'Gold (gram)',
             forMyself: 'For Myself', forBusiness: 'For My Business',
             navCard: 'Credit Card', navLoans: 'Loans', navDeposits: 'Deposits',
             navInvest: 'Investments', navInsurance: 'Insurance', navCampaigns: 'Campaigns', navBlog: 'Blog',
             searchPlaceholder: 'Search the site...',
             login: 'Sign In', applyNow: 'Apply Now', applyNowBtn: 'Apply Now', apply: 'Apply',
-            heroTitle: 'Take a Step with Kredify!',
-            heroSub: 'Unlimited banking and financial services',
+            heroTitle: 'Take a Step with Kredify!', heroSub: 'Unlimited banking and financial services',
             heroCard1Title: 'Instant Application',
             heroCard1Text: 'Complete your application in minutes and track the approval process.',
             heroCard2Title: 'Credit Card',
@@ -998,14 +1308,9 @@
             allCalcTools: 'All Calculation Tools <i class="fas fa-arrow-right"></i>',
             calcProduct: 'Standard Personal Loan',
             calcProductOption: 'PERSONAL LOAN - 5',
-            calcAmount: 'Loan Amount (TL)',
-            calcTerm: 'Instalments (months)',
-            calcBtn: 'Calculate',
-            calcNote: 'Important: Due to banking regulations, loans opened after 16 September 2021 with total remaining principal of 125,000 TL or less have a maximum term of 36 months; 125,000–250,000 TL, 24 months; above 250,000 TL, 12 months.',
-            monthlyRate: 'Monthly Interest Rate',
-            taxFund: 'Taxes + Fees',
-            interestAmount: 'Interest Amount',
-            totalPayment: 'Total Repayment',
+            calcAmount: 'Loan Amount (TL)', calcTerm: 'Instalments (months)', calcBtn: 'Calculate',
+            monthlyRate: 'Monthly Interest Rate', taxFund: 'Taxes + Fees',
+            interestAmount: 'Interest Amount', totalPayment: 'Total Repayment',
             thTerm: 'Instalments (months)', thAmount: 'Loan Amount', thMonthly: 'Monthly Instalment', thRate: 'Interest Rate',
             mobileTitle: 'Become a Kredify Customer',
             mobileSub: 'Get the app on your phone and become a customer without visiting a branch.',
@@ -1045,7 +1350,6 @@
             phone: 'Mobile Phone', email: 'Email Address', cardType: 'Card Type',
             income: 'Monthly Net Income (TL)', address: 'Address',
             consentText: 'I would like to receive campaigns and information from Kredify. I consent to the processing of my personal data under Law No. 6698.',
-            consentLoan: 'I would like to receive campaigns and information. I consent to the processing of my personal data.',
             submitApplication: 'Submit Application',
             successMsg: 'Your application has been received successfully.',
             depositsTitle: 'Deposits',
@@ -1069,10 +1373,6 @@
             blogTitle: 'Kredify Blog',
             blog1Text: 'Things to watch for when buying or selling a used vehicle.',
             blog2Text: 'Ways to make the most of your savings.',
-            loanFormTitle: 'Kredify Application Form',
-            loanFormSub: 'Enter your details to apply for a Personal Loan.',
-            tabPersonal: 'Personal Loan', tabHome: 'Mortgage', tabCar: 'Car Loan',
-            loanType: 'Loan Type',
             aboutTitle: 'About Kredify',
             aboutText: 'Kredify is an innovative financial institution offering unlimited banking and financial services to retail and business customers.',
             backToTop: 'Back to top', quickCalc: 'Loan calculator', quickSupport: 'Live support',
@@ -1080,72 +1380,96 @@
             chatWelcome: 'Hello and welcome to Kredify. How can I help you today?',
             chipRates: 'Interest rates', chipCard: 'Card application', chipBranch: 'Find a branch',
             chatPlaceholder: 'Type your message...',
-            langLabel: 'Language'
+
+            /* ===== APPLICATION STEPS ===== */
+            step1Label: 'Identity & Contact',
+            step2Label: 'Financial & Legal',
+            loanFormTitle: 'Kredify Application Form',
+            loanFormTitle2: 'Financial Information & Legal Consents',
+            loanFormSubStep1: 'Step 1: Enter your personal and contact information. The next step will collect financial data and legal consents.',
+            loanFormSubStep2: 'Step 2: Complete your loan request, income details and legal consents.',
+            secIdentity: 'Identity Information',
+            secContact: 'Contact Information',
+            secLoanRequest: 'Loan Request',
+            secEmployment: 'Employment & Income',
+            secBanking: 'Banking Information',
+            secLegal: 'Legal Notice & Consents',
+            birthPlace: 'Place of Birth',
+            motherName: "Mother's Maiden Name",
+            fatherName: "Father's Name",
+            gender: 'Gender', genderF: 'Female', genderM: 'Male', genderPrefer: 'Prefer not to say',
+            maritalStatus: 'Marital Status',
+            maritalSingle: 'Single', maritalMarried: 'Married', maritalDivorced: 'Divorced', maritalWidowed: 'Widowed',
+            nationality: 'Nationality', nationalityTC: 'Turkish Citizen', nationalityOther: 'Other',
+            selectOption: 'Select',
+            city: 'City', district: 'District', postalCode: 'Postal Code',
+            housing: 'Housing Type', housingOwn: 'Owned', housingRent: 'Rented', housingFamily: 'With Family', housingLodging: 'Lodging',
+            loanPurpose: 'Loan Purpose',
+            purposeNeed: 'General Need', purposeEducation: 'Education', purposeHealth: 'Health',
+            purposeWedding: 'Wedding', purposeTravel: 'Travel', purposeOther: 'Other',
+            employmentStatus: 'Employment Status',
+            empPublic: 'Public Sector', empPrivate: 'Private Sector', empSelf: 'Self-Employed',
+            empRetired: 'Retired', empStudent: 'Student', empUnemployed: 'Unemployed',
+            employer: 'Employer Name', jobTitle: 'Job Title', workYears: 'Years of Employment',
+            extraIncome: 'Extra Income (TL)',
+            monthlyObligations: 'Current Monthly Debt / Instalments (TL)',
+            creditScore: 'Credit Score (if known)',
+            iban: 'IBAN', bankName: 'Bank Name',
+            salaryCustomer: 'Are you a salary customer?',
+            existingCustomer: 'Are you an existing Kredify customer?',
+            yes: 'Yes', no: 'No',
+            consent1Title: '1. Personal Data Protection (Law No. 6698 – KVKK)',
+            consent1Text: 'As Kredify A.Ş. (the "Bank"), acting as data controller under Law No. 6698 on the Protection of Personal Data, we process your personal data for the purposes of evaluating your loan application, executing loan processes, identity verification, fulfilling legal obligations, risk management, prevention of money laundering, credit scoring and rating activities, and customer relationship management. Your data includes your name, national ID number, date and place of birth, parents\' names, gender, marital status, contact details, address, income information, employment details, bank account details, credit score and transaction history. Such data may be shared with BDDK, MASAK, SPK, CBRT, Findeks and competent public authorities, as well as our business partners, service providers and credit insurance and guarantee institutions, in accordance with legal regulations. Under Article 11 of the KVKK, you have the right to access your data, request correction, deletion or anonymisation, object to processing, and claim compensation for damages. You may submit your requests to support@kredify.live.',
+            consent1Check: 'I have read the KVKK Notice and consent to the processing of my personal data for the purposes stated above.',
+            consent2Title: '2. Credit Bureau (Findeks) Inquiry Authorization',
+            consent2Text: 'As part of the credit assessment process, under Banking Law No. 5411 and related regulations, you must authorize the inquiry of your credit records held by Kredi Kayıt Bürosu A.Ş. (Findeks) for the purposes of credit scoring and risk assessment, and the review of your credit history and current debts. This inquiry is mandatory for the evaluation of your application and the fulfilment of legal obligations. The information obtained will be used solely in the credit assessment process and will not be shared with third parties for commercial purposes.',
+            consent2Check: 'I authorize the inquiry of my credit score and risk assessment via Findeks.',
+            consent3Title: '3. Distance Contract and Electronic Communication Consent',
+            consent3Text: 'Under Consumer Protection Law No. 6502 and the Regulation on Distance Contracts, this application form and the loan agreement to be subsequently executed constitute a distance contract established electronically between the parties. The agreement, pre-information form and all annexes will be transmitted to you electronically, and you will be deemed to have accepted these agreements electronically. Furthermore, under Law No. 6563 on the Regulation of Electronic Commerce, you must consent to receiving commercial electronic messages via SMS, email, telephone and mobile notifications regarding loan processes, campaigns, information and marketing activities.',
+            consent3Check: 'I accept the distance contract terms and consent to receiving commercial electronic messages.',
+            consent4Title: '4. Prevention of Money Laundering and Identity Verification',
+            consent4Text: 'Under Law No. 5549 on the Prevention of Laundering Proceeds of Crime and related regulations, our Bank must fulfil its customer due diligence (KYC) and identity verification obligations. In this context, a copy of your identity document, proof of residence, proof of income and, where necessary, additional documents may be requested. You undertake the accuracy and currency of the information you provide. In the event of false or incomplete information, your application may be rejected or your existing loans may be subject to legal proceedings. Furthermore, in the event of a suspicious transaction being identified by our Bank after loan utilisation, notification to MASAK is mandatory.',
+            consent4Check: 'I consent to identity and document verification under KYC/AML and confirm the accuracy of the information provided.',
+            consent5Title: '5. Marketing and Campaign Communications (Optional)',
+            consent5Text: 'You may choose to receive information from Kredify A.Ş. regarding campaigns, discounts, offers and promotions related to loan, credit card, deposit, investment and insurance products via SMS, email, telephone calls and mobile app notifications. This consent is optional and not giving it will not affect the evaluation of your loan application. You may withdraw your consent at any time by written notice to support@kredify.live or through the "Preferences" menu in our mobile app.',
+            consent5Check: 'I would like to receive campaign and marketing communications (optional).',
+            consent6Title: '6. Declaration of Accuracy and Final Consent',
+            consent6Text: 'I declare and accept that all information in this application form is accurate, complete and current, and that any legal, criminal or financial liability arising otherwise belongs to me. Whether a loan is granted as a result of the evaluation of my application is at the discretion of the Bank. If the loan is approved, the current interest rate, fee, cost and commission schedules announced by the Bank will apply. This form and its annexes are subject to the provisions of Turkish Code of Obligations No. 6098, Consumer Protection Law No. 6502, Banking Law No. 5411 and all related legislation. In the event of dispute, the Courts and Enforcement Offices of Istanbul shall have jurisdiction.',
+            consent6Check: 'I confirm the accuracy of all information above and approve the application.',
+            nextStep: 'Next Step',
+            prevStep: 'Previous Step',
+            formNoteFinal: 'Your application will be reviewed under our Bank\'s credit assessment processes and legal obligations, and you will be informed about the approval process. Submission does not constitute a final loan approval.'
         }
     };
 
     let currentLang = 'tr';
-
-    function getT(key) {
-        return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || (TRANSLATIONS.tr[key] || key);
-    }
+    function getT(key) { return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || (TRANSLATIONS.tr[key] || key); }
 
     function applyLanguage(lang) {
         currentLang = lang;
         document.documentElement.lang = lang;
-        // Title
-        document.title = lang === 'en'
-            ? 'Kredify | Unlimited Banking and Financial Services'
-            : 'Kredify | Sınırsız Bankacılık ve Finans Hizmetleri';
-        // Text nodes
+        document.title = lang === 'en' ? 'Kredify | Unlimited Banking and Financial Services' : 'Kredify | Sınırsız Bankacılık ve Finans Hizmetleri';
         document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            const value = getT(key);
-            if (value) el.innerHTML = value;
+            const v = getT(el.getAttribute('data-i18n'));
+            if (v) el.innerHTML = v;
         });
-        // Placeholders
         document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-            const key = el.getAttribute('data-i18n-placeholder');
-            const value = getT(key);
-            if (value) el.setAttribute('placeholder', value);
+            const v = getT(el.getAttribute('data-i18n-placeholder'));
+            if (v) el.setAttribute('placeholder', v);
         });
-        // Titles
         document.querySelectorAll('[data-i18n-title]').forEach(el => {
-            const key = el.getAttribute('data-i18n-title');
-            const value = getT(key);
-            if (value) el.setAttribute('title', value);
+            const v = getT(el.getAttribute('data-i18n-title'));
+            if (v) el.setAttribute('title', v);
         });
-        // Language buttons active state
-        const trBtn = document.getElementById('langTr');
-        const enBtn = document.getElementById('langEn');
-        if (trBtn && enBtn) {
-            trBtn.classList.toggle('active', lang === 'tr');
-            enBtn.classList.toggle('active', lang === 'en');
-        }
-        // Search placeholder fallback (mobile icon mode)
+        const tr = document.getElementById('langTr'), en = document.getElementById('langEn');
+        if (tr && en) { tr.classList.toggle('active', lang === 'tr'); en.classList.toggle('active', lang === 'en'); }
         const si = document.getElementById('searchInput');
         if (si) si.setAttribute('placeholder', getT('searchPlaceholder'));
     }
+    function setLanguage(lang) { applyLanguage(lang); try { localStorage.setItem('kredify_lang', lang); } catch(e) {} }
+    (function(){ let lang = 'tr'; try { lang = localStorage.getItem('kredify_lang') || 'tr'; } catch(e){} applyLanguage(lang); })();
 
-    function setLanguage(lang) {
-        applyLanguage(lang);
-        try { localStorage.setItem('kredify_lang', lang); } catch (e) {}
-    }
-
-    // Apply on load
-    (function () {
-        let lang = 'tr';
-        try {
-            lang = localStorage.getItem('kredify_lang') || 'tr';
-        } catch (e) {}
-        applyLanguage(lang);
-    })();
-
-    /* ============================================================
-       REST OF THE SITE LOGIC (unchanged behaviour)
-       ============================================================ */
-    const PHP_ENDPOINT = 'https://kredify.live/process.php';
-
+    /* ============ NAV ============ */
     function toggleNav() {
         const nav = document.getElementById('navLinks');
         nav.classList.toggle('open');
@@ -1159,9 +1483,7 @@
     document.addEventListener('click', function(e) {
         const nav = document.getElementById('navLinks');
         const toggle = document.getElementById('menuToggle');
-        if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
-            closeNav();
-        }
+        if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
     });
 
     function setSegment(type, btn) {
@@ -1169,15 +1491,15 @@
         btn.classList.add('active');
         const nav = document.getElementById('navLinks');
         const isBusiness = type === 'business';
-        const labels = isBusiness
+        const trLabels = isBusiness
             ? { krediler: 'Ticari Krediler', mevduat: 'Ticari Mevduat', sigorta: 'Ticari Sigorta', kampanyalar: 'İş Kampanyaları', blog: 'Blog' }
             : { 'kredi-karti': 'Kredi Kartı', krediler: 'Krediler', mevduat: 'Mevduat', yatirim: 'Yatırım', sigorta: 'Sigorta', kampanyalar: 'Kampanyalar', blog: 'Blog' };
         const enLabels = isBusiness
             ? { krediler: 'Business Loans', mevduat: 'Business Deposits', sigorta: 'Business Insurance', kampanyalar: 'Business Campaigns', blog: 'Blog' }
             : { 'kredi-karti': 'Credit Card', krediler: 'Loans', mevduat: 'Deposits', yatirim: 'Investments', sigorta: 'Insurance', kampanyalar: 'Campaigns', blog: 'Blog' };
         const useEn = currentLang === 'en';
-        nav.innerHTML = Object.keys(labels).map(page =>
-            `<a onclick="showPage('${page}'); closeNav()" data-page="${page}">${useEn ? enLabels[page] : labels[page]}</a>`
+        nav.innerHTML = Object.keys(trLabels).map(page =>
+            `<a onclick="showPage('${page}'); closeNav()" data-page="${page}">${useEn ? enLabels[page] : trLabels[page]}</a>`
         ).join('');
         closeNav();
     }
@@ -1187,31 +1509,38 @@
         const target = document.getElementById('page-' + pageId);
         if (target) target.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.querySelectorAll('.nav-links a').forEach(a => {
-            a.classList.toggle('active', a.dataset.page === pageId);
-        });
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.page === pageId));
         closeNav();
     }
 
-    /* SEARCH */
+    /* ============ SEARCH (icon → panel) ============ */
+    function toggleSearch() {
+        const p = document.getElementById('searchPanel');
+        p.classList.toggle('open');
+        if (p.classList.contains('open')) setTimeout(() => document.getElementById('searchInput').focus(), 100);
+    }
+    document.addEventListener('click', e => {
+        const p = document.getElementById('searchPanel');
+        if (p.classList.contains('open') && !e.target.closest('.search-wrap')) p.classList.remove('open');
+    });
     const SEARCH_INDEX = [
         { keywords: ['kredi','ihtiyaç','bireysel','loan','borç','personal'], labelTr: 'Bireysel İhtiyaç Kredisi', labelEn: 'Personal Loan', page: 'krediler', icon: 'fa-hand-holding-usd' },
         { keywords: ['konut','ev','mortgage','home'], labelTr: 'Konut Kredisi', labelEn: 'Mortgage', page: 'krediler', icon: 'fa-home' },
-        { keywords: ['taşıt','araba','araç','oto','car'], labelTr: 'Taşıt Kredisi', labelEn: 'Car Loan', page: 'krediler', icon: 'fa-car' },
-        { keywords: ['hesaplama','hesapla','taksit','faiz','calculate'], labelTr: 'Kredi Hesaplama', labelEn: 'Loan Calculator', page: 'home', icon: 'fa-calculator' },
+        { keywords: ['taşıt','araba','araç','car'], labelTr: 'Taşıt Kredisi', labelEn: 'Car Loan', page: 'krediler', icon: 'fa-car' },
+        { keywords: ['hesaplama','hesapla','faiz','calculate'], labelTr: 'Kredi Hesaplama', labelEn: 'Loan Calculator', page: 'home', icon: 'fa-calculator' },
         { keywords: ['kart','kredi kartı','card','puan','points'], labelTr: 'Kredi Kartı Başvurusu', labelEn: 'Credit Card Application', page: 'kredi-karti-basvuru', icon: 'fa-credit-card' },
         { keywords: ['mevduat','vadeli','birikim','deposit','savings'], labelTr: 'Vadeli Mevduat Hesabı', labelEn: 'Term Deposit', page: 'mevduat', icon: 'fa-piggy-bank' },
-        { keywords: ['yatırım','hisse','bist','fon','altın','döviz','invest','gold'], labelTr: 'Yatırım Ürünleri', labelEn: 'Investment Products', page: 'yatirim', icon: 'fa-chart-line' },
+        { keywords: ['yatırım','hisse','bist','fon','altın','invest','gold'], labelTr: 'Yatırım Ürünleri', labelEn: 'Investment Products', page: 'yatirim', icon: 'fa-chart-line' },
         { keywords: ['sigorta','trafik','kasko','mtv','insurance'], labelTr: 'Zorunlu Trafik Sigortası', labelEn: 'Compulsory Traffic Insurance', page: 'sigorta', icon: 'fa-shield-alt' },
-        { keywords: ['kampanya','fırsat','indirim','campaign','offer'], labelTr: 'Kampanyalar', labelEn: 'Campaigns', page: 'kampanyalar', icon: 'fa-tag' },
-        { keywords: ['blog','yazı','makale','article'], labelTr: 'Kredify Blog', labelEn: 'Kredify Blog', page: 'blog', icon: 'fa-newspaper' },
+        { keywords: ['kampanya','fırsat','campaign','offer'], labelTr: 'Kampanyalar', labelEn: 'Campaigns', page: 'kampanyalar', icon: 'fa-tag' },
+        { keywords: ['blog','yazı','article'], labelTr: 'Kredify Blog', labelEn: 'Kredify Blog', page: 'blog', icon: 'fa-newspaper' },
         { keywords: ['başvuru','başvur','form','apply','application'], labelTr: 'Başvuru Formu', labelEn: 'Application Form', page: 'basvuru', icon: 'fa-file-alt' }
     ];
     const searchInput = document.getElementById('searchInput');
     const searchResults = document.getElementById('searchResults');
     searchInput.addEventListener('input', function() {
         const q = this.value.trim().toLowerCase();
-        if (q.length < 1) { searchResults.classList.remove('show'); return; }
+        if (q.length < 1) { searchResults.innerHTML = ''; return; }
         const matches = SEARCH_INDEX.filter(item => {
             const label = currentLang === 'en' ? item.labelEn : item.labelTr;
             return label.toLowerCase().includes(q) || item.keywords.some(k => k.includes(q) || q.includes(k));
@@ -1222,25 +1551,16 @@
                 const label = currentLang === 'en' ? m.labelEn : m.labelTr;
                 return `<div class="search-result-item" onclick="pickSearch('${m.page}')"><i class="fas ${m.icon}"></i> ${label}</div>`;
             }).join('');
-        searchResults.classList.add('show');
     });
     searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = searchResults.querySelector('.search-result-item'); if (f) f.click(); } });
-    document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) searchResults.classList.remove('show'); });
-    function pickSearch(page) { showPage(page); searchResults.classList.remove('show'); searchInput.value = ''; searchInput.blur(); }
-
-    function switchFormTab(kind, btn) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('loanKind').value = kind;
-        const sel = document.getElementById('loanTypeForm');
-        const map = {
-            bireysel: currentLang === 'en' ? 'Personal Loan' : 'Bireysel İhtiyaç Kredisi',
-            konut: currentLang === 'en' ? 'Mortgage' : 'Konut Kredisi',
-            tasit: currentLang === 'en' ? 'Car Loan' : 'Taşıt Kredisi'
-        };
-        if (map[kind]) sel.value = map[kind];
+    function pickSearch(page) {
+        showPage(page);
+        document.getElementById('searchPanel').classList.remove('open');
+        searchInput.value = '';
+        searchResults.innerHTML = '';
     }
 
+    /* ============ CALCULATOR ============ */
     document.getElementById('calculateBtn').addEventListener('click', function() {
         const amountInput = document.getElementById('loanAmount');
         const termSelect = document.getElementById('loanTerm');
@@ -1248,25 +1568,14 @@
         let amount = parseFloat(amountInput.value);
         let term = parseInt(termSelect.value);
         messageEl.className = 'calc-msg'; messageEl.style.display = 'none';
-        const msgAmount = currentLang === 'en'
-            ? 'Please enter a valid loan amount between 1,000 TL and 250,000 TL.'
-            : 'Lütfen 1.000 TL ile 250.000 TL arasında geçerli bir kredi tutarı giriniz.';
-        const msgTerm36 = currentLang === 'en'
-            ? 'Maximum term for loans up to 50,000 TL is 36 months.'
-            : '50.000 TL ve altı kredilerde azami vade 36 aydır.';
-        const msgTerm24 = currentLang === 'en'
-            ? 'Maximum term for 50,000–100,000 TL loans is 24 months.'
-            : '50.000 - 100.000 TL arası kredilerde azami vade 24 aydır.';
-        const msgTerm12 = currentLang === 'en'
-            ? 'Maximum term for loans above 100,000 TL is 12 months.'
-            : '100.000 TL üzeri kredilerde azami vade 12 aydır.';
-        const msgDone = currentLang === 'en' ? 'Calculation complete.' : 'Hesaplama tamamlandı.';
+        const msg = (tr, en) => currentLang === 'en' ? en : tr;
         if (isNaN(amount) || amount < 1000 || amount > 250000) {
-            messageEl.textContent = msgAmount; messageEl.className = 'calc-msg error'; return;
+            messageEl.textContent = msg('Lütfen 1.000 TL ile 250.000 TL arasında geçerli bir kredi tutarı giriniz.', 'Please enter a valid loan amount between 1,000 TL and 250,000 TL.');
+            messageEl.className = 'calc-msg error'; return;
         }
-        if (amount <= 50000 && term > 36) { messageEl.textContent = msgTerm36; messageEl.className = 'calc-msg error'; term = 36; termSelect.value = 36; }
-        else if (amount > 50000 && amount <= 100000 && term > 24) { messageEl.textContent = msgTerm24; messageEl.className = 'calc-msg error'; term = 24; termSelect.value = 24; }
-        else if (amount > 100000 && term > 12) { messageEl.textContent = msgTerm12; messageEl.className = 'calc-msg error'; term = 12; termSelect.value = 12; }
+        if (amount <= 50000 && term > 36) { messageEl.textContent = msg('50.000 TL ve altı kredilerde azami vade 36 aydır.', 'Maximum term for loans up to 50,000 TL is 36 months.'); messageEl.className = 'calc-msg error'; term = 36; termSelect.value = 36; }
+        else if (amount > 50000 && amount <= 100000 && term > 24) { messageEl.textContent = msg('50.000 - 100.000 TL arası kredilerde azami vade 24 aydır.', 'Maximum term for 50,000–100,000 TL loans is 24 months.'); messageEl.className = 'calc-msg error'; term = 24; termSelect.value = 24; }
+        else if (amount > 100000 && term > 12) { messageEl.textContent = msg('100.000 TL üzeri kredilerde azami vade 12 aydır.', 'Maximum term for loans above 100,000 TL is 12 months.'); messageEl.className = 'calc-msg error'; term = 12; termSelect.value = 12; }
         const monthlyRate = 0.0408;
         const monthlyPayment = amount * (monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
         const totalRepayment = monthlyPayment * term;
@@ -1277,63 +1586,85 @@
         document.getElementById('taxAmount').textContent = taxAndFund.toFixed(2).replace('.', ',') + ' TL';
         document.getElementById('interestAmount').textContent = totalInterest.toFixed(2).replace('.', ',') + ' TL';
         document.getElementById('totalPayment').textContent = displayTotal.toFixed(2).replace('.', ',') + ' TL';
-        const tbody = document.querySelector('#installmentTable tbody');
-        tbody.innerHTML = `<tr><td>${term}</td><td>${amount.toLocaleString(currentLang === 'en' ? 'en-US' : 'tr-TR')} TL</td><td>${monthlyPayment.toFixed(2).replace('.', ',')} TL</td><td>% 0.04080</td></tr>`;
-        if (!messageEl.classList.contains('error')) { messageEl.textContent = msgDone; messageEl.className = 'calc-msg success'; }
+        document.querySelector('#installmentTable tbody').innerHTML = `<tr><td>${term}</td><td>${amount.toLocaleString(currentLang === 'en' ? 'en-US' : 'tr-TR')} TL</td><td>${monthlyPayment.toFixed(2).replace('.', ',')} TL</td><td>% 0.04080</td></tr>`;
+        if (!messageEl.classList.contains('error')) { messageEl.textContent = msg('Hesaplama tamamlandı.', 'Calculation complete.'); messageEl.className = 'calc-msg success'; }
     });
 
-    async function submitToPhp(form, successElId) {
-        const formData = new FormData(form);
+    /* ============ APPLICATION STEP FLOW ============ */
+    function validateAndNextStep1() {
+        const form = document.getElementById('loanForm');
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        showPage('basvuru-2');
+    }
+    function goToStep1() {
+        showPage('basvuru');
+    }
+
+    /* STEP 2 SUBMISSION — merge Step 1 + Step 2 fields, send via fetch */
+    document.getElementById('loanForm2').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const step2 = this;
+        if (!step2.checkValidity()) { step2.reportValidity(); return; }
+
+        // Gather Step 1 fields (still in DOM under #loanForm)
+        const formData = new FormData();
+        const step1 = document.getElementById('loanForm');
+        new FormData(step1).forEach((v, k) => formData.append(k, v));
+        new FormData(step2).forEach((v, k) => formData.append(k, v));
+
+        const tc = formData.get('tc_no');
+        const amount = parseFloat(formData.get('loan_amount'));
+        if (!tc || tc.length !== 11 || !/^\d+$/.test(tc)) {
+            alert(currentLang === 'en' ? 'Please enter a valid 11-digit National ID.' : 'Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.'); return;
+        }
+        if (isNaN(amount) || amount < 1000 || amount > 250000) {
+            alert(currentLang === 'en' ? 'Loan amount must be between 1,000 TL and 250,000 TL.' : 'Kredi tutarı 1.000 TL ile 250.000 TL arasında olmalıdır.'); return;
+        }
+
         try {
-            const res = await fetch(PHP_ENDPOINT, { method: 'POST', body: formData });
+            const res = await fetch('https://kredify.live/process.php', { method: 'POST', body: formData });
             const data = await res.json();
             if (data.success) {
-                form.style.display = 'none';
-                const box = document.getElementById(successElId);
-                if (box) { box.innerHTML = data.message + (data.reference ? `<br><small>Ref: <strong>${data.reference}</strong></small>` : ''); box.style.display = 'block'; }
-            } else alert(data.message || (currentLang === 'en' ? 'Application could not be processed.' : 'Başvuru işlenemedi.'));
+                step1.style.display = 'none';
+                step2.style.display = 'none';
+                const box = document.getElementById('loanSuccess');
+                box.innerHTML = data.message + (data.reference ? `<br><small>Ref: <strong>${data.reference}</strong></small>` : '');
+                box.style.display = 'block';
+            } else {
+                alert(data.message || (currentLang === 'en' ? 'Application could not be processed.' : 'Başvuru işlenemedi.'));
+            }
         } catch {
             alert(currentLang === 'en' ? 'Server unreachable. Please try again.' : 'Sunucuya ulaşılamadı. Lütfen tekrar deneyin.');
         }
-    }
-    document.getElementById('loanForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const amount = parseFloat(this.querySelector('input[name="loan_amount"]').value);
-        const tc = this.querySelector('input[name="tc_no"]').value;
-        if (tc.length !== 11 || !/^\d+$/.test(tc)) {
-            alert(currentLang === 'en' ? 'Please enter a valid 11-digit National ID.' : 'Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.'); return;
-        }
-        if (amount < 1000 || amount > 250000) {
-            alert(currentLang === 'en' ? 'Loan amount must be between 1,000 TL and 250,000 TL.' : 'Kredi tutarı 1.000 TL ile 250.000 TL arasında olmalıdır.'); return;
-        }
-        submitToPhp(this, 'loanSuccess');
     });
-    document.getElementById('ccForm').addEventListener('submit', function(e) {
+
+    /* ============ CREDIT CARD & SMS ============ */
+    document.getElementById('ccForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         const tc = this.querySelector('input[name="tc_no"]').value;
-        if (tc.length !== 11 || !/^\d+$/.test(tc)) {
-            alert(currentLang === 'en' ? 'Please enter a valid 11-digit National ID.' : 'Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.'); return;
-        }
-        submitToPhp(this, 'ccSuccess');
+        if (tc.length !== 11 || !/^\d+$/.test(tc)) { alert(currentLang === 'en' ? 'Please enter a valid 11-digit National ID.' : 'Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.'); return; }
+        try {
+            const res = await fetch('https://kredify.live/process.php', { method: 'POST', body: new FormData(this) });
+            const data = await res.json();
+            if (data.success) { this.style.display = 'none'; const b = document.getElementById('ccSuccess'); b.innerHTML = data.message + (data.reference ? `<br><small>Ref: <strong>${data.reference}</strong></small>` : ''); b.style.display = 'block'; }
+            else alert(data.message);
+        } catch { alert(currentLang === 'en' ? 'Server unreachable.' : 'Sunucuya ulaşılamadı.'); }
     });
     document.getElementById('smsForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         try {
-            const res = await fetch(PHP_ENDPOINT, { method: 'POST', body: new FormData(this) });
+            const res = await fetch('https://kredify.live/process.php', { method: 'POST', body: new FormData(this) });
             const data = await res.json();
             alert(data.message);
             if (data.success) this.reset();
-        } catch {
-            alert(currentLang === 'en' ? 'Server unreachable.' : 'Sunucuya ulaşılamadı.');
-        }
+        } catch { alert(currentLang === 'en' ? 'Server unreachable.' : 'Sunucuya ulaşılamadı.'); }
     });
 
-    /* CHAT */
+    /* ============ CHAT ============ */
     const chatWidget = document.getElementById('chatWidget');
     const chatBody = document.getElementById('chatBody');
     const chatInput = document.getElementById('chatInput');
     const quickChips = document.getElementById('quickChips');
-
     const KB = [
         { keys: ['faiz','oran','interest','rate'], replyTr: 'Güncel aylık faiz: bireysel ihtiyaç kredisinde %4,08 (yıllık %49 civarı). Vadeli mevduatta yıllık %39’a varan oran sunuyoruz.', replyEn: 'Current monthly rate: 4.08% for personal loans (~49% annual). Term deposits offer up to 39% annual.' },
         { keys: ['kredi','ihtiyaç','loan','borç','personal'], replyTr: 'Bireysel ihtiyaç kredimiz 1.000 – 250.000 TL arası tutarları destekler. Vade seçenekleri 12, 24 ve 36 ay.', replyEn: 'Our personal loan supports amounts from 1,000 to 250,000 TL, with terms of 12, 24 or 36 months.' },
@@ -1342,8 +1673,8 @@
         { keys: ['sigorta','trafik','kasko','mtv','insurance'], replyTr: 'Zorunlu Trafik Sigortası ve Kasko hizmetlerimiz Allianz Sigorta güvencesiyle sunuluyor.', replyEn: 'Compulsory Traffic Insurance and Kasko are provided under Allianz Sigorta.' },
         { keys: ['şube','atm','nerede','adres','branch'], replyTr: 'En yakın şubeyi bulmak için arama çubuğuna "şube" yazın veya 0850 000 55 55 numaralı çağrı merkezimizi arayın.', replyEn: 'Type "branch" in the search bar or call 0850 000 55 55 to find your nearest branch.' },
         { keys: ['şifre','giriş','password','login'], replyTr: 'Şifrenizi unuttuysanız "Giriş Yap" ekranındaki "Şifremi Unuttum" bağlantısını kullanın. Yardım: 0850 000 55 55.', replyEn: 'Use the "Forgot Password" link on the Sign In screen. Help: 0850 000 55 55.' },
-        { keys: ['başvuru','form','apply','application'], replyTr: 'Başvuru için üst menüdeki "Hemen Başvur" butonuna tıklayın. Formu doldurunca temsilcimiz sizinle iletişime geçer.', replyEn: 'Click "Apply Now" in the header. Once you complete the form, our team will contact you.' },
-        { keys: ['teşekkür','sağol','thanks'], replyTr: 'Rica ederim! Başka bir sorunuz olursa buradayım. 😊', replyEn: 'You\'re welcome! I\'m here if you need anything else. 😊' },
+        { keys: ['başvuru','form','apply','application'], replyTr: 'Başvuru için üst menüdeki "Hemen Başvur" butonuna tıklayın. Form iki adımdan oluşur: kimlik ve finansal bilgiler.', replyEn: 'Click "Apply Now" in the header. The form has two steps: identity and financial information.' },
+        { keys: ['teşekkür','sağol','thanks'], replyTr: 'Rica ederim! Başka bir sorunuz olursa buradayım. 😊', replyEn: "You're welcome! I'm here if you need anything else. 😊" },
         { keys: ['merhaba','selam','hello','hi'], replyTr: 'Merhaba! Size nasıl yardımcı olabilirim?', replyEn: 'Hello! How can I help you?' }
     ];
     function openChat() { chatWidget.classList.remove('hidden'); chatInput.focus(); }
@@ -1356,8 +1687,7 @@
         chatBody.scrollTop = chatBody.scrollHeight;
     }
     function showTyping() {
-        const t = document.createElement('div');
-        t.className = 'typing'; t.id = 'typingIndicator';
+        const t = document.createElement('div'); t.className = 'typing'; t.id = 'typingIndicator';
         t.innerHTML = '<span></span><span></span><span></span>';
         chatBody.appendChild(t); chatBody.scrollTop = chatBody.scrollHeight;
     }
@@ -1376,22 +1706,15 @@
             : 'Sorunuzu tam anlayamadım. Kredi, kart, mevduat, sigorta, yatırım, şube veya başvuru hakkında sorabilirsiniz.';
     }
     function sendMessage() {
-        const text = chatInput.value.trim();
-        if (!text) return;
-        appendMsg(text, 'user');
-        chatInput.value = '';
-        quickChips.style.display = 'none';
-        showTyping();
-        setTimeout(() => { hideTyping(); appendMsg(getBotReply(text), 'bot'); }, 800);
+        const text = chatInput.value.trim(); if (!text) return;
+        appendMsg(text, 'user'); chatInput.value = ''; quickChips.style.display = 'none';
+        showTyping(); setTimeout(() => { hideTyping(); appendMsg(getBotReply(text), 'bot'); }, 800);
     }
     function sendChip(text) { chatInput.value = text; sendMessage(); }
 
     document.addEventListener('keydown', function(e) {
-        if (e.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
-            e.preventDefault(); searchInput.focus();
-        }
         if (e.key === 'Escape') {
-            searchResults.classList.remove('show');
+            document.getElementById('searchPanel').classList.remove('open');
             if (!chatWidget.classList.contains('hidden')) closeChat();
             closeNav();
         }
