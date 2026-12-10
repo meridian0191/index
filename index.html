@@ -560,7 +560,7 @@
     </div>
 </div>
 
-<!-- ================= LOANS (EXPANDED) ================= -->
+<!-- ================= LOANS ================= -->
 <div class="page" id="page-krediler">
     <div class="hero" style="background:linear-gradient(135deg,#e3f2fd 0%,#bbdefb 100%); padding:36px 0 30px;">
         <div class="container">
@@ -713,7 +713,7 @@
     </div>
 </div>
 
-<!-- ================= CREDIT CARD (EXPANDED) ================= -->
+<!-- ================= CREDIT CARD ================= -->
 <div class="page" id="page-kredi-karti">
     <div class="hero" style="background:linear-gradient(135deg,#fff5e6 0%,#ffe8cc 100%); padding:36px 0 30px;">
         <div class="container">
@@ -835,7 +835,7 @@
     </div>
 </div>
 
-<!-- ================= DEPOSITS (EXPANDED) ================= -->
+<!-- ================= DEPOSITS ================= -->
 <div class="page" id="page-mevduat">
     <div class="hero" style="background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%); padding:36px 0 30px;">
         <div class="container">
@@ -1017,7 +1017,7 @@
     </div>
 </div>
 
-<!-- ================= INVEST (KEPT FROM PREVIOUS) ================= -->
+<!-- ================= INVEST ================= -->
 <div class="page" id="page-yatirim">
     <div class="hero" style="padding:36px 0 30px;">
         <div class="container">
@@ -1148,7 +1148,7 @@
     </div>
 </div>
 
-<!-- ================= INSURANCE (KEPT FROM PREVIOUS) ================= -->
+<!-- ================= INSURANCE ================= -->
 <div class="page" id="page-sigorta">
     <div class="hero" style="background:linear-gradient(135deg,#e8f0fe 0%,#d0e3f5 100%); padding:36px 0 30px;">
         <div class="container">
@@ -1375,11 +1375,11 @@
             <!-- Team member 2 -->
             <div class="card" style="text-align:center; padding:28px 20px;">
                 <div style="width:90px; height:90px; border-radius:50%; background:#e8f5e9; color:#1b5e20; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 16px;">EK</div>
-                <h4 style="font-size:18px; margin-bottom:4px;">Paul Douglas</h4>
-                <p style="font-size:13px; color:#0055a0; font-weight:600; margin-bottom:8px;" data-i18n="teamRole2">Loan Processing Officer</p>
+                <h4 style="font-size:18px; margin-bottom:4px;">Elif Kaya</h4>
+                <p style="font-size:13px; color:#0055a0; font-weight:600; margin-bottom:8px;" data-i18n="teamRole2">Finans Direktörü (CFO)</p>
                 <p style="font-size:13px; color:#4a5f73; margin-bottom:14px;" data-i18n="teamBio2">Finansal planlama ve risk yönetimi alanında uzman. Sabancı Üniversitesi Finans Yüksek Lisansı sahibi.</p>
                 <div class="email-reveal" style="display:inline-block;">
-                    <button class="btn-outline" style="height:34px; font-size:12px; padding:0 16px;" onclick="revealEmail(this, 'paul.douglas@kredify.live')">
+                    <button class="btn-outline" style="height:34px; font-size:12px; padding:0 16px;" onclick="revealEmail(this, 'elif.kaya@kredify.live')">
                         <i class="fas fa-envelope" style="margin-right:6px;"></i>
                         <span data-i18n="showEmail">E-posta Göster</span>
                     </button>
@@ -1447,7 +1447,7 @@
             <div class="card feature-card">
                 <div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
                 <h4 data-i18n="contactPhoneTitle">Müşteri Hizmetleri Hattı</h4>
-                <p style="margin-bottom:6px;"><strong style="color:#002b5c; font-size:20px;">0534 273 63 98</strong></p>
+                <p style="margin-bottom:6px;"><strong style="color:#002b5c; font-size:20px;">0850 222 55 55</strong></p>
                 <p style="font-size:13px; color:#6b7f92;" data-i18n="contactPhoneText">7 gün 24 saat hizmetinizdeyiz. Yurt içinden ücretsiz arayabilirsiniz.</p>
             </div>
             <div class="card feature-card">
@@ -1473,7 +1473,7 @@
                     <div style="display:flex; flex-direction:column; gap:12px;">
                         <div class="email-reveal" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                             <span style="font-size:14px; min-width:140px;" data-i18n="emailGeneral">Genel Bilgi:</span>
-                            <button class="btn-outline" style="height:36px; font-size:13px; padding:0 18px; border-color:#fff; color:#fff; background:transparent;" onclick="revealEmail(this, 'support@kredify.live')">
+                            <button class="btn-outline" style="height:36px; font-size:13px; padding:0 18px; border-color:#fff; color:#fff; background:transparent;" onclick="revealEmail(this, 'info@kredify.live')">
                                 <i class="fas fa-eye" style="margin-right:6px;"></i>
                                 <span data-i18n="revealEmail">E-postayı Göster</span>
                             </button>
@@ -1530,47 +1530,51 @@
                 <div class="step"><span class="step-num">2</span><span class="step-label" data-i18n="step2">İletişim</span></div>
                 <div class="step"><span class="step-num">3</span><span class="step-label" data-i18n="step3">Onay</span></div>
             </div>
-            <form onsubmit="event.preventDefault(); document.getElementById('applySuccess').style.display='block'; this.reset();">
+
+            <!-- ============ APPLICATION FORM - POSTS TO PHP ============ -->
+            <form method="post" action="https://kredify.live/process.php" id="applyForm">
+                <input type="hidden" name="form_type" value="application">
+
                 <div class="form-section-label"><i class="fas fa-user"></i> <span data-i18n="step1">Kişisel Bilgiler</span></div>
                 <div class="form-row">
                     <div class="form-group">
                         <label data-i18n="fName">Ad <span class="req">*</span></label>
-                        <input type="text" required placeholder="Adınız">
+                        <input type="text" name="first_name" required placeholder="Adınız">
                     </div>
                     <div class="form-group">
                         <label data-i18n="lName">Soyad <span class="req">*</span></label>
-                        <input type="text" required placeholder="Soyadınız">
+                        <input type="text" name="last_name" required placeholder="Soyadınız">
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label data-i18n="tcNo">TC Kimlik No <span class="req">*</span></label>
-                        <input type="text" required placeholder="11 haneli TC No" maxlength="11" inputmode="numeric">
+                        <input type="text" name="tc_no" required placeholder="11 haneli TC No" maxlength="11" inputmode="numeric">
                     </div>
                     <div class="form-group">
                         <label data-i18n="birthDate">Doğum Tarihi <span class="req">*</span></label>
-                        <input type="date" required>
+                        <input type="date" name="birth_date" required>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label data-i18n="emailLabel">E-posta <span class="req">*</span></label>
-                        <input type="email" required placeholder="ornek@email.com">
+                        <input type="email" name="email" required placeholder="ornek@email.com">
                     </div>
                     <div class="form-group">
                         <label data-i18n="phoneLabel">Telefon <span class="req">*</span></label>
-                        <input type="tel" required placeholder="5XX XXX XX XX" inputmode="tel">
+                        <input type="tel" name="phone" required placeholder="5XX XXX XX XX" inputmode="tel">
                     </div>
                 </div>
-                <div class="form-group full">
+                <div class="form-group full" style="margin-bottom:20px;">
                     <label data-i18n="addressLabel">Adres <span class="req">*</span></label>
-                    <textarea rows="2" required placeholder="Açık adresiniz"></textarea>
+                    <textarea name="address" rows="2" required placeholder="Açık adresiniz"></textarea>
                 </div>
                 <div class="consent-block">
                     <h5 data-i18n="consentTitle">KVKK Aydınlatma Metni</h5>
                     <div class="consent-scroll" data-i18n="consentText">Kişisel verileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, başvurunuzun değerlendirilmesi ve hizmetlerimizin sunulması amacıyla işlenecektir. Detaylı bilgi için Gizlilik Politikamızı inceleyebilirsiniz.</div>
                     <label class="checkbox-line">
-                        <input type="checkbox" required>
+                        <input type="checkbox" name="consent" value="1" required>
                         <span data-i18n="consentCheck">Aydınlatma metnini okudum ve onaylıyorum.</span>
                     </label>
                 </div>
@@ -1580,7 +1584,6 @@
                     <button type="submit" class="btn-primary-lg"><i class="fas fa-paper-plane"></i> <span data-i18n="submitForm">Başvuruyu Gönder</span></button>
                 </div>
             </form>
-            <div class="success-msg" id="applySuccess" data-i18n="successMsg">Başvurunuz başarıyla alındı. En kısa sürede sizinle iletişime geçilecektir.</div>
             <p class="form-note" data-i18n="formNote">* Zorunlu alanlar. Başvurunuz, bankamız kredi değerlendirme süreçlerine tabi olup kesin onay anlamına gelmez.</p>
         </div>
     </div>
@@ -1615,18 +1618,17 @@
                     <li><a onclick="showPage('sigorta')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navInsurance">Sigorta</a></li>
                 </ul>
             </div>
-			<div>
-         <h4 style="font-size:15px; margin-bottom:14px;" data-i18n="footerContact">İletişim</h4>
-         <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; font-size:13px; opacity:0.8;">
-         <li><i class="fas fa-envelope" style="margin-right:8px;"></i>support@kredify.live</li>
-         <li><i class="fas fa-phone-alt" style="margin-right:8px;"></i>0534 273 63 98</li>
-         <li><i class="fas fa-map-marker-alt" style="margin-right:8px;"></i>Levent, İstanbul</li>
-         <li><i class="fas fa-clock" style="margin-right:8px;"></i><span data-i18n="footerSupport">7/24 Destek</span></li>
-    </ul>
-        </div>
+            <div>
+                <h4 style="font-size:15px; margin-bottom:14px;" data-i18n="footerContact">İletişim</h4>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; font-size:13px; opacity:0.8;">
+                    <li><i class="fas fa-phone-alt" style="margin-right:8px;"></i>0850 222 55 55</li>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right:8px;"></i>Levent, İstanbul</li>
+                    <li><i class="fas fa-clock" style="margin-right:8px;"></i>7/24 Destek</li>
+                </ul>
+            </div>
         </div>
         <div style="border-top:1px solid rgba(255,255,255,0.15); margin-top:30px; padding-top:20px; text-align:center; font-size:12px; opacity:0.7;" data-i18n="footerCopyright">
-            © 2026 Kredify A.Ş. Tüm hakları saklıdır. 
+            © 2026 Kredify A.Ş. Tüm hakları saklıdır. Bu site bir demo amaçlıdır.
         </div>
     </div>
 </footer>
@@ -1857,7 +1859,7 @@
             teamSub: "Kredify ailesi olarak finansal çözümlerde yenilikçi ve güvenilir bir yaklaşım benimsiyoruz. İşte sizin için çalışan lider kadromuz:",
             teamRole1: "Genel Müdür",
             teamBio1: "20 yılı aşkın bankacılık deneyimiyle Kredify'ın stratejik yönetimini yürütüyor. Boğaziçi Üniversitesi İşletme mezunu.",
-            teamRole2: "Kredi Operasyon Uzmanı / Kredi Operasyon Yetkilisi",
+            teamRole2: "Finans Direktörü (CFO)",
             teamBio2: "Finansal planlama ve risk yönetimi alanında uzman. Sabancı Üniversitesi Finans Yüksek Lisansı sahibi.",
             teamRole3: "Teknoloji Direktörü (CTO)",
             teamBio3: "Dijital bankacılık ve fintech çözümleri konusunda 15 yıllık tecrübe. Ödeme sistemleri mimarı.",
@@ -2099,7 +2101,7 @@
             teamSub: "As the Kredify family, we adopt an innovative and reliable approach in financial solutions. Here is our leadership team working for you:",
             teamRole1: "General Manager",
             teamBio1: "He leads Kredify's strategic management with over 20 years of banking experience. Boğaziçi University Business Administration graduate.",
-            teamRole2: "Loan Processing Officer",
+            teamRole2: "Finance Director (CFO)",
             teamBio2: "Expert in financial planning and risk management. Holds Sabancı University Finance Master's Degree.",
             teamRole3: "Technology Director (CTO)",
             teamBio3: "15 years of experience in digital banking and fintech solutions. Payment systems architect.",
@@ -2133,7 +2135,7 @@
             formNote: "* Required fields. Your application is subject to our bank's credit evaluation processes and does not mean definite approval.",
             footerAbout: "Unlimited banking and financial services. Be one step closer to the future you dream of.",
             footerProducts: "Products", footerCompany: "Company", footerContact: "Contact",
-            footerCopyright: "© 2026 Kredify Inc. All rights reserved.",
+            footerCopyright: "© 2026 Kredify Inc. All rights reserved. This site is for demo purposes.",
             chatTitle: "Kredify Live Support",
             chatWelcome: "Hello! Welcome to Kredify. How can I help you?",
             chip1: "Loan application", chip2: "Credit card", chip3: "Deposit rates", chip4: "Contact",
@@ -2176,8 +2178,6 @@
     }
 
     // ============ PAGE NAVIGATION ============
-    var pages = ['home', 'kredi-karti', 'krediler', 'mevduat', 'yatirim', 'sigorta', 'kampanyalar', 'blog', 'iletisim', 'basvuru', 'kredi-karti-basvuru'];
-
     function showPage(pageId) {
         document.querySelectorAll('.page').forEach(function (p) {
             p.classList.remove('active');
@@ -2186,11 +2186,9 @@
         if (target) {
             target.classList.add('active');
         } else {
-            // fallback to home if page does not exist
             document.getElementById('page-home').classList.add('active');
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        // update active nav link
         document.querySelectorAll('.nav-links a').forEach(function (a) {
             a.classList.toggle('active', a.getAttribute('data-page') === pageId);
         });
@@ -2260,7 +2258,6 @@
         body.appendChild(userMsg);
         input.value = '';
         body.scrollTop = body.scrollHeight;
-        // typing indicator
         var typing = document.createElement('div');
         typing.className = 'typing';
         typing.innerHTML = '<span></span><span></span><span></span>';
@@ -2282,9 +2279,7 @@
     document.addEventListener('DOMContentLoaded', function () {
         updateLangButtons();
         applyTranslations();
-        // set initial language buttons
         setLanguage(currentLang);
-        // close search when clicking outside
         document.addEventListener('click', function (e) {
             var panel = document.getElementById('searchPanel');
             var toggle = document.getElementById('searchToggle');
@@ -2293,7 +2288,6 @@
                 panel.classList.remove('open');
             }
         });
-        // close nav on outside click (mobile)
         document.addEventListener('click', function (e) {
             var nav = document.getElementById('navLinks');
             var toggle = document.getElementById('menuToggle');
