@@ -396,6 +396,7 @@
             <a onclick="showPage('sigorta'); closeNav()" data-page="sigorta" data-i18n="navInsurance">Sigorta</a>
             <a onclick="showPage('kampanyalar'); closeNav()" data-page="kampanyalar" data-i18n="navCampaigns">Kampanyalar</a>
             <a onclick="showPage('blog'); closeNav()" data-page="blog" data-i18n="navBlog">Blog</a>
+            <a onclick="showPage('iletisim'); closeNav()" data-page="iletisim" data-i18n="navContact">İletişim</a>
         </nav>
         <div class="header-actions">
             <div class="search-wrap">
@@ -1323,1159 +1324,984 @@
         </div>
     </div>
 
-    <div class="container section" style="padding-top:0;">
-        <div class="help-strip">
-            <div><h3 data-i18n="insCtaTitle">Hemen teklif almak ister misiniz?</h3><p data-i18n="insCtaText">Uzman ekibimiz size en uygun sigorta çözümünü sunmak için hazır.</p></div>
-            <button class="btn-primary" onclick="openChat()" data-i18n="onlineService">ONLINE HİZMET</button>
-        </div>
-        <p class="calc-note" data-i18n="insPdfNote">PDF dosyalarını okumak için bilgisayarınızda Adobe Acrobat Reader kurulu olmalıdır.</p>
+    <div class="container legal">
+        <p data-i18n="insuranceLegalText">Sigorta ürünleri, ilgili sigorta şirketlerinin genel ve özel şartlarına tabidir. Poliçe teminatları ve istisnaları hakkında detaylı bilgi için poliçe metnini inceleyiniz. Kredify A.Ş. sigorta acentesi olarak aracılık hizmeti sunmaktadır.</p>
     </div>
 </div>
 
-<!-- ================= CAMPAIGNS (KEPT FROM PREVIOUS) ================= -->
-<div class="page" id="page-kampanyalar">
-    <div class="hero" style="padding:36px 0 30px;">
+<!-- ================= CONTACT / TEAM PAGE ================= -->
+<div class="page" id="page-iletisim">
+    <div class="hero" style="background:linear-gradient(135deg,#f0f7ff 0%,#e1f0fa 100%); padding:36px 0 30px;">
         <div class="container">
-            <h1 data-i18n="campaignsTitle">Kampanyalar</h1>
-            <div class="subhead"><i class="fas fa-tag"></i> <span data-i18n="campaignsHeroSub">Size özel fırsatları kaçırmayın</span></div>
-            <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&q=80" alt="Kampanya" style="width:100%; max-height:260px; object-fit:cover; border-radius:20px; margin-top:8px;" loading="lazy">
-        </div>
-    </div>
-
-    <div class="container" style="padding-top:8px;">
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;">
-            <button class="tab-btn active" onclick="filterCampaigns('all', this)" data-i18n="filterAll">Tümü</button>
-            <button class="tab-btn" onclick="filterCampaigns('kredi', this)" data-i18n="filterLoan">Kredi</button>
-            <button class="tab-btn" onclick="filterCampaigns('kart', this)" data-i18n="filterCard">Kart</button>
-            <button class="tab-btn" onclick="filterCampaigns('mevduat', this)" data-i18n="filterDeposit">Mevduat</button>
-            <button class="tab-btn" onclick="filterCampaigns('sigorta', this)" data-i18n="filterInsurance">Sigorta</button>
-        </div>
-    </div>
-
-    <div class="container section" style="padding-top:0;">
-        <div class="card-grid" id="campaignsGrid">
-            <div class="card campaign-card" data-cat="kart">
-                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Kart" loading="lazy">
-                <div class="body">
-                    <span class="badge" style="margin-bottom:10px;" data-i18n="badgeNew">Yeni</span>
-                    <h4 data-i18n="camp1Title">Alışverişte 5 Kat KredifyPuan</h4>
-                    <p data-i18n="camp1Text">Anlaşmalı market, akaryakıt ve giyim mağazalarında 5 kat puan kazanın.</p>
-                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp1Date">31 Aralık 2026’ya kadar</span></p>
-                    <p class="meta" onclick="showPage('kredi-karti-basvuru')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+            <h1 data-i18n="contactTitle">Bize Ulaşın</h1>
+            <div class="subhead"><i class="fas fa-headset"></i> <span data-i18n="contactHeroSub">Uzman ekibimiz ve çözüm ortaklarımızla her zaman yanınızdayız</span></div>
+            <div class="hero-cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+                <div class="hero-card" style="display:flex; align-items:center; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" alt="Müşteri hizmetleri" style="width:140px;height:120px;object-fit:cover;">
+                    <div class="body" style="padding:16px 20px;">
+                        <h3 style="font-size:16px; margin-bottom:6px;" data-i18n="contactHero1Title">Müşteri Hizmetleri</h3>
+                        <p style="font-size:13px; margin-bottom:0; min-height:0;" data-i18n="contactHero1Text">7/24 canlı destek ve telefon hattı.</p>
+                    </div>
                 </div>
-            </div>
-            <div class="card campaign-card" data-cat="kredi">
-                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="Konut" loading="lazy">
-                <div class="body">
-                    <span class="badge" style="margin-bottom:10px;" data-i18n="badgePopular">Popüler</span>
-                    <h4 data-i18n="camp2Title">Konut Kredisinde 12 Ay Ödemesiz</h4>
-                    <p data-i18n="camp2Text">İlk 12 ay anapara ödemesiz, sadece faiz ödeyerek ev sahibi olun.</p>
-                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp2Date">30 Haziran 2027’ye kadar</span></p>
-                    <p class="meta" onclick="showPage('basvuru')" data-i18n="campJoin">Kampanyaya Katıl →</p>
-                </div>
-            </div>
-            <div class="card campaign-card" data-cat="mevduat">
-                <img src="https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?auto=format&fit=crop&w=600&q=80" alt="Mevduat" loading="lazy">
-                <div class="body">
-                    <span class="badge" style="margin-bottom:10px;" data-i18n="badgeNew">Yeni</span>
-                    <h4 data-i18n="camp3Title">Mevduatta Hoş Geldin Faizi</h4>
-                    <p data-i18n="camp3Text">Yeni mevduat müşterilerine ilk 3 ay boyunca ekstra %2 faiz avantajı.</p>
-                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp3Date">Süresiz</span></p>
-                    <p class="meta" onclick="showPage('mevduat')" data-i18n="campJoin">Kampanyaya Katıl →</p>
-                </div>
-            </div>
-            <div class="card campaign-card" data-cat="sigorta">
-                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80" alt="Sigorta" loading="lazy">
-                <div class="body">
-                    <h4 data-i18n="camp4Title">Kasko’da %25 İndirim</h4>
-                    <p data-i18n="camp4Text">Kredify müşterilerine özel kasko poliçelerinde %25’e varan indirim.</p>
-                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp4Date">31 Mart 2027’ye kadar</span></p>
-                    <p class="meta" onclick="showPage('sigorta')" data-i18n="campJoin">Kampanyaya Katıl →</p>
-                </div>
-            </div>
-            <div class="card campaign-card" data-cat="kart">
-                <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=600&q=80" alt="Taksit" loading="lazy">
-                <div class="body">
-                    <h4 data-i18n="camp5Title">Kredi Kartında 12 Aya Varan Taksit</h4>
-                    <p data-i18n="camp5Text">Elektronik, beyaz eşya ve mobilya alışverişlerinde 12 aya varan taksit.</p>
-                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp5Date">30 Eylül 2027’ye kadar</span></p>
-                    <p class="meta" onclick="showPage('kredi-karti-basvuru')" data-i18n="campJoin">Kampanyaya Katıl →</p>
-                </div>
-            </div>
-            <div class="card campaign-card" data-cat="kredi">
-                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="İhtiyaç" loading="lazy">
-                <div class="body">
-                    <h4 data-i18n="camp6Title">İhtiyaç Kredisinde Masraf Yok</h4>
-                    <p data-i18n="camp6Text">Bireysel ihtiyaç kredisinde dosya masrafı ve tahsis ücreti alınmaz.</p>
-                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp6Date">31 Aralık 2026’ya kadar</span></p>
-                    <p class="meta" onclick="showPage('basvuru')" data-i18n="campJoin">Kampanyaya Katıl →</p>
-                </div>
-            </div>
-            <div class="card campaign-card" data-cat="mevduat">
-                <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80" alt="Birikim" loading="lazy">
-                <div class="body">
-                    <h4 data-i18n="camp7Title">Birikim Hesabında 500 TL Hediye</h4>
-                    <p data-i18n="camp7Text">Düzenli birikim talimatı veren müşterilerimize 500 TL nakit hediye.</p>
-                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp7Date">31 Aralık 2026’ya kadar</span></p>
-                    <p class="meta" onclick="showPage('mevduat')" data-i18n="campJoin">Kampanyaya Katıl →</p>
-                </div>
-            </div>
-            <div class="card campaign-card" data-cat="sigorta">
-                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="DASK" loading="lazy">
-                <div class="body">
-                    <h4 data-i18n="camp8Title">DASK’ta 3 Taksit Fırsatı</h4>
-                    <p data-i18n="camp8Text">Kredi kartınıza 3 taksitle DASK poliçesi yaptırın, bütçenizi rahatlatın.</p>
-                    <p style="font-size:12px; color:#c62828; margin-top:8px;"><i class="far fa-clock"></i> <span data-i18n="camp8Date">31 Ağustos 2027’ye kadar</span></p>
-                    <p class="meta" onclick="showPage('sigorta')" data-i18n="campJoin">Kampanyaya Katıl →</p>
+                <div class="hero-card" style="display:flex; align-items:center; overflow:hidden;">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80" alt="Uzman ekip" style="width:140px;height:120px;object-fit:cover;">
+                    <div class="body" style="padding:16px 20px;">
+                        <h3 style="font-size:16px; margin-bottom:6px;" data-i18n="contactHero2Title">Uzman Ekibimiz</h3>
+                        <p style="font-size:13px; margin-bottom:0; min-height:0;" data-i18n="contactHero2Text">Alanında uzman kadromuzla tanışın.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Team Section -->
     <div class="container section">
-        <h2 class="section-title" data-i18n="campHowTitle">Kampanya nasıl kullanılır?</h2>
-        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
-            <div class="card" style="padding:24px; text-align:center;">
-                <div style="width:56px; height:56px; background:#e8f0fe; color:#0055a0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; margin:0 auto 14px;">1</div>
-                <h4 style="font-size:16px;" data-i18n="campHow1Title">Kampanyayı seçin</h4>
-                <p data-i18n="campHow1Text">İlgilendiğiniz kampanyaya tıklayın ve şartları inceleyin.</p>
+        <h2 class="section-title" data-i18n="teamTitle">Yönetim Ekibimiz</h2>
+        <p style="color:#4a5f73; font-size:15px; margin-bottom:28px; max-width:720px;" data-i18n="teamSub">Kredify ailesi olarak finansal çözümlerde yenilikçi ve güvenilir bir yaklaşım benimsiyoruz. İşte sizin için çalışan lider kadromuz:</p>
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;">
+            <!-- Team member 1 -->
+            <div class="card" style="text-align:center; padding:28px 20px;">
+                <div style="width:90px; height:90px; border-radius:50%; background:#e8f0fe; color:#0055a0; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 16px;">AY</div>
+                <h4 style="font-size:18px; margin-bottom:4px;">Ahmet Yılmaz</h4>
+                <p style="font-size:13px; color:#0055a0; font-weight:600; margin-bottom:8px;" data-i18n="teamRole1">Genel Müdür</p>
+                <p style="font-size:13px; color:#4a5f73; margin-bottom:14px;" data-i18n="teamBio1">20 yılı aşkın bankacılık deneyimiyle Kredify'ın stratejik yönetimini yürütüyor. Boğaziçi Üniversitesi İşletme mezunu.</p>
+                <div class="email-reveal" style="display:inline-block;">
+                    <button class="btn-outline" style="height:34px; font-size:12px; padding:0 16px;" onclick="revealEmail(this, 'ahmet.yilmaz@kredify.live')">
+                        <i class="fas fa-envelope" style="margin-right:6px;"></i>
+                        <span data-i18n="showEmail">E-posta Göster</span>
+                    </button>
+                </div>
             </div>
-            <div class="card" style="padding:24px; text-align:center;">
-                <div style="width:56px; height:56px; background:#e8f0fe; color:#0055a0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; margin:0 auto 14px;">2</div>
-                <h4 style="font-size:16px;" data-i18n="campHow2Title">Başvurunuzu yapın</h4>
-                <p data-i18n="campHow2Text">İlgili ürün için başvuru formunu doldurun veya mobil uygulamadan işlem yapın.</p>
+            <!-- Team member 2 -->
+            <div class="card" style="text-align:center; padding:28px 20px;">
+                <div style="width:90px; height:90px; border-radius:50%; background:#e8f5e9; color:#1b5e20; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 16px;">EK</div>
+                <h4 style="font-size:18px; margin-bottom:4px;">Elif Kaya</h4>
+                <p style="font-size:13px; color:#0055a0; font-weight:600; margin-bottom:8px;" data-i18n="teamRole2">Finans Direktörü (CFO)</p>
+                <p style="font-size:13px; color:#4a5f73; margin-bottom:14px;" data-i18n="teamBio2">Finansal planlama ve risk yönetimi alanında uzman. Sabancı Üniversitesi Finans Yüksek Lisansı sahibi.</p>
+                <div class="email-reveal" style="display:inline-block;">
+                    <button class="btn-outline" style="height:34px; font-size:12px; padding:0 16px;" onclick="revealEmail(this, 'elif.kaya@kredify.live')">
+                        <i class="fas fa-envelope" style="margin-right:6px;"></i>
+                        <span data-i18n="showEmail">E-posta Göster</span>
+                    </button>
+                </div>
             </div>
-            <div class="card" style="padding:24px; text-align:center;">
-                <div style="width:56px; height:56px; background:#e8f0fe; color:#0055a0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; margin:0 auto 14px;">3</div>
-                <h4 style="font-size:16px;" data-i18n="campHow3Title">Avantajdan yararlanın</h4>
-                <p data-i18n="campHow3Text">Onay sonrası avantajlar otomatik olarak hesabınıza tanımlanır.</p>
+            <!-- Team member 3 -->
+            <div class="card" style="text-align:center; padding:28px 20px;">
+                <div style="width:90px; height:90px; border-radius:50%; background:#e3f2fd; color:#0d47a1; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 16px;">MD</div>
+                <h4 style="font-size:18px; margin-bottom:4px;">Mehmet Demir</h4>
+                <p style="font-size:13px; color:#0055a0; font-weight:600; margin-bottom:8px;" data-i18n="teamRole3">Teknoloji Direktörü (CTO)</p>
+                <p style="font-size:13px; color:#4a5f73; margin-bottom:14px;" data-i18n="teamBio3">Dijital bankacılık ve fintech çözümleri konusunda 15 yıllık tecrübe. Ödeme sistemleri mimarı.</p>
+                <div class="email-reveal" style="display:inline-block;">
+                    <button class="btn-outline" style="height:34px; font-size:12px; padding:0 16px;" onclick="revealEmail(this, 'mehmet.demir@kredify.live')">
+                        <i class="fas fa-envelope" style="margin-right:6px;"></i>
+                        <span data-i18n="showEmail">E-posta Göster</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Team member 4 -->
+            <div class="card" style="text-align:center; padding:28px 20px;">
+                <div style="width:90px; height:90px; border-radius:50%; background:#f3e5f5; color:#4a148c; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 16px;">ZŞ</div>
+                <h4 style="font-size:18px; margin-bottom:4px;">Zeynep Şahin</h4>
+                <p style="font-size:13px; color:#0055a0; font-weight:600; margin-bottom:8px;" data-i18n="teamRole4">Pazarlama Direktörü (CMO)</p>
+                <p style="font-size:13px; color:#4a5f73; margin-bottom:14px;" data-i18n="teamBio4">Marka yönetimi ve dijital pazarlama stratejileri konusunda uzman. Müşteri deneyimi odaklı projeler yürütüyor.</p>
+                <div class="email-reveal" style="display:inline-block;">
+                    <button class="btn-outline" style="height:34px; font-size:12px; padding:0 16px;" onclick="revealEmail(this, 'zeynep.sahin@kredify.live')">
+                        <i class="fas fa-envelope" style="margin-right:6px;"></i>
+                        <span data-i18n="showEmail">E-posta Göster</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Team member 5 -->
+            <div class="card" style="text-align:center; padding:28px 20px;">
+                <div style="width:90px; height:90px; border-radius:50%; background:#fff5e6; color:#7a4a00; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 16px;">CA</div>
+                <h4 style="font-size:18px; margin-bottom:4px;">Can Aydın</h4>
+                <p style="font-size:13px; color:#0055a0; font-weight:600; margin-bottom:8px;" data-i18n="teamRole5">Kredi ve Risk Yönetimi Direktörü</p>
+                <p style="font-size:13px; color:#4a5f73; margin-bottom:14px;" data-i18n="teamBio5">Kredi değerlendirme ve portföy risk analizi alanlarında 12 yıllık deneyim. Aktüerya bilimleri mezunu.</p>
+                <div class="email-reveal" style="display:inline-block;">
+                    <button class="btn-outline" style="height:34px; font-size:12px; padding:0 16px;" onclick="revealEmail(this, 'can.aydin@kredify.live')">
+                        <i class="fas fa-envelope" style="margin-right:6px;"></i>
+                        <span data-i18n="showEmail">E-posta Göster</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Team member 6 -->
+            <div class="card" style="text-align:center; padding:28px 20px;">
+                <div style="width:90px; height:90px; border-radius:50%; background:#fce4ec; color:#880e4f; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 16px;">SD</div>
+                <h4 style="font-size:18px; margin-bottom:4px;">Selin Doğan</h4>
+                <p style="font-size:13px; color:#0055a0; font-weight:600; margin-bottom:8px;" data-i18n="teamRole6">Müşteri Deneyimi Direktörü</p>
+                <p style="font-size:13px; color:#4a5f73; margin-bottom:14px;" data-i18n="teamBio6">Müşteri yolculuğu tasarımı ve hizmet kalitesi yönetimi alanında uzmanlaşmış. Koç Üniversitesi mezunu.</p>
+                <div class="email-reveal" style="display:inline-block;">
+                    <button class="btn-outline" style="height:34px; font-size:12px; padding:0 16px;" onclick="revealEmail(this, 'selin.dogan@kredify.live')">
+                        <i class="fas fa-envelope" style="margin-right:6px;"></i>
+                        <span data-i18n="showEmail">E-posta Göster</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="container section" style="padding-top:0;">
-        <div style="background:linear-gradient(135deg,#002b5c 0%,#0055a0 100%); border-radius:24px; padding:40px 44px; color:#fff; display:flex; flex-wrap:wrap; align-items:center; gap:28px;">
-            <div style="flex:1; min-width:240px;">
-                <h2 style="font-size:24px; margin-bottom:8px;" data-i18n="newsletterTitle">Yeni kampanyalardan ilk siz haberdar olun</h2>
-                <p style="opacity:0.9; font-size:15px;" data-i18n="newsletterText">E-posta bültenimize abone olun, fırsatları kaçırmayın.</p>
+    <!-- Contact Info Section -->
+    <div class="container section">
+        <h2 class="section-title" data-i18n="contactInfoTitle">İletişim Bilgileri</h2>
+        <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+            <div class="card feature-card">
+                <div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
+                <h4 data-i18n="contactPhoneTitle">Müşteri Hizmetleri Hattı</h4>
+                <p style="margin-bottom:6px;"><strong style="color:#002b5c; font-size:20px;">0850 222 55 55</strong></p>
+                <p style="font-size:13px; color:#6b7f92;" data-i18n="contactPhoneText">7 gün 24 saat hizmetinizdeyiz. Yurt içinden ücretsiz arayabilirsiniz.</p>
             </div>
-            <form onsubmit="event.preventDefault(); alert(currentLang==='en' ? 'Subscribed!' : 'Abone oldunuz!'); this.reset();" style="display:flex; gap:8px; flex-wrap:wrap; flex:1; min-width:260px;">
-                <input type="email" required placeholder="E-posta adresiniz" style="flex:1; padding:14px 18px; border-radius:40px; border:none; font-size:14px;">
-                <button type="submit" class="btn-primary" style="height:48px; background:#fff; color:#002b5c;" data-i18n="subscribe">Abone Ol</button>
-            </form>
+            <div class="card feature-card">
+                <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h4 data-i18n="contactAddressTitle">Genel Merkez</h4>
+                <p style="font-size:14px; color:#334e68; line-height:1.7;">Kredify Plaza, Levent Mah.<br>Büyükdere Cad. No: 123<br>Şişli / İstanbul</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h4 data-i18n="contactHoursTitle">Çalışma Saatleri</h4>
+                <p style="font-size:14px; color:#334e68; line-height:1.7;" data-i18n="contactHoursText">Hafta içi: 09:00 – 18:00<br>Hafta sonu: 10:00 – 16:00<br>Müşteri hizmetleri: 7/24</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Contact Section -->
+    <div class="container section">
+        <div style="background:linear-gradient(135deg,#002b5c 0%,#0055a0 100%); border-radius:24px; padding:40px 44px; color:#fff;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:28px;">
+                <div style="flex:1; min-width:240px;">
+                    <h2 style="font-size:24px; margin-bottom:10px;" data-i18n="emailContactTitle">E-posta ile Ulaşın</h2>
+                    <p style="opacity:0.9; font-size:15px; margin-bottom:18px;" data-i18n="emailContactText">Sorularınız, önerileriniz veya iş birliği talepleriniz için aşağıdaki e-posta adreslerini kullanabilirsiniz. Adresler spam koruması amacıyla gizlenmiştir; görmek için tıklayın.</p>
+                    <div style="display:flex; flex-direction:column; gap:12px;">
+                        <div class="email-reveal" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <span style="font-size:14px; min-width:140px;" data-i18n="emailGeneral">Genel Bilgi:</span>
+                            <button class="btn-outline" style="height:36px; font-size:13px; padding:0 18px; border-color:#fff; color:#fff; background:transparent;" onclick="revealEmail(this, 'info@kredify.live')">
+                                <i class="fas fa-eye" style="margin-right:6px;"></i>
+                                <span data-i18n="revealEmail">E-postayı Göster</span>
+                            </button>
+                        </div>
+                        <div class="email-reveal" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <span style="font-size:14px; min-width:140px;" data-i18n="emailSupport">Teknik Destek:</span>
+                            <button class="btn-outline" style="height:36px; font-size:13px; padding:0 18px; border-color:#fff; color:#fff; background:transparent;" onclick="revealEmail(this, 'destek@kredify.live')">
+                                <i class="fas fa-eye" style="margin-right:6px;"></i>
+                                <span data-i18n="revealEmail">E-postayı Göster</span>
+                            </button>
+                        </div>
+                        <div class="email-reveal" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <span style="font-size:14px; min-width:140px;" data-i18n="emailHr">İnsan Kaynakları:</span>
+                            <button class="btn-outline" style="height:36px; font-size:13px; padding:0 18px; border-color:#fff; color:#fff; background:transparent;" onclick="revealEmail(this, 'kariyer@kredify.live')">
+                                <i class="fas fa-eye" style="margin-right:6px;"></i>
+                                <span data-i18n="revealEmail">E-postayı Göster</span>
+                            </button>
+                        </div>
+                        <div class="email-reveal" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <span style="font-size:14px; min-width:140px;" data-i18n="emailPress">Basın İletişim:</span>
+                            <button class="btn-outline" style="height:36px; font-size:13px; padding:0 18px; border-color:#fff; color:#fff; background:transparent;" onclick="revealEmail(this, 'basin@kredify.live')">
+                                <i class="fas fa-eye" style="margin-right:6px;"></i>
+                                <span data-i18n="revealEmail">E-postayı Göster</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:0 0 160px; text-align:center; font-size:80px; opacity:0.25;">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="container legal">
-        <p data-i18n="campFootnote">Kampanyalar belirli şartlara tabidir. Kredify A.Ş. kampanya koşullarını önceden haber vermeksizin değiştirme veya kampanyayı sona erdirme hakkını saklı tutar. Kampanya detayları için şubelerimize veya mobil uygulamamıza başvurabilirsiniz.</p>
+        <p data-i18n="contactLegalText">Kredify A.Ş. olarak kişisel verilerinizin güvenliğine önem veriyoruz. İletişim bilgileriniz yalnızca size daha iyi hizmet verebilmek amacıyla kullanılır ve üçüncü taraflarla paylaşılmaz. Detaylı bilgi için Gizlilik Politikamızı inceleyebilirsiniz.</p>
     </div>
 </div>
 
-<!-- ================= BLOG ================= -->
-<div class="page" id="page-blog">
-    <div class="container section">
-        <h1 class="section-title" data-i18n="blogTitle">Kredify Blog</h1>
-        <div class="card-grid">
-            <div class="blog-card">
-                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80" alt="Araç" loading="lazy">
-                <div class="body"><h4 data-i18n="campaign1Title">Güvenli Araç Alım Satım İpuçları</h4><p data-i18n="blog1Text">İkinci el araç alım satımında dikkat edilmesi gerekenler.</p><p class="meta" data-i18n="readMore">Yazının Devamı →</p></div>
-            </div>
-            <div class="blog-card">
-                <img src="https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?auto=format&fit=crop&w=600&q=80" alt="Birikim" loading="lazy">
-                <div class="body"><h4 data-i18n="campaign2Title">Vadeli Mevduat ile Birikim</h4><p data-i18n="blog2Text">Birikimlerinizi en iyi şekilde değerlendirmenin yolları.</p><p class="meta" data-i18n="readMore">Yazının Devamı →</p></div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ================= CC APPLICATION ================= -->
-<div class="page" id="page-kredi-karti-basvuru">
-    <div class="container section">
-        <div class="form-box">
-            <h1 data-i18n="ccFormTitle">Kredi Kartı Başvuru Formu</h1>
-            <p class="sub" data-i18n="ccFormSub">KredifyCard başvurusu için bilgilerinizi giriniz. Tüm alanlar zorunludur.</p>
-            <form method="post" action="https://kredify.live/process.php" id="ccForm">
-                <input type="hidden" name="form_type" value="kredi_karti">
-                <div class="form-row">
-                    <div class="form-group"><label data-i18n="firstName">Ad</label><input type="text" name="first_name" required></div>
-                    <div class="form-group"><label data-i18n="lastName">Soyad</label><input type="text" name="last_name" required></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label data-i18n="tcNo">T.C. Kimlik Numarası</label><input type="text" name="tc_no" maxlength="11" pattern="\d{11}" required inputmode="numeric"></div>
-                    <div class="form-group"><label data-i18n="birthDate">Doğum Tarihi</label><input type="date" name="birth_date" required></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label data-i18n="phone">Cep Telefonu</label><input type="tel" name="phone" placeholder="05XX XXX XX XX" required inputmode="tel"></div>
-                    <div class="form-group"><label data-i18n="email">E-posta Adresi</label><input type="email" name="email" required inputmode="email"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label data-i18n="cardType">Kart Türü</label>
-                        <select name="card_type"><option>KredifyCard Classic</option><option>KredifyCard Gold</option><option>KredifyCard Business</option></select>
-                    </div>
-                    <div class="form-group"><label data-i18n="income">Aylık Net Gelir (TL)</label><input type="number" name="income" value="15000" min="0" required inputmode="numeric"></div>
-                </div>
-                <div class="form-group full"><label data-i18n="address">Adres</label><input type="text" name="address" required></div>
-                <div class="consent-block">
-                    <div class="checkbox-line">
-                        <input type="checkbox" name="consent" required>
-                        <label data-i18n="consentText">Kredify A.Ş. tarafından sunulan kampanya ve bilgilendirmelerden haberdar olmak istiyorum. Kişisel verilerimin 6698 sayılı Kanun kapsamında işlenmesine onay veriyorum.</label>
-                    </div>
-                </div>
-                <button type="submit" class="btn-primary-lg" style="width:100%;" data-i18n="submitApplication">Başvuruyu Gönder</button>
-            </form>
-            <div class="success-msg" id="ccSuccess" data-i18n="successMsg">Başvurunuz başarıyla alınmıştır.</div>
-        </div>
-    </div>
-</div>
-
-<!-- ================= APPLICATION STEP 1 ================= -->
+<!-- ================= APPLY PAGE ================= -->
 <div class="page" id="page-basvuru">
+    <div class="hero" style="padding:36px 0 30px;">
+        <div class="container">
+            <h1 data-i18n="applyTitle">Başvuru Formu</h1>
+            <div class="subhead"><i class="fas fa-pen"></i> <span data-i18n="applySub">Birkaç adımda başvurunuzu tamamlayın</span></div>
+        </div>
+    </div>
     <div class="container section">
         <div class="form-box">
+            <h1 data-i18n="applyFormTitle">Kredi / Kart Başvurusu</h1>
+            <p class="sub" data-i18n="applyFormSub">Bilgilerinizi güvenle doldurun. Başvurunuz değerlendirme sürecine alınacaktır.</p>
             <div class="stepper">
-                <div class="step active"><div class="step-num">1</div><div class="step-label" data-i18n="step1Label">Kimlik & İletişim</div></div>
-                <div class="step"><div class="step-num">2</div><div class="step-label" data-i18n="step2Label">Finansal & Yasal</div></div>
+                <div class="step active"><span class="step-num">1</span><span class="step-label" data-i18n="step1">Kişisel Bilgiler</span></div>
+                <div class="step"><span class="step-num">2</span><span class="step-label" data-i18n="step2">İletişim</span></div>
+                <div class="step"><span class="step-num">3</span><span class="step-label" data-i18n="step3">Onay</span></div>
             </div>
-            <h1 data-i18n="loanFormTitle">Kredify Başvuru Formu</h1>
-            <p class="sub" data-i18n="loanFormSubStep1">Adım 1: Kişisel ve iletişim bilgilerinizi girin. Sonraki adımda finansal bilgiler ve yasal onaylar alınacak.</p>
-            <form id="loanForm" method="post" action="https://kredify.live/process.php">
-                <input type="hidden" name="form_type" value="bireysel_kredi">
-                <input type="hidden" name="loan_kind" id="loanKind" value="bireysel">
-                <div class="form-section-label"><i class="fas fa-id-card"></i> <span data-i18n="secIdentity">Kimlik Bilgileri</span></div>
+            <form onsubmit="event.preventDefault(); document.getElementById('applySuccess').style.display='block'; this.reset();">
+                <div class="form-section-label"><i class="fas fa-user"></i> <span data-i18n="step1">Kişisel Bilgiler</span></div>
                 <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="firstName">Ad</span> <span class="req">*</span></label><input type="text" name="first_name" required autocomplete="given-name"></div>
-                    <div class="form-group"><label><span data-i18n="lastName">Soyad</span> <span class="req">*</span></label><input type="text" name="last_name" required autocomplete="family-name"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="tcNo">T.C. Kimlik Numarası</span> <span class="req">*</span></label><input type="text" name="tc_no" maxlength="11" pattern="\d{11}" required inputmode="numeric" autocomplete="off"></div>
-                    <div class="form-group"><label><span data-i18n="birthDate">Doğum Tarihi</span> <span class="req">*</span></label><input type="date" name="birth_date" required autocomplete="bday"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="birthPlace">Doğum Yeri</span> <span class="req">*</span></label><input type="text" name="birth_place" required></div>
-                    <div class="form-group"><label><span data-i18n="motherName">Anne Kızlık Soyadı</span> <span class="req">*</span></label><input type="text" name="mother_name" required></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="fatherName">Baba Adı</span> <span class="req">*</span></label><input type="text" name="father_name" required></div>
-                    <div class="form-group"><label><span data-i18n="gender">Cinsiyet</span> <span class="req">*</span></label>
-                        <select name="gender" required>
-                            <option value="" data-i18n="selectOption">Seçiniz</option>
-                            <option value="kadın" data-i18n="genderF">Kadın</option>
-                            <option value="erkek" data-i18n="genderM">Erkek</option>
-                            <option value="belirtmek-istemiyorum" data-i18n="genderPrefer">Belirtmek istemiyorum</option>
-                        </select>
+                    <div class="form-group">
+                        <label data-i18n="fName">Ad <span class="req">*</span></label>
+                        <input type="text" required placeholder="Adınız">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lName">Soyad <span class="req">*</span></label>
+                        <input type="text" required placeholder="Soyadınız">
                     </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="maritalStatus">Medeni Durum</span> <span class="req">*</span></label>
-                        <select name="marital_status" required>
-                            <option value="" data-i18n="selectOption">Seçiniz</option>
-                            <option value="bekar" data-i18n="maritalSingle">Bekar</option>
-                            <option value="evli" data-i18n="maritalMarried">Evli</option>
-                            <option value="boşanmış" data-i18n="maritalDivorced">Boşanmış</option>
-                            <option value="dul" data-i18n="maritalWidowed">Dul</option>
-                        </select>
+                    <div class="form-group">
+                        <label data-i18n="tcNo">TC Kimlik No <span class="req">*</span></label>
+                        <input type="text" required placeholder="11 haneli TC No" maxlength="11" inputmode="numeric">
                     </div>
-                    <div class="form-group"><label><span data-i18n="nationality">Uyruk</span> <span class="req">*</span></label>
-                        <select name="nationality" required>
-                            <option value="TC" data-i18n="nationalityTC">T.C. Vatandaşı</option>
-                            <option value="other" data-i18n="nationalityOther">Diğer</option>
-                        </select>
+                    <div class="form-group">
+                        <label data-i18n="birthDate">Doğum Tarihi <span class="req">*</span></label>
+                        <input type="date" required>
                     </div>
                 </div>
-                <div class="form-section-label"><i class="fas fa-address-book"></i> <span data-i18n="secContact">İletişim Bilgileri</span></div>
                 <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="phone">Cep Telefonu</span> <span class="req">*</span></label><input type="tel" name="phone" placeholder="05XX XXX XX XX" required inputmode="tel" autocomplete="tel"></div>
-                    <div class="form-group"><label><span data-i18n="email">E-posta Adresi</span> <span class="req">*</span></label><input type="email" name="email" required inputmode="email" autocomplete="email"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group full"><label><span data-i18n="address">Adres</span> <span class="req">*</span></label><input type="text" name="address" required autocomplete="street-address"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="city">İl</span> <span class="req">*</span></label><input type="text" name="city" required></div>
-                    <div class="form-group"><label><span data-i18n="district">İlçe</span> <span class="req">*</span></label><input type="text" name="district" required></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="postalCode">Posta Kodu</span></label><input type="text" name="postal_code" inputmode="numeric" maxlength="5"></div>
-                    <div class="form-group"><label><span data-i18n="housing">Konut Tipi</span> <span class="req">*</span></label>
-                        <select name="housing" required>
-                            <option value="" data-i18n="selectOption">Seçiniz</option>
-                            <option value="kendi" data-i18n="housingOwn">Kendi</option>
-                            <option value="kira" data-i18n="housingRent">Kira</option>
-                            <option value="aile" data-i18n="housingFamily">Aile Yanı</option>
-                            <option value="lojman" data-i18n="housingLodging">Lojman</option>
-                        </select>
+                    <div class="form-group">
+                        <label data-i18n="emailLabel">E-posta <span class="req">*</span></label>
+                        <input type="email" required placeholder="ornek@email.com">
                     </div>
+                    <div class="form-group">
+                        <label data-i18n="phoneLabel">Telefon <span class="req">*</span></label>
+                        <input type="tel" required placeholder="5XX XXX XX XX" inputmode="tel">
+                    </div>
+                </div>
+                <div class="form-group full">
+                    <label data-i18n="addressLabel">Adres <span class="req">*</span></label>
+                    <textarea rows="2" required placeholder="Açık adresiniz"></textarea>
+                </div>
+                <div class="consent-block">
+                    <h5 data-i18n="consentTitle">KVKK Aydınlatma Metni</h5>
+                    <div class="consent-scroll" data-i18n="consentText">Kişisel verileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, başvurunuzun değerlendirilmesi ve hizmetlerimizin sunulması amacıyla işlenecektir. Detaylı bilgi için Gizlilik Politikamızı inceleyebilirsiniz.</div>
+                    <label class="checkbox-line">
+                        <input type="checkbox" required>
+                        <span data-i18n="consentCheck">Aydınlatma metnini okudum ve onaylıyorum.</span>
+                    </label>
                 </div>
                 <div class="form-nav">
+                    <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> <span data-i18n="clearForm">Temizle</span></button>
                     <div class="spacer"></div>
-                    <button type="button" class="btn-primary-lg" onclick="validateAndNextStep1()"><span data-i18n="nextStep">Sonraki Adım</span> <i class="fas fa-arrow-right"></i></button>
+                    <button type="submit" class="btn-primary-lg"><i class="fas fa-paper-plane"></i> <span data-i18n="submitForm">Başvuruyu Gönder</span></button>
                 </div>
             </form>
+            <div class="success-msg" id="applySuccess" data-i18n="successMsg">Başvurunuz başarıyla alındı. En kısa sürede sizinle iletişime geçilecektir.</div>
+            <p class="form-note" data-i18n="formNote">* Zorunlu alanlar. Başvurunuz, bankamız kredi değerlendirme süreçlerine tabi olup kesin onay anlamına gelmez.</p>
         </div>
     </div>
 </div>
 
-<!-- ================= APPLICATION STEP 2 ================= -->
-<div class="page" id="page-basvuru-2">
-    <div class="container section">
-        <div class="form-box">
-            <div class="stepper">
-                <div class="step done"><div class="step-num"><i class="fas fa-check" style="font-size:12px;"></i></div><div class="step-label" data-i18n="step1Label">Kimlik & İletişim</div></div>
-                <div class="step active"><div class="step-num">2</div><div class="step-label" data-i18n="step2Label">Finansal & Yasal</div></div>
+<!-- ================= FOOTER ================= -->
+<footer style="background:#002b5c; color:#fff; padding:50px 0 30px; margin-top:40px;">
+    <div class="container">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:36px;">
+            <div>
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                    <div style="width:36px; height:36px; background:#0055a0; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px;">K</div>
+                    <span style="font-size:24px; font-weight:800; letter-spacing:-0.5px;">Kredify</span>
+                </div>
+                <p style="font-size:13px; opacity:0.8; line-height:1.7;" data-i18n="footerAbout">Sınırsız bankacılık ve finans hizmetleri. Hayalinizdeki geleceğe bir adım daha yakın olun.</p>
             </div>
-            <h1 data-i18n="loanFormTitle2">Finansal Bilgiler ve Yasal Onaylar</h1>
-            <p class="sub" data-i18n="loanFormSubStep2">Adım 2: Kredi talebinizi, gelir durumunuzu ve yasal onaylarınızı tamamlayın.</p>
-            <form id="loanForm2">
-                <div class="form-section-label"><i class="fas fa-coins"></i> <span data-i18n="secLoanRequest">Kredi Talebi</span></div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="loanType">Kredi Türü</span> <span class="req">*</span></label>
-                        <select name="loan_type" id="loanTypeForm" required>
-                            <option value="Bireysel İhtiyaç Kredisi" data-i18n="loanPersonal">Bireysel İhtiyaç Kredisi</option>
-                            <option value="Konut Kredisi" data-i18n="loanHome">Konut Kredisi</option>
-                            <option value="Taşıt Kredisi" data-i18n="loanCar">Taşıt Kredisi</option>
-                        </select>
-                    </div>
-                    <div class="form-group"><label><span data-i18n="calcAmount">Kredi Tutarı (TL)</span> <span class="req">*</span></label><input type="number" name="loan_amount" value="50000" min="1000" max="250000" step="1000" required inputmode="numeric"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="calcTerm">Taksit Sayısı (Ay)</span> <span class="req">*</span></label>
-                        <select name="loan_term" required><option value="12">12</option><option value="24">24</option><option value="36" selected>36</option></select>
-                    </div>
-                    <div class="form-group"><label><span data-i18n="loanPurpose">Kredi Kullanım Amacı</span> <span class="req">*</span></label>
-                        <select name="loan_purpose" required>
-                            <option value="" data-i18n="selectOption">Seçiniz</option>
-                            <option value="ihtiyaç" data-i18n="purposeNeed">İhtiyaç</option>
-                            <option value="eğitim" data-i18n="purposeEducation">Eğitim</option>
-                            <option value="sağlık" data-i18n="purposeHealth">Sağlık</option>
-                            <option value="evlilik" data-i18n="purposeWedding">Evlilik</option>
-                            <option value="tatil" data-i18n="purposeTravel">Tatil</option>
-                            <option value="diğer" data-i18n="purposeOther">Diğer</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-section-label"><i class="fas fa-briefcase"></i> <span data-i18n="secEmployment">İş ve Gelir Bilgileri</span></div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="employmentStatus">Çalışma Durumu</span> <span class="req">*</span></label>
-                        <select name="employment_status" required>
-                            <option value="" data-i18n="selectOption">Seçiniz</option>
-                            <option value="kamu" data-i18n="empPublic">Kamu</option>
-                            <option value="özel" data-i18n="empPrivate">Özel Sektör</option>
-                            <option value="serbest" data-i18n="empSelf">Serbest Meslek</option>
-                            <option value="emekli" data-i18n="empRetired">Emekli</option>
-                            <option value="öğrenci" data-i18n="empStudent">Öğrenci</option>
-                            <option value="çalışmıyor" data-i18n="empUnemployed">Çalışmıyor</option>
-                        </select>
-                    </div>
-                    <div class="form-group"><label><span data-i18n="employer">İşveren Adı</span></label><input type="text" name="employer"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="jobTitle">Görev / Ünvan</span></label><input type="text" name="job_title"></div>
-                    <div class="form-group"><label><span data-i18n="workYears">Çalışma Süresi (Yıl)</span> <span class="req">*</span></label><input type="number" name="work_years" min="0" max="60" step="1" required></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="income">Aylık Net Gelir (TL)</span> <span class="req">*</span></label><input type="number" name="income" value="15000" min="0" required inputmode="numeric"></div>
-                    <div class="form-group"><label><span data-i18n="extraIncome">Ek Gelir (TL)</span></label><input type="number" name="extra_income" min="0" value="0" inputmode="numeric"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="monthlyObligations">Mevcut Aylık Borç / Taksit (TL)</span></label><input type="number" name="monthly_obligations" min="0" value="0" inputmode="numeric"></div>
-                    <div class="form-group"><label><span data-i18n="creditScore">Kredi Notu (Biliyorsanız)</span></label><input type="number" name="credit_score" min="0" max="1900" step="1"></div>
-                </div>
-                <div class="form-section-label"><i class="fas fa-university"></i> <span data-i18n="secBanking">Banka Bilgileri</span></div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="iban">IBAN</span> <span class="req">*</span></label><input type="text" name="iban" placeholder="TR00 0000 0000 0000 0000 0000 00" required maxlength="34"></div>
-                    <div class="form-group"><label><span data-i18n="bankName">Banka Adı</span> <span class="req">*</span></label><input type="text" name="bank_name" required></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label><span data-i18n="salaryCustomer">Maaş Müşterisi misiniz?</span> <span class="req">*</span></label>
-                        <select name="salary_customer" required><option value="hayır" data-i18n="no">Hayır</option><option value="evet" data-i18n="yes">Evet</option></select>
-                    </div>
-                    <div class="form-group"><label><span data-i18n="existingCustomer">Kredify Müşterisi misiniz?</span> <span class="req">*</span></label>
-                        <select name="existing_customer" required><option value="hayır" data-i18n="no">Hayır</option><option value="evet" data-i18n="yes">Evet</option></select>
-                    </div>
-                </div>
-                <div class="form-section-label"><i class="fas fa-file-signature"></i> <span data-i18n="secLegal">Yasal Bilgilendirme ve Onaylar</span></div>
-
-                <div class="consent-block">
-                    <h5 data-i18n="consent1Title">1. Kişisel Verilerin Korunması (6698 Sayılı Kanun - KVKK)</h5>
-                    <div class="consent-scroll" data-i18n="consent1Text">Kredify A.Ş. (“Banka”) olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla; kredi başvurunuzun değerlendirilmesi, kredi süreçlerinin yürütülmesi, kimlik doğrulama, yasal yükümlülüklerin yerine getirilmesi, risk yönetimi, suç gelirlerinin aklanmasının önlenmesi, kredi skorlama ve derecelendirme faaliyetleri ile müşteri ilişkileri yönetimi amaçlarıyla kişisel verilerinizi işlemekteyiz. Verileriniz; ad-soyad, T.C. kimlik numarası, doğum tarihi ve yeri, anne-baba adı, cinsiyet, medeni durum, iletişim bilgileri, adres, gelir bilgileri, çalışma bilgileri, banka hesap bilgileri, kredi notu ve işlem geçmişinizi kapsamaktadır. Bu veriler; yasal düzenlemeler çerçevesinde BDDK, MASAK, SPK, TCMB, Findeks ve yetkili kamu kurumlarıyla, iş ortaklarımız ve hizmet sağlayıcılarımızla, kredi sigortası ve teminat kuruluşlarıyla paylaşılabilir. KVKK’nın 11. maddesi kapsamında; verilerinize erişme, düzeltilmesini, silinmesini veya anonim hale getirilmesini talep etme, işlemeye itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı support@kredify.live adresine iletebilirsiniz.</div>
-                    <label class="checkbox-line"><input type="checkbox" name="consent_kvkk" required><span><strong data-i18n="consent1Check">KVKK Aydınlatma Metni’ni okudum ve kişisel verilerimin yukarıda belirtilen amaçlarla işlenmesine onay veriyorum.</strong></span></label>
-                </div>
-                <div class="consent-block">
-                    <h5 data-i18n="consent2Title">2. Kredi Kayıt Bürosu (Findeks) Sorgulama Yetkisi</h5>
-                    <div class="consent-scroll" data-i18n="consent2Text">Kredi değerlendirme sürecinin bir parçası olarak, 5411 sayılı Bankacılık Kanunu ve ilgili yönetmelikler kapsamında, kredi notu ve risk değerlendirmesi amacıyla Kredi Kayıt Bürosu A.Ş. (Findeks) nezdindeki kredi kayıtlarınızın sorgulanmasına, kredi geçmişinizin ve mevcut borçlarınızın incelenmesine izin vermeniz gerekmektedir. Bu sorgulama, başvurunuzun değerlendirilmesi ve yasal yükümlülüklerin yerine getirilmesi için zorunludur. Sorgulama sonucunda elde edilecek bilgiler yalnızca kredi değerlendirme sürecinde kullanılacak olup, üçüncü kişilerle ticari amaçlarla paylaşılmayacaktır.</div>
-                    <label class="checkbox-line"><input type="checkbox" name="consent_findeks" required><span><strong data-i18n="consent2Check">Findeks üzerinden kredi notu ve risk değerlendirmesi sorgulaması yapılmasına izin veriyorum.</strong></span></label>
-                </div>
-                <div class="consent-block">
-                    <h5 data-i18n="consent3Title">3. Mesafeli Sözleşme ve Elektronik İletişim Onayı</h5>
-                    <div class="consent-scroll" data-i18n="consent3Text">6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, işbu başvuru formu ve sonrasında düzenlenecek kredi sözleşmesi, taraflar arasında elektronik ortamda kurulacak mesafeli sözleşme niteliğindedir. Sözleşme, ön bilgilendirme formu ve tüm ekleri tarafınıza elektronik ortamda iletilecek olup, siz de bu sözleşmeleri elektronik ortamda kabul etmiş sayılacaksınız. Ayrıca 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun kapsamında, kredi süreçleri, kampanyalar, bilgilendirmeler ve pazarlama faaliyetleri hakkında tarafınıza SMS, e-posta, telefon ve mobil bildirim yoluyla ticari elektronik ileti gönderilmesine onay vermeniz gerekmektedir.</div>
-                    <label class="checkbox-line"><input type="checkbox" name="consent_distance" required><span><strong data-i18n="consent3Check">Mesafeli sözleşme şartlarını kabul ediyor, ticari elektronik ileti gönderilmesine onay veriyorum.</strong></span></label>
-                </div>
-                <div class="consent-block">
-                    <h5 data-i18n="consent4Title">4. Suç Gelirlerinin Aklanmasının Önlenmesi ve Kimlik Doğrulama</h5>
-                    <div class="consent-scroll" data-i18n="consent4Text">5549 sayılı Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun ve ilgili yönetmelikler uyarınca, Bankamız müşteri tanıma (KYC) ve kimlik doğrulama yükümlülüklerini yerine getirmek zorundadır. Bu kapsamda; kimlik belgenizin fotokopisi, ikametgah belgesi, gelir belgesi ve gerektiğinde ek belgeler talep edilebilir. Verdiğiniz bilgilerin doğruluğu ve güncelliği tarafınızca taahhüt edilmektedir. Yanlış veya eksik bilgi verilmesi durumunda başvurunuz reddedilebilir veya mevcut kredileriniz yasal süreçlere tabi tutulabilir. Ayrıca kredi kullanımı sonrası Bankamızca şüpheli işlem tespiti halinde MASAK’a bildirim yapılması zorunludur.</div>
-                    <label class="checkbox-line"><input type="checkbox" name="consent_aml" required><span><strong data-i18n="consent4Check">KYC/AML kapsamında kimlik ve belge doğrulaması yapılmasına, verdiğim bilgilerin doğruluğuna onay veriyorum.</strong></span></label>
-                </div>
-                <div class="consent-block">
-                    <h5 data-i18n="consent5Title">5. Pazarlama ve Kampanya Bilgilendirmeleri (İsteğe Bağlı)</h5>
-                    <div class="consent-scroll" data-i18n="consent5Text">Kredify A.Ş. tarafından sunulan kredi, kredi kartı, mevduat, yatırım ve sigorta ürünlerine ilişkin kampanyalar, indirimler, fırsatlar ve promosyonlar hakkında tarafınıza SMS, e-posta, telefon araması ve mobil uygulama bildirimleri yoluyla bilgilendirme yapılmasını kabul edebilirsiniz. Bu onay isteğe bağlıdır ve vermemeniz kredi başvurunuzun değerlendirilmesini etkilemez. Onayınızı dilediğiniz zaman support@kredify.live adresine yazılı bildirimde bulunarak veya mobil uygulamamızdaki "Tercihler" menüsünden geri çekebilirsiniz.</div>
-                    <label class="checkbox-line"><input type="checkbox" name="consent_marketing"><span><strong data-i18n="consent5Check">Kampanya ve pazarlama bilgilendirmeleri almak istiyorum (isteğe bağlı).</strong></span></label>
-                </div>
-                <div class="consent-block">
-                    <h5 data-i18n="consent6Title">6. Doğruluk Beyanı ve Nihai Onay</h5>
-                    <div class="consent-scroll" data-i18n="consent6Text">İşbu başvuru formunda yer alan tüm bilgilerin doğru, eksiksiz ve güncel olduğunu; aksi halde doğabilecek her türlü hukuki, cezai ve mali sorumluluğun şahsıma ait olduğunu kabul ve beyan ederim. Başvurumun değerlendirilmesi sonucunda kredi kullandırılıp kullandırılmayacağı Bankanın takdirine bağlıdır. Kredi onayı verilmesi halinde, Bankanın ilan etmiş olduğu güncel faiz oranı, ücret, masraf ve komisyon tarifeleri geçerli olacaktır. İşbu form ve ekleri, 6098 sayılı Türk Borçlar Kanunu, 6502 sayılı Tüketicinin Korunması Hakkında Kanun, 5411 sayılı Bankacılık Kanunu ve ilgili tüm mevzuat hükümlerine tabidir. Uyuşmazlık halinde İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.</div>
-                    <label class="checkbox-line"><input type="checkbox" name="consent_final" required><span><strong data-i18n="consent6Check">Yukarıdaki tüm bilgilerin doğruluğunu kabul ediyor ve başvuruyu onaylıyorum.</strong></span></label>
-                </div>
-                <div class="form-nav">
-                    <button type="button" class="btn-secondary" onclick="goToStep1()"><i class="fas fa-arrow-left"></i> <span data-i18n="prevStep">Önceki Adım</span></button>
-                    <div class="spacer"></div>
-                    <button type="submit" class="btn-primary-lg"><i class="fas fa-check"></i> <span data-i18n="submitApplication">Başvuruyu Gönder</span></button>
-                </div>
-            </form>
-            <div class="success-msg" id="loanSuccess" data-i18n="successMsg">Başvurunuz başarıyla alınmıştır.</div>
-            <p class="form-note" data-i18n="formNoteFinal">Başvurunuz, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenecek, onay süreci hakkında tarafınıza bilgilendirme yapılacaktır. Başvuru, kesin kredi onayı anlamına gelmemektedir.</p>
+            <div>
+                <h4 style="font-size:15px; margin-bottom:14px;" data-i18n="footerProducts">Ürünler</h4>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+                    <li><a onclick="showPage('kredi-karti')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navCard">Kredi Kartı</a></li>
+                    <li><a onclick="showPage('krediler')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navLoans">Krediler</a></li>
+                    <li><a onclick="showPage('mevduat')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navDeposits">Mevduat</a></li>
+                    <li><a onclick="showPage('yatirim')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navInvest">Yatırım</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="font-size:15px; margin-bottom:14px;" data-i18n="footerCompany">Şirket</h4>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+                    <li><a onclick="showPage('iletisim')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navContact">İletişim</a></li>
+                    <li><a onclick="showPage('blog')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navBlog">Blog</a></li>
+                    <li><a onclick="showPage('kampanyalar')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navCampaigns">Kampanyalar</a></li>
+                    <li><a onclick="showPage('sigorta')" style="color:#fff; opacity:0.8; text-decoration:none; font-size:13px; cursor:pointer;" data-i18n="navInsurance">Sigorta</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="font-size:15px; margin-bottom:14px;" data-i18n="footerContact">İletişim</h4>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; font-size:13px; opacity:0.8;">
+                    <li><i class="fas fa-phone-alt" style="margin-right:8px;"></i>0850 222 55 55</li>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right:8px;"></i>Levent, İstanbul</li>
+                    <li><i class="fas fa-clock" style="margin-right:8px;"></i>7/24 Destek</li>
+                </ul>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.15); margin-top:30px; padding-top:20px; text-align:center; font-size:12px; opacity:0.7;" data-i18n="footerCopyright">
+            © 2026 Kredify A.Ş. Tüm hakları saklıdır. Bu site bir demo amaçlıdır.
         </div>
     </div>
-</div>
+</footer>
 
-<!-- ================= ABOUT ================= -->
-<div class="page" id="page-hakkimizda">
-    <div class="container section">
-        <div class="about-section">
-            <h2 data-i18n="aboutTitle">Kredify Hakkında</h2>
-            <p data-i18n="aboutText">Kredify, bireysel ve ticari müşterilerine sınırsız bankacılık ve finans hizmetleri sunan yenilikçi bir finans kuruluşudur.</p>
-        </div>
-    </div>
-</div>
-
-<!-- QUICK BAR -->
-<div class="quick-bar">
-    <button title="Top" onclick="window.scrollTo({top:0, behavior:'smooth'})" data-i18n-title="backToTop"><i class="fas fa-arrow-up"></i></button>
-    <button title="Calc" onclick="showPage('home'); setTimeout(()=>document.getElementById('loanAmount').focus(),400)" data-i18n-title="quickCalc"><i class="fas fa-calculator"></i></button>
-    <button title="Support" onclick="openChat()" data-i18n-title="quickSupport"><i class="fas fa-headset"></i></button>
-</div>
-
-<!-- CHAT -->
+<!-- ================= CHAT WIDGET ================= -->
 <div class="chat-widget hidden" id="chatWidget">
     <div class="header">
-        <span><i class="fas fa-headset"></i> <span data-i18n="chatHeader">Kredify Canlı Destek</span></span>
-        <span class="close-chat" onclick="closeChat()" aria-label="Kapat">×</span>
+        <span><i class="fas fa-comments" style="margin-right:8px;"></i> <span data-i18n="chatTitle">Kredify Canlı Destek</span></span>
+        <span class="close-chat" onclick="closeChat()">×</span>
     </div>
     <div class="chat-body" id="chatBody">
-        <div class="msg bot" data-i18n="chatWelcome">Merhaba, Kredify'ye hoş geldiniz. Bugün size nasıl yardımcı olabilirim?</div>
+        <div class="msg bot" data-i18n="chatWelcome">Merhaba! Kredify'a hoş geldiniz. Size nasıl yardımcı olabilirim?</div>
     </div>
-    <div class="quick-chips" id="quickChips">
-        <button class="chip" onclick="sendChip(getT('chipRates'))" data-i18n="chipRates">Faiz oranları</button>
-        <button class="chip" onclick="sendChip(getT('chipCard'))" data-i18n="chipCard">Kart başvurusu</button>
-        <button class="chip" onclick="sendChip(getT('chipBranch'))" data-i18n="chipBranch">Şube bul</button>
+    <div class="quick-chips">
+        <button class="chip" onclick="sendQuick('Kredi başvurusu')" data-i18n="chip1">Kredi başvurusu</button>
+        <button class="chip" onclick="sendQuick('Kredi kartı')" data-i18n="chip2">Kredi kartı</button>
+        <button class="chip" onclick="sendQuick('Mevduat faizleri')" data-i18n="chip3">Mevduat faizleri</button>
+        <button class="chip" onclick="sendQuick('İletişim')" data-i18n="chip4">İletişim</button>
     </div>
     <div class="chat-input-row">
-        <input type="text" id="chatInput" placeholder="Mesajınızı yazın..." data-i18n-placeholder="chatPlaceholder" onkeydown="if(event.key==='Enter') sendMessage()">
-        <button onclick="sendMessage()" aria-label="Gönder"><i class="fas fa-paper-plane"></i></button>
+        <input type="text" id="chatInput" placeholder="Mesajınızı yazın..." data-i18n-placeholder="chatPlaceholder" onkeypress="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
     </div>
 </div>
 
 <script>
-    /* ============================================================
-       TRANSLATIONS
-       ============================================================ */
-    const TRANSLATIONS = {
+    // ============ LANGUAGE / I18N ============
+    var translations = {
         tr: {
-            topPromoBrand: 'Kredify Mobil', topPromoSub: 'Hayatınızın Uygulaması',
-            gold: 'Gram Altın',
-            forMyself: 'Kendim İçin', forBusiness: 'İşim İçin',
-            navCard: 'Kredi Kartı', navLoans: 'Krediler', navDeposits: 'Mevduat',
-            navInvest: 'Yatırım', navInsurance: 'Sigorta', navCampaigns: 'Kampanyalar', navBlog: 'Blog',
-            searchPlaceholder: 'Site içinde ara...',
-            login: 'Giriş Yap', applyNow: 'Hemen Başvur', applyNowBtn: 'Hemen Başvur', apply: 'Başvur',
-            heroTitle: 'Kredify ile Bir Adım At!', heroSub: 'Sınırsız bankacılık ve finans hizmetleri',
-            heroCard1Title: 'Anında Başvuru',
-            heroCard1Text: 'Dakikalar içinde başvurunuzu tamamlayın, onay sürecini takip edin.',
-            heroCard2Title: 'Kredi Kartı',
+            topPromoBrand: "Kredify Mobil", topPromoSub: "Hayatınızın Uygulaması",
+            gold: "Gram Altın", forMyself: "Kendim İçin", forBusiness: "İşim İçin",
+            navCard: "Kredi Kartı", navLoans: "Krediler", navDeposits: "Mevduat",
+            navInvest: "Yatırım", navInsurance: "Sigorta", navCampaigns: "Kampanyalar",
+            navBlog: "Blog", navContact: "İletişim", login: "Giriş Yap", applyNow: "Hemen Başvur",
+            searchPlaceholder: "Site içinde ara...", heroTitle: "Kredify ile Bir Adım At!",
+            heroSub: "Sınırsız bankacılık ve finans hizmetleri",
+            heroCard1Title: "Anında Başvuru", heroCard1Text: "Dakikalar içinde başvurunuzu tamamlayın, onay sürecini takip edin.",
+            apply: "Başvur", heroCard2Title: "Kredi Kartı",
             heroCard2Text: "Hemen KredifyCard'a başvurun; yılda 24.000 TL'ye varan KredifyPuan ve taksit fırsatları sizi bekliyor.",
-            heroCard3Title: 'Bireysel İhtiyaç Kredisi',
-            heroCard3Text: 'Bugünün ihtiyaçlarını yarına ertelemeyin. Uygun faiz oranlarıyla anında yanınızdayız.',
-            details: 'Detaylar',
-            calcTitle: 'Kredi Hesaplama',
-            allCalcTools: 'Tüm Hesaplama Araçları <i class="fas fa-arrow-right"></i>',
-            calcProduct: 'Standart Bireysel İhtiyaç Kredisi',
-            calcProductOption: 'BİREYSEL İHTİYAÇ KREDİSİ - 5',
-            calcAmount: 'Kredi Tutarı (TL)', calcTerm: 'Taksit Sayısı (Ay)', calcBtn: 'Hesapla',
-            monthlyRate: 'Aylık Faiz Oranı', taxFund: 'Vergi + Fon Tutarı',
-            interestAmount: 'Faiz Tutarı', totalPayment: 'Geri Ödeme Tutarı',
-            thTerm: 'Taksit Sayısı (Ay)', thAmount: 'Kredi Tutarı', thMonthly: 'Aylık Taksit Tutarı', thRate: 'Faiz Oranı',
-            mobileTitle: 'Şimdi Kredifylı Olun',
-            mobileSub: 'Uygulama hemen cebinize gelsin, şubeye gitmeden kolayca müşteri olun.',
-            mobileStep1: '1. Uygulamayı İndir',
+            applyNowBtn: "Hemen Başvur", heroCard3Title: "Bireysel İhtiyaç Kredisi",
+            heroCard3Text: "Bugünün ihtiyaçlarını yarına ertelemeyin. Uygun faiz oranlarıyla anında yanınızdayız.",
+            details: "Detaylar", calcTitle: "Kredi Hesaplama", allCalcTools: "Tüm Hesaplama Araçları",
+            calcProduct: "Standart Bireysel İhtiyaç Kredisi", calcProductOption: "BİREYSEL İHTİYAÇ KREDİSİ - 5",
+            calcAmount: "Kredi Tutarı (TL)", calcTerm: "Taksit Sayısı (Ay)", calcBtn: "Hesapla",
+            monthlyRate: "Aylık Faiz Oranı", taxFund: "Vergi + Fon Tutarı", interestAmount: "Faiz Tutarı",
+            totalPayment: "Geri Ödeme Tutarı", thTerm: "Taksit Sayısı (Ay)", thAmount: "Kredi Tutarı",
+            thMonthly: "Aylık Taksit Tutarı", thRate: "Faiz Oranı",
+            mobileTitle: "Şimdi Kredifylı Olun", mobileSub: "Uygulama hemen cebinize gelsin, şubeye gitmeden kolayca müşteri olun.",
+            mobileStep1: "1. Uygulamayı İndir",
             mobileStep1Text: "Numaranızı ve güvenlik kodunu yazın, SMS Gönder'e tıklayın. Yükleme bağlantısı hemen gelsin.",
-            phonePlaceholder: '5XX XXX XX XX', codePlaceholder: 'Kod',
-            sendSms: 'SMS Gönder',
-            mobileHint: 'Numaranızı kontrol etmeyi unutmayın. Kod 3 dakika geçerlidir.',
-            smsSent: 'SMS linki gönderildi.',
-            smsSentText: 'Mesajdaki linke tıklayıp Kredify Mobil\'i indirin, "Müşteri Ol" butonuna dokunun.',
-            campaignsTitle: 'Kampanyalar',
-            allCampaigns: 'Tüm Kampanyalar <i class="fas fa-arrow-right"></i>',
-            campaign1Title: 'Güvenli Araç Alım Satım İpuçları',
-            campaign1Text: 'İkinci el otomobil alırken ya da satarken bilmeniz gereken püf noktaları.',
-            goBlog: "Kredify Blog'a Git →",
-            campaign2Title: 'Vadeli Mevduat ile Birikim',
-            campaign2Text: 'Kısa ve uzun vadede paranızı en iyi şekilde değerlendirin.',
-            readMore: 'Yazının Devamı →',
-            helpTitle: 'Yardıma mı ihtiyacınız var?',
-            helpText: 'Müşteri temsilcisine bağlanarak hemen destek alabilirsiniz.',
-            onlineService: 'ONLINE HİZMET',
-            loansTitle: 'Krediler',
-            loanPersonal: 'Bireysel İhtiyaç Kredisi',
-            loanPersonalText: 'Günlük harcamalar, eğitim ya da beklenmedik giderler için uygun faizli çözüm.',
-            loanHome: 'Konut Kredisi',
-            loanHomeText: 'Hayalinizdeki eve kavuşmanız için esnek ödeme planları.',
-            loanCar: 'Taşıt Kredisi',
-            loanCarText: 'Yeni aracınız için hızlı onay ve rekabetçi oranlar.',
-            applyNowLink: 'Hemen Başvur →',
-            cardsTitle: 'Kredi Kartı',
-            cardClassicText: "Tüm harcamalarınızda puan biriktirin; yılda 24.000 TL'ye varan KredifyPuan.",
-            cardGoldText: 'Seyahat ve alışverişte ekstra ayrıcalıklar, daha hızlı puan.',
-            cardBusinessText: 'İşletmeniz için özel limit, taksitli işlem ve gider kontrolü.',
-            ccFormTitle: 'Kredi Kartı Başvuru Formu',
-            ccFormSub: 'KredifyCard başvurusu için bilgilerinizi giriniz. Tüm alanlar zorunludur.',
-            firstName: 'Ad', lastName: 'Soyad', tcNo: 'T.C. Kimlik Numarası', birthDate: 'Doğum Tarihi',
-            phone: 'Cep Telefonu', email: 'E-posta Adresi', cardType: 'Kart Türü',
-            income: 'Aylık Net Gelir (TL)', address: 'Adres',
-            consentText: 'Kredify A.Ş. tarafından sunulan kampanya ve bilgilendirmelerden haberdar olmak istiyorum. Kişisel verilerimin 6698 sayılı Kanun kapsamında işlenmesine onay veriyorum.',
-            submitApplication: 'Başvuruyu Gönder',
-            successMsg: 'Başvurunuz başarıyla alınmıştır.',
-            depositsTitle: 'Mevduat',
-            depositTermTitle: 'Vadeli Mevduat Hesabı',
-            depositTermText: '28 günden 730 güne kadar vadelerle birikimlerinizi değerlendirin.',
-            viewRates: 'Faiz Oranlarını Gör →',
-            depositDailyTitle: 'Günlük Vadeli Hesap',
-            depositDailyText: 'Paranız günlük değerlensin, dilediğiniz an çekin.',
-            openAccount: 'Hesap Aç →',
-            investTitle: 'Yatırım',
-            stocks: 'Hisse Senedi', stocksText: 'BIST 30 ve BIST 100 hisselerine kolayca yatırım yapın.',
-            funds: 'Fonlar', fundsText: 'Uzman yönetimindeki yatırım fonları ile portföyünüzü çeşitlendirin.',
-            insuranceTitle: 'Zorunlu Trafik Sigortaları',
-            trafficTitle: 'Zorunlu Trafik Sigortası',
-            trafficText: 'Kredify’den Zorunlu Trafik Sigortanızı yaptırarak, herhangi bir trafik kazası sonucu 3. şahıslara verebileceğiniz maddi zararlara karşı kendinizi güvence altına alabilirsiniz.',
-            trafficAllianz: 'Zorunlu Trafik Sigortaları Allianz Sigorta A.Ş. tarafından sunulmaktadır.',
-            campPointTitle: 'Alışverişte KredifyPuan Fırsatı',
-            campPointText: 'Anlaşmalı iş yerlerinde 5 kat puan kazanın.',
-            campHomeTitle: 'Konut Kredisinde Avantaj',
-            campHomeText: 'İlk 12 ay ödemesiz dönem fırsatı.',
-            blogTitle: 'Kredify Blog',
-            blog1Text: 'İkinci el araç alım satımında dikkat edilmesi gerekenler.',
-            blog2Text: 'Birikimlerinizi en iyi şekilde değerlendirmenin yolları.',
-            aboutTitle: 'Kredify Hakkında',
-            aboutText: 'Kredify, bireysel ve ticari müşterilerine sınırsız bankacılık ve finans hizmetleri sunan yenilikçi bir finans kuruluşudur.',
-            backToTop: 'Yukarı çık', quickCalc: 'Kredi hesapla', quickSupport: 'Canlı destek',
-            chatHeader: 'Kredify Canlı Destek',
-            chatWelcome: "Merhaba, Kredify'ye hoş geldiniz. Bugün size nasıl yardımcı olabilirim?",
-            chipRates: 'Faiz oranları', chipCard: 'Kart başvurusu', chipBranch: 'Şube bul',
-            chatPlaceholder: 'Mesajınızı yazın...',
-
-            /* APPLICATION STEPS */
-            step1Label: 'Kimlik & İletişim', step2Label: 'Finansal & Yasal',
-            loanFormTitle: 'Kredify Başvuru Formu',
-            loanFormTitle2: 'Finansal Bilgiler ve Yasal Onaylar',
-            loanFormSubStep1: 'Adım 1: Kişisel ve iletişim bilgilerinizi girin. Sonraki adımda finansal bilgiler ve yasal onaylar alınacak.',
-            loanFormSubStep2: 'Adım 2: Kredi talebinizi, gelir durumunuzu ve yasal onaylarınızı tamamlayın.',
-            secIdentity: 'Kimlik Bilgileri', secContact: 'İletişim Bilgileri',
-            secLoanRequest: 'Kredi Talebi', secEmployment: 'İş ve Gelir Bilgileri',
-            secBanking: 'Banka Bilgileri', secLegal: 'Yasal Bilgilendirme ve Onaylar',
-            birthPlace: 'Doğum Yeri', motherName: 'Anne Kızlık Soyadı', fatherName: 'Baba Adı',
-            gender: 'Cinsiyet', genderF: 'Kadın', genderM: 'Erkek', genderPrefer: 'Belirtmek istemiyorum',
-            maritalStatus: 'Medeni Durum',
-            maritalSingle: 'Bekar', maritalMarried: 'Evli', maritalDivorced: 'Boşanmış', maritalWidowed: 'Dul',
-            nationality: 'Uyruk', nationalityTC: 'T.C. Vatandaşı', nationalityOther: 'Diğer',
-            selectOption: 'Seçiniz',
-            city: 'İl', district: 'İlçe', postalCode: 'Posta Kodu',
-            housing: 'Konut Tipi', housingOwn: 'Kendi', housingRent: 'Kira', housingFamily: 'Aile Yanı', housingLodging: 'Lojman',
-            loanPurpose: 'Kredi Kullanım Amacı',
-            purposeNeed: 'İhtiyaç', purposeEducation: 'Eğitim', purposeHealth: 'Sağlık',
-            purposeWedding: 'Evlilik', purposeTravel: 'Tatil', purposeOther: 'Diğer',
-            employmentStatus: 'Çalışma Durumu',
-            empPublic: 'Kamu', empPrivate: 'Özel Sektör', empSelf: 'Serbest Meslek',
-            empRetired: 'Emekli', empStudent: 'Öğrenci', empUnemployed: 'Çalışmıyor',
-            employer: 'İşveren Adı', jobTitle: 'Görev / Ünvan', workYears: 'Çalışma Süresi (Yıl)',
-            extraIncome: 'Ek Gelir (TL)',
-            monthlyObligations: 'Mevcut Aylık Borç / Taksit (TL)',
-            creditScore: 'Kredi Notu (Biliyorsanız)',
-            iban: 'IBAN', bankName: 'Banka Adı',
-            salaryCustomer: 'Maaş Müşterisi misiniz?',
-            existingCustomer: 'Kredify Müşterisi misiniz?',
-            yes: 'Evet', no: 'Hayır',
-            consent1Title: '1. Kişisel Verilerin Korunması (6698 Sayılı Kanun - KVKK)',
-            consent1Check: 'KVKK Aydınlatma Metni’ni okudum ve kişisel verilerimin yukarıda belirtilen amaçlarla işlenmesine onay veriyorum.',
-            consent2Title: '2. Kredi Kayıt Bürosu (Findeks) Sorgulama Yetkisi',
-            consent2Check: 'Findeks üzerinden kredi notu ve risk değerlendirmesi sorgulaması yapılmasına izin veriyorum.',
-            consent3Title: '3. Mesafeli Sözleşme ve Elektronik İletişim Onayı',
-            consent3Check: 'Mesafeli sözleşme şartlarını kabul ediyor, ticari elektronik ileti gönderilmesine onay veriyorum.',
-            consent4Title: '4. Suç Gelirlerinin Aklanmasının Önlenmesi ve Kimlik Doğrulama',
-            consent4Check: 'KYC/AML kapsamında kimlik ve belge doğrulaması yapılmasına, verdiğim bilgilerin doğruluğuna onay veriyorum.',
-            consent5Title: '5. Pazarlama ve Kampanya Bilgilendirmeleri (İsteğe Bağlı)',
-            consent5Check: 'Kampanya ve pazarlama bilgilendirmeleri almak istiyorum (isteğe bağlı).',
-            consent6Title: '6. Doğruluk Beyanı ve Nihai Onay',
-            consent6Check: 'Yukarıdaki tüm bilgilerin doğruluğunu kabul ediyor ve başvuruyu onaylıyorum.',
-            nextStep: 'Sonraki Adım', prevStep: 'Önceki Adım',
-            formNoteFinal: 'Başvurunuz, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenecek, onay süreci hakkında tarafınıza bilgilendirme yapılacaktır. Başvuru, kesin kredi onayı anlamına gelmemektedir.',
-
-            /* ===== LOANS ===== */
-            loansHeroSub: 'Hayallerinize ulaşmak için esnek finansman çözümleri',
-            loansHero1Title: 'İhtiyaç Kredisi', loansHero1Text: 'Beklenmedik giderler için hızlı onay.',
-            loansHero2Title: 'Konut Kredisi', loansHero2Text: 'Ev sahibi olmanın en kolay yolu.',
-            loansStat1Label: 'Aylık Faiz', loansStat2Label: 'Azami Vade', loansStat3Label: 'Onay Süresi', loansStat4Label: 'Azami Tutar',
-            months: 'ay', days: 'gün',
-            loansProductsTitle: 'Kredi Ürünlerimiz',
-            loanPersonalLong: 'Günlük harcamalar, eğitim, sağlık ya da beklenmedik giderler için 1.000 – 250.000 TL arası uygun faizli finansman. 12, 24 veya 36 ay vade seçenekleri.',
-            loanHomeLong: 'Hayalinizdeki eve kavuşmak için 10 yıla kadar vade, ilk 12 ay ödemesiz dönem kampanyası ve uzman değerleme desteği. Tapu, ekspertiz ve ipotek işlemleri bizden.',
-            loanCarLong: 'Yeni ya da ikinci el aracınız için %90’a kadar finansman, 48 aya kadar vade. Araç yaşı en fazla 10 olmalı, hızlı onay süreci ile aracınıza kısa sürede kavuşun.',
-            loanBusinessTitle: 'KOBİ ve Esnaf Kredisi',
-            loanBusinessLong: 'İşletmenizin nakit akışını güçlendirecek, yatırım ve işletme sermayesi ihtiyaçlarınıza özel çözümler. KGF destekli kredi seçenekleri mevcuttur.',
-            loansWhyTitle: 'Neden Kredify Kredisi?',
-            loansAdv1Title: 'Hızlı Onay', loansAdv1Text: 'Başvurunuzu 2 dakikada tamamlayın. Onay süreci ortalama 1-2 iş günü içinde sonuçlanır.',
-            loansAdv2Title: 'Rekabetçi Faiz', loansAdv2Text: 'Piyasa koşullarına uygun, şeffaf faiz oranları. Gizli ücret yok, masraflar baştan belli.',
-            loansAdv3Title: 'Dijital Başvuru', loansAdv3Text: 'Şubeye gitmeden, Kredify Mobil veya internet şubemizden 7/24 başvuru yapabilirsiniz.',
-            loansAdv4Title: 'Uzman Desteği', loansAdv4Text: 'Size en uygun kredi seçeneğini belirlemeniz için uzman müşteri temsilcilerimiz yanınızda.',
-            loansCompareTitle: 'Kredi Türleri Karşılaştırması',
-            cmpFeature: 'Özellik', cmpAmount: 'Azami Tutar', cmpTerm: 'Azami Vade', cmpDown: 'Peşinat', cmpCollateral: 'Teminat', cmpApproval: 'Onay Süresi',
-            cmpMin20: '%20', cmpMin10: '%10', cmpMortgage: 'İpotek', cmpVehicle: 'Araç Rehni', cmpKgf: 'KGF / Kefalet',
-            loansCtaTitle: 'Size uygun krediyi bulun', loansCtaText: 'Tutarı ve vadeyi girin, aylık taksitlerinizi anında görün. Başvuru 2 dakika sürer.', loansCtaBtn: 'Hemen Hesapla',
-            loansLegalText: 'Kredi başvuruları, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenir. Başvuru, kesin kredi onayı anlamına gelmemektedir. Faiz oranları piyasa koşullarına göre değişiklik gösterebilir. Detaylı bilgi için şubelerimize başvurabilirsiniz.',
-
-            /* ===== CARDS ===== */
-            cardsHeroSub: 'Her harcamada puan, her alışverişte ayrıcalık',
-            cardsHero1Title: 'KredifyPuan', cardsHero1Text: 'Her 1 TL’de 1 puan, anlaşmalı yerlerde 5 kata kadar.',
-            cardsHero2Title: '12 Aya Taksit', cardsHero2Text: 'Anlaşmalı iş yerlerinde 12 aya varan taksit imkanı.',
-            cardsProductsTitle: 'Kart Çeşitlerimiz',
-            cardClassicLong: 'Günlük harcamalarınız için ideal başlangıç kartı. Her 1 TL’de 1 KredifyPuan, yılda 24.000 TL’ye varan puan kazanımı. 3D Secure ile güvenli online alışveriş.',
-            cardGoldLong: 'Seyahat ve alışverişte ekstra ayrıcalık. Havaalanı lounge erişimi, seyahat sigortası, 2 kat puan ve yurtdışı harcamalarda avantajlı kur.',
-            cardBusinessLong: 'İşletmeniz için özel limit ve gider kontrolü. Taksitli işlemler, ek kart imkânı, detaylı harcama raporları ve muhasebe entegrasyonu.',
-            cardsBenefitsTitle: 'Kart Avantajları',
-            cardsAdv1Title: 'Puan Kazanımı', cardsAdv1Text: 'Her 1 TL harcamada 1 KredifyPuan; anlaşmalı iş yerlerinde 5 kata kadar. Puanlarınızı uçak bileti, hediye çeki ya da alışverişte kullanın.',
-            cardsAdv2Title: 'Taksit İmkânı', cardsAdv2Text: 'Anlaşmalı iş yerlerinde 12 aya varan taksit. Sonradan taksitlendirme için mobil uygulamamızı kullanın.',
-            cardsAdv3Title: '3D Secure', cardsAdv3Text: 'Online alışverişlerde tek kullanımlık şifre ile ek güvence. Kart bilgileriniz asla paylaşılmaz.',
-            cardsAdv4Title: 'Temassız Ödeme', cardsAdv4Text: 'Kartınızı POS’a yaklaştırın, saniyeler içinde ödeyin. Kredify Mobil ile QR ile ödeme de mümkün.',
-            cardsCompareTitle: 'Kart Karşılaştırması',
-            cardsCmpPoints: 'Puan Oranı', cardsCmpLounge: 'Lounge Erişimi', cardsCmpIns: 'Seyahat Sigortası', cardsCmpSupp: 'Ek Kart', cardsCmpUnlimited: 'Sınırsız', cardsCmpReport: 'Harcama Raporu',
-            cardsCtaTitle: 'KredifyCard’ınızı hemen alın', cardsCtaText: '2 dakikada başvurun, kartınız 3-5 iş günü içinde adresinize gelsin.', cardsCtaBtn: 'Hemen Başvur',
-            cardsLegalText: 'Kredi kartı başvuruları, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenir. Kart limiti, başvuru sırasında yapılan değerlendirmeye göre belirlenir. Kredify A.Ş. kart koşullarını önceden haber vermeksizin değiştirme hakkını saklı tutar.',
-
-            /* ===== DEPOSITS ===== */
-            depositsHeroSub: 'Birikimlerinizi en iyi şekilde değerlendirin',
-            depositsHero1Title: 'Vadeli Mevduat', depositsHero1Text: 'Yıllık %39’a varan faiz oranı.',
-            depositsHero2Title: 'Birikim Hesabı', depositsHero2Text: 'Düzenli birikimle hedefinize ulaşın.',
-            depositsStat1Label: 'Yıllık Faiz', depositsStat2Label: 'Azami Vade', depositsStat3Label: 'Min. Tutar', depositsStat4Label: 'Devlet Güvencesi',
-            daysShort: 'gün',
-            depositsProductsTitle: 'Mevduat Ürünlerimiz',
-            depositTermLong: '28 günden 730 güne kadar vade seçenekleri. Yıllık %39’a varan faiz oranıyla birikimlerinizi değerlendirin. Vade sonunda otomatik yenileme ya da anapara + faiz çekimi seçenekleri.',
-            depositDailyLong: 'Paranız her gün faiz kazanır, dilediğiniz an çekebilirsiniz. Minimum bakiye şartı yok. Vadeli mevduata göre faiz oranı biraz daha düşük olsa da esneklik sunar.',
-            depositSavingsTitle: 'Birikim Hesabı',
-            depositSavingsLong: 'Her ay otomatik transfer yaparak hedefinize düzenli olarak yaklaşın. Düzenli birikim talimatı veren müşterilerimize 500 TL nakit hediye kampanyası.',
-            depositFxTitle: 'Döviz Mevduat Hesabı',
-            depositFxLong: 'USD, EUR, GBP ve diğer majör para birimlerinde vadeli mevduat. Döviz kurundaki dalgalanmalara karşı birikimlerinizi koruyun, güncel kurlarla alım satım yapın.',
-            depositsWhyTitle: 'Neden Kredify Mevduat?',
-            depositsAdv1Title: 'Rekabetçi Faiz', depositsAdv1Text: 'Yıllık %39’a varan faiz oranları ile birikimleriniz hızla büyüsün. Piyasa koşullarına uygun, şeffaf oranlar.',
-            depositsAdv2Title: 'TMSF Güvencesi', depositsAdv2Text: 'Mevduatlarınız 2026 itibarıyla 400.000 TL’ye kadar Tasarruf Mevduatı Sigorta Fonu (TMSF) güvencesi altındadır.',
-            depositsAdv3Title: '7/24 Yönetim', depositsAdv3Text: 'Kredify Mobil veya internet şubemizden 7/24 hesap açabilir, vade değiştirebilir, para transferi yapabilirsiniz.',
-            depositsAdv4Title: 'Hoş Geldin Bonusu', depositsAdv4Text: 'Yeni mevduat müşterilerimize ilk 3 ay boyunca ekstra %2 faiz avantajı. Birikim Hesabı açanlara 500 TL nakit hediye.',
-            depositsCalcTitle: 'Mevduat Faiz Hesaplama',
-            depositsCalcAmount: 'Ana Para (TL)', depositsCalcTerm: 'Vade (Gün)', depositsCalcBtn: 'Hesapla',
-            depositsCalcRate: 'Faiz Oranı', depositsCalcInterest: 'Net Faiz Tutarı', depositsCalcTotal: 'Vade Dönüş Tutarı',
-            depositsCompareTitle: 'Vade Karşılaştırması',
-            depositsCmpTerm: 'Vade', depositsCmpRate: 'Faiz Oranı', depositsCmp100k: '100.000 TL Net Getiri',
-            depositsCmpNote: '* Getiri tutarları vergi ve stopaj kesintisi öncesidir. Güncel oranlar için şubelerimize başvurun.',
-            depositsCtaTitle: 'Birikimlerinizi büyütün', depositsCtaText: 'Mevduat hesabınızı 5 dakikada açın, %39’a varan faiz kazanmaya başlayın.', depositsCtaBtn: 'Hesap Aç',
-            depositsLegalText: 'Mevduat hesapları 5411 sayılı Bankacılık Kanunu’na tabidir. TMSF güvencesi 400.000 TL’ye kadar geçerlidir. Faiz oranları piyasa koşullarına göre değişiklik gösterebilir. Detaylı bilgi için şubelerimize başvurabilirsiniz.'
+            phonePlaceholder: "5XX XXX XX XX", codePlaceholder: "Kod", sendSms: "SMS Gönder",
+            mobileHint: "Numaranızı kontrol etmeyi unutmayın. Kod 3 dakika geçerlidir.",
+            smsSent: "SMS linki gönderildi.",
+            smsSentText: "Mesajdaki linke tıklayıp Kredify Mobil'i indirin, \"Müşteri Ol\" butonuna dokunun.",
+            campaignsTitle: "Kampanyalar", allCampaigns: "Tüm Kampanyalar",
+            campaign1Title: "Güvenli Araç Alım Satım İpuçları",
+            campaign1Text: "İkinci el otomobil alırken ya da satarken bilmeniz gereken püf noktaları.",
+            goBlog: "Kredify Blog'a Git →", campaign2Title: "Vadeli Mevduat ile Birikim",
+            campaign2Text: "Kısa ve uzun vadede paranızı en iyi şekilde değerlendirin.",
+            readMore: "Yazının Devamı →", helpTitle: "Yardıma mı ihtiyacınız var?",
+            helpText: "Müşteri temsilcisine bağlanarak hemen destek alabilirsiniz.",
+            onlineService: "ONLINE HİZMET",
+            loansTitle: "Krediler", loansHeroSub: "Hayallerinize ulaşmak için esnek finansman çözümleri",
+            loansHero1Title: "İhtiyaç Kredisi", loansHero1Text: "Beklenmedik giderler için hızlı onay.",
+            loansHero2Title: "Konut Kredisi", loansHero2Text: "Ev sahibi olmanın en kolay yolu.",
+            loansStat1Label: "Aylık Faiz", loansStat2Label: "Azami Vade", months: "ay",
+            loansStat3Label: "Onay Süresi", days: "gün", loansStat4Label: "Azami Tutar",
+            loansProductsTitle: "Kredi Ürünlerimiz",
+            loanPersonal: "Bireysel İhtiyaç Kredisi",
+            loanPersonalLong: "Günlük harcamalar, eğitim, sağlık ya da beklenmedik giderler için 1.000 – 250.000 TL arası uygun faizli finansman. 12, 24 veya 36 ay vade seçenekleri.",
+            applyNowLink: "Hemen Başvur →", loanHome: "Konut Kredisi",
+            loanHomeLong: "Hayalinizdeki eve kavuşmak için 10 yıla kadar vade, ilk 12 ay ödemesiz dönem kampanyası ve uzman değerleme desteği. Tapu, ekspertiz ve ipotek işlemleri bizden.",
+            loanCar: "Taşıt Kredisi",
+            loanCarLong: "Yeni ya da ikinci el aracınız için %90'a kadar finansman, 48 aya kadar vade. Araç yaşı en fazla 10 olmalı, hızlı onay süreci ile aracınıza kısa sürede kavuşun.",
+            loanBusinessTitle: "KOBİ ve Esnaf Kredisi",
+            loanBusinessLong: "İşletmenizin nakit akışını güçlendirecek, yatırım ve işletme sermayesi ihtiyaçlarınıza özel çözümler. KGF destekli kredi seçenekleri mevcuttur.",
+            loansWhyTitle: "Neden Kredify Kredisi?", loansAdv1Title: "Hızlı Onay",
+            loansAdv1Text: "Başvurunuzu 2 dakikada tamamlayın. Onay süreci ortalama 1-2 iş günü içinde sonuçlanır.",
+            loansAdv2Title: "Rekabetçi Faiz",
+            loansAdv2Text: "Piyasa koşullarına uygun, şeffaf faiz oranları. Gizli ücret yok, masraflar baştan belli.",
+            loansAdv3Title: "Dijital Başvuru",
+            loansAdv3Text: "Şubeye gitmeden, Kredify Mobil veya internet şubemizden 7/24 başvuru yapabilirsiniz.",
+            loansAdv4Title: "Uzman Desteği",
+            loansAdv4Text: "Size en uygun kredi seçeneğini belirlemeniz için uzman müşteri temsilcilerimiz yanınızda.",
+            loansCompareTitle: "Kredi Türleri Karşılaştırması", cmpFeature: "Özellik",
+            cmpAmount: "Azami Tutar", cmpTerm: "Azami Vade", cmpDown: "Peşinat",
+            cmpMin20: "%20", cmpMin10: "%10", cmpCollateral: "Teminat", cmpMortgage: "İpotek",
+            cmpVehicle: "Araç Rehni", cmpKgf: "KGF / Kefalet", cmpApproval: "Onay Süresi",
+            loansCtaTitle: "Size uygun krediyi bulun",
+            loansCtaText: "Tutarı ve vadeyi girin, aylık taksitlerinizi anında görün. Başvuru 2 dakika sürer.",
+            loansCtaBtn: "Hemen Hesapla",
+            loansLegalText: "Kredi başvuruları, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenir. Başvuru, kesin kredi onayı anlamına gelmemektedir. Faiz oranları piyasa koşullarına göre değişiklik gösterebilir. Detaylı bilgi için şubelerimize başvurabilirsiniz.",
+            cardsTitle: "Kredi Kartı", cardsHeroSub: "Her harcamada puan, her alışverişte ayrıcalık",
+            cardsHero1Title: "KredifyPuan", cardsHero1Text: "Her 1 TL'de 1 puan, anlaşmalı yerlerde 5 kata kadar.",
+            cardsHero2Title: "12 Aya Taksit", cardsHero2Text: "Anlaşmalı iş yerlerinde 12 aya varan taksit imkanı.",
+            cardsProductsTitle: "Kart Çeşitlerimiz",
+            cardClassicLong: "Günlük harcamalarınız için ideal başlangıç kartı. Her 1 TL'de 1 KredifyPuan, yılda 24.000 TL'ye varan puan kazanımı. 3D Secure ile güvenli online alışveriş.",
+            cardGoldLong: "Seyahat ve alışverişte ekstra ayrıcalık. Havaalanı lounge erişimi, seyahat sigortası, 2 kat puan ve yurtdışı harcamalarda avantajlı kur.",
+            cardBusinessLong: "İşletmeniz için özel limit ve gider kontrolü. Taksitli işlemler, ek kart imkânı, detaylı harcama raporları ve muhasebe entegrasyonu.",
+            cardsBenefitsTitle: "Kart Avantajları", cardsAdv1Title: "Puan Kazanımı",
+            cardsAdv1Text: "Her 1 TL harcamada 1 KredifyPuan; anlaşmalı iş yerlerinde 5 kata kadar. Puanlarınızı uçak bileti, hediye çeki ya da alışverişte kullanın.",
+            cardsAdv2Title: "Taksit İmkânı",
+            cardsAdv2Text: "Anlaşmalı iş yerlerinde 12 aya varan taksit. Sonradan taksitlendirme için mobil uygulamamızı kullanın.",
+            cardsAdv3Title: "3D Secure",
+            cardsAdv3Text: "Online alışverişlerde tek kullanımlık şifre ile ek güvence. Kart bilgileriniz asla paylaşılmaz.",
+            cardsAdv4Title: "Temassız Ödeme",
+            cardsAdv4Text: "Kartınızı POS'a yaklaştırın, saniyeler içinde ödeyin. Kredify Mobil ile QR ile ödeme de mümkün.",
+            cardsCompareTitle: "Kart Karşılaştırması", cardsCmpPoints: "Puan Oranı",
+            cardsCmpLounge: "Lounge Erişimi", cardsCmpIns: "Seyahat Sigortası",
+            cardsCmpSupp: "Ek Kart", cardsCmpUnlimited: "Sınırsız", cardsCmpReport: "Harcama Raporu",
+            cardsCtaTitle: "KredifyCard'ınızı hemen alın",
+            cardsCtaText: "2 dakikada başvurun, kartınız 3-5 iş günü içinde adresinize gelsin.",
+            cardsCtaBtn: "Hemen Başvur",
+            cardsLegalText: "Kredi kartı başvuruları, Bankamız kredi değerlendirme süreçleri ve yasal yükümlülükler çerçevesinde incelenir. Kart limiti, başvuru sırasında yapılan değerlendirmeye göre belirlenir. Kredify A.Ş. kart koşullarını önceden haber vermeksizin değiştirme hakkını saklı tutar.",
+            depositsTitle: "Mevduat", depositsHeroSub: "Birikimlerinizi en iyi şekilde değerlendirin",
+            depositsHero1Title: "Vadeli Mevduat", depositsHero1Text: "Yıllık %39'a varan faiz oranı.",
+            depositsHero2Title: "Birikim Hesabı", depositsHero2Text: "Düzenli birikimle hedefinize ulaşın.",
+            depositsStat1Label: "Yıllık Faiz", depositsStat2Label: "Azami Vade", daysShort: "gün",
+            depositsStat3Label: "Min. Tutar", depositsStat4Label: "Devlet Güvencesi",
+            depositsProductsTitle: "Mevduat Ürünlerimiz",
+            depositTermTitle: "Vadeli Mevduat Hesabı",
+            depositTermLong: "28 günden 730 güne kadar vade seçenekleri. Yıllık %39'a varan faiz oranıyla birikimlerinizi değerlendirin. Vade sonunda otomatik yenileme ya da anapara + faiz çekimi seçenekleri.",
+            viewRates: "Faiz Oranlarını Gör →", depositDailyTitle: "Günlük Vadeli Hesap",
+            depositDailyLong: "Paranız her gün faiz kazanır, dilediğiniz an çekebilirsiniz. Minimum bakiye şartı yok. Vadeli mevduata göre faiz oranı biraz daha düşük olsa da esneklik sunar.",
+            openAccount: "Hesap Aç →", depositSavingsTitle: "Birikim Hesabı",
+            depositSavingsLong: "Her ay otomatik transfer yaparak hedefinize düzenli olarak yaklaşın. Düzenli birikim talimatı veren müşterilerimize 500 TL nakit hediye kampanyası.",
+            depositFxTitle: "Döviz Mevduat Hesabı",
+            depositFxLong: "USD, EUR, GBP ve diğer majör para birimlerinde vadeli mevduat. Döviz kurundaki dalgalanmalara karşı birikimlerinizi koruyun, güncel kurlarla alım satım yapın.",
+            depositsWhyTitle: "Neden Kredify Mevduat?", depositsAdv1Title: "Rekabetçi Faiz",
+            depositsAdv1Text: "Yıllık %39'a varan faiz oranları ile birikimleriniz hızla büyüsün. Piyasa koşullarına uygun, şeffaf oranlar.",
+            depositsAdv2Title: "TMSF Güvencesi",
+            depositsAdv2Text: "Mevduatlarınız 2026 itibarıyla 400.000 TL'ye kadar Tasarruf Mevduatı Sigorta Fonu (TMSF) güvencesi altındadır.",
+            depositsAdv3Title: "7/24 Yönetim",
+            depositsAdv3Text: "Kredify Mobil veya internet şubemizden 7/24 hesap açabilir, vade değiştirebilir, para transferi yapabilirsiniz.",
+            depositsAdv4Title: "Hoş Geldin Bonusu",
+            depositsAdv4Text: "Yeni mevduat müşterilerimize ilk 3 ay boyunca ekstra %2 faiz avantajı. Birikim Hesabı açanlara 500 TL nakit hediye.",
+            depositsCalcTitle: "Mevduat Faiz Hesaplama", depositsCalcAmount: "Ana Para (TL)",
+            depositsCalcTerm: "Vade (Gün)", depositsCalcBtn: "Hesapla", depositsCalcRate: "Faiz Oranı",
+            depositsCalcInterest: "Net Faiz Tutarı", depositsCalcTotal: "Vade Dönüş Tutarı",
+            depositsCompareTitle: "Vade Karşılaştırması", depositsCmpTerm: "Vade",
+            depositsCmpRate: "Faiz Oranı", depositsCmp100k: "100.000 TL Net Getiri",
+            depositsCmpNote: "* Getiri tutarları vergi ve stopaj kesintisi öncesidir. Güncel oranlar için şubelerimize başvurun.",
+            depositsCtaTitle: "Birikimlerinizi büyütün",
+            depositsCtaText: "Mevduat hesabınızı 5 dakikada açın, %39'a varan faiz kazanmaya başlayın.",
+            depositsCtaBtn: "Hesap Aç",
+            depositsLegalText: "Mevduat hesapları 5411 sayılı Bankacılık Kanunu'na tabidir. TMSF güvencesi 400.000 TL'ye kadar geçerlidir. Faiz oranları piyasa koşullarına göre değişiklik gösterebilir. Detaylı bilgi için şubelerimize başvurabilirsiniz.",
+            investTitle: "Yatırım", investHeroSub: "BIST'ten altına, fonlardan dövize kadar geniş ürün yelpazesi",
+            investHero1Title: "BIST Hisse Senetleri", investHero1Text: "BIST 30 ve BIST 100 hisselerine saniyeler içinde yatırım yapın.",
+            investHero2Title: "Dijital Altın", investHero2Text: "Fiziki teslimat olmadan gram altın alıp satın.",
+            investDataNote: "Veriler 15 dakika gecikmelidir. Yatırım tavsiyesi değildir.",
+            investProductsTitle: "Yatırım Ürünlerimiz", stocks: "Hisse Senedi",
+            stocksLong: "BIST 30 ve BIST 100 hisselerine düşük komisyonla yatırım yapın. Emir türleri arasında limit, piyasa ve stop emirleri bulunur. Kredify Mobil üzerinden 7/24 emir girebilirsiniz.",
+            investLearnMore: "Detaylı Bilgi →", funds: "Yatırım Fonları",
+            fundsLong: "Hisse, borçlanma araçları, para piyasası ve karma fonları arasından risk profilinize uygun olanı seçin. Uzman portföy yönetimi ile birikimlerinizi değerlendirin.",
+            goldInvestTitle: "Dijital Altın",
+            goldInvestText: "Gram, çeyrek ve yarım altın alım satımı. Fiziki teslimat yok, makas aralığı rekabetçi. Kuyumcuya gitmeden birikim yapın.",
+            fxTitle: "Döviz",
+            fxText: "USD, EUR, GBP ve diğer majör para birimlerinde güncel kurlarla alım satım. Döviz hesabınızdan havaleleri internet şubemizden anında gerçekleştirin.",
+            investWhyTitle: "Neden Kredify ile Yatırım?", investAdv1Title: "SPK Denetiminde",
+            investAdv1Text: "Tüm yatırım işlemleri Sermaye Piyasası Kurulu düzenlemelerine tabidir. Yatırımcı haklarınız koruma altındadır.",
+            investAdv2Title: "7/24 İşlem",
+            investAdv2Text: "Kredify Mobil ile gece gündüz, hafta sonu ve tatil günleri emir girebilir, portföyünüzü takip edebilirsiniz.",
+            investAdv3Title: "Uzman Desteği",
+            investAdv3Text: "Yatırım danışmanlarımız portföyünüzü çeşitlendirmenize ve risk profilinize uygun seçimler yapmanıza yardımcı olur.",
+            investRiskTitle: "Yatırım profilinizi öğrenin",
+            investRiskText: "2 dakikalık kısa bir testle risk profilinizi belirleyin, size en uygun fon ve ürün önerilerini görelim.",
+            investRiskBtn: "Testi Başlat", investLegalTitle: "Yatırım Yasal Uyarıları",
+            investLegalText: "Bu sayfada yer alan tüm bilgiler yatırımcıyı bilgilendirme amacı taşır ve yatırım danışmanlığı kapsamında değildir. Yatırım ürünlerinin getirisi geçmiş performansa dayalı olarak garanti edilemez. Yatırım yapmadan önce ürün izahnamesini ve risklerini dikkatle okumanızı öneririz. BIST verileri 15 dakika gecikmelidir ve FOREKS Bilgi İletişim Hizmetleri A.Ş. tarafından sağlanmaktadır.",
+            insuranceTitle: "Zorunlu Trafik Sigortaları", insuranceHeroSub: "Aracınız ve sevdikleriniz için güvence",
+            insuranceHero1Title: "Zorunlu Trafik", insuranceHero1Text: "Kanuni zorunluluk, karşı taraf güvencesi.",
+            insuranceHero2Title: "Kasko", insuranceHero2Text: "Kendi aracınız için tam koruma.",
+            mtvCard1Title: "MTV Ödemeleriniz Kredify'de!",
+            mtvCard1Text: "2026 yılı MTV ödemelerinizi internet şubemizden hızlı ve güvenli şekilde yapabilirsiniz. Son gün 31 Temmuz.",
+            payNow: "Hemen Öde", mtvCard2Title: "Motorlu Taşıtlar Vergisi",
+            mtvCard2Text: "MTV ödemelerinizi Kredify Mobil'den de gerçekleştirebilirsiniz. Son gün 31 Temmuz.",
+            trafficTitle: "Zorunlu Trafik Sigortası",
+            trafficText: "Kredify'den Zorunlu Trafik Sigortanızı yaptırarak, herhangi bir trafik kazası sonucu 3. şahıslara verebileceğiniz maddi zararlara karşı kendinizi güvence altına alabilirsiniz.",
+            trafficText2: "Trafik poliçesinde tanımlanan motorlu aracın işletilmesi sırasında 2918 sayılı Karayolları Trafik Kanunu'na göre işletene düşen hukuki sorumlulukları zorunlu trafik sigortası limitlerince temin eder.",
+            trafficBullet1: "Sigortalının kendi aracını kullanırken karşı araca verebileceği hasar ve zararları karşılar.",
+            trafficBullet2: "Şahıslara trafik kazası sonucu verilen maddi ve bedensel zararlardan doğabilecek tazminat talepleri güvence altına alınır.",
+            trafficMoreInfo: "Detaylı bilgi için şubelerimizden bilgi alabilirsiniz.",
+            trafficAllianz: "Zorunlu Trafik Sigortaları Allianz Sigorta A.Ş. tarafından sunulmaktadır.",
+            insuranceProductsTitle: "Sigorta Ürünlerimiz", badgeMandatory: "Zorunlu",
+            insTrafficTitle: "Zorunlu Trafik Sigortası",
+            insTrafficText: "Trafik kazası sonucu karşı tarafa verdiğiniz maddi ve bedensel zararları karşılar. Yasal zorunluluktur.",
+            insApply: "Teklif Al →", badgeOptional: "İsteğe Bağlı", insKaskoTitle: "Kasko Sigortası",
+            insKaskoText: "Kendi aracınızın hasarlarını; çarpma, yangın, hırsızlık ve doğal afet gibi risklere karşı tam koruma altına alır.",
+            insDaskTitle: "DASK (Deprem Sigortası)",
+            insDaskText: "Konutunuzu deprem ve deprem kaynaklı yangın, infilak, tsunami ve yer kayması risklerine karşı güvence altına alır.",
+            coverageTitle: "Teminat Kapsamı Karşılaştırması", covFeature: "Teminat",
+            covTraffic: "Zorunlu Trafik", covKasko: "Kasko", covDask: "DASK",
+            covRow1: "Karşı tarafa maddi zarar", covRow2: "Karşı tarafa bedensel zarar",
+            covRow3: "Kendi aracınızın hasarı", covRow4: "Hırsızlık", covRow5: "Deprem",
+            covOptional: "İsteğe bağlı", covRow6: "Yangın", covRow7: "Zorunlu mu?",
+            covYes: "Evet", covNo: "Hayır", insuranceWhyTitle: "Neden Kredify Sigorta?",
+            insAdv1Title: "Hızlı Teklif",
+            insAdv1Text: "2 dakikada birden fazla sigorta şirketinden teklif alın, karşılaştırın ve poliçenizi anında oluşturun.",
+            insAdv2Title: "Taksit İmkânı",
+            insAdv2Text: "Kredi kartınıza 12 aya varan taksitle poliçe bedelini ödeyebilir, bütçenizi rahatlatabilirsiniz.",
+            insAdv3Title: "7/24 Hasar Desteği",
+            insAdv3Text: "Kaza veya hasar anında 7/24 ulaşabileceğiniz uzman destek hattı ile yanınızdayız.",
+            faqTitle: "Sıkça Sorulan Sorular", faq1Q: "Zorunlu Trafik Sigortası nedir?",
+            faq1A: "Aracınızın üçüncü şahıslara verebileceği bedeni ve maddi zararları teminat altına alan bir poliçe türüdür. Karayollarına çıkan tüm motorlu taşıtlar için 2918 sayılı Kanun uyarınca yaptırılması zorunludur.",
+            faq2Q: "Neyi kapsar?",
+            faq2A: "Trafik kazaları sonucunda karşı tarafta oluşabilecek maddi hasarları karşılar. Amaç, karşı tarafın mağduriyetini önlemektir.",
+            faq3Q: "Nereden yaptırılır?",
+            faq3A: "Kredify şubelerinden kolayca yaptırabilir, fiyatlar hakkında bilgi alabilirsiniz.",
+            faq4Q: "Ne sıklıkla yapılır?",
+            faq4A: "Yılda 1 kez yapılması zorunludur. Poliçe süresi 1 yıl olup, dolmasıyla birlikte yenilenmelidir.",
+            faq5Q: "Kasko ile farkı nedir?",
+            faq5A: "Trafik sigortası karşı tarafın hasarlarını, kasko ise kendi aracınızın hasarlarını teminat altına alır. Trafik sigortası zorunlu, kasko isteğe bağlıdır.",
+            faq6Q: "Fiyatlar neye göre değişir?",
+            faq6A: "Araç türü, modeli ve yaşına göre değişir. Teklif için şubelerimize veya mobil uygulamamıza başvurabilirsiniz.",
+            faq7Q: "Kaza durumunda ne yapmalıyım?",
+            faq7A: "Öncelikle güvenliğinizi sağlayın, 112'yi arayın, kaza yerini fotoğraflayın ve tutanak tutun. Ardından 7/24 destek hattımızı arayarak hasar dosyanızı açtırın.",
+            faq8Q: "DASK zorunlu mu?",
+            faq8A: "Evet, konut sahipleri için DASK poliçesi yaptırmak zorunludur. Zorunlu deprem sigortası olmayan konutlar için bazı resmi işlemler yapılamaz.",
+            faq9Q: "Poliçemi nasıl iptal edebilirim?",
+            faq9A: "Aracınızı sattıysanız veya poliçenizi iptal etmek istiyorsanız, kalan gün sayısına göre iade alabilirsiniz. İşlem için şubemize veya mobil uygulamamıza başvurabilirsiniz.",
+            faq10Q: "Kredili aracım için ek sigorta gerekir mi?",
+            faq10A: "Kredi ile alınan araçlarda banka genellikle kasko sigortası talep eder. Ayrıntılar için kredi sözleşmenizi veya şubemizi kontrol edebilirsiniz.",
+            insuranceLegalText: "Sigorta ürünleri, ilgili sigorta şirketlerinin genel ve özel şartlarına tabidir. Poliçe teminatları ve istisnaları hakkında detaylı bilgi için poliçe metnini inceleyiniz. Kredify A.Ş. sigorta acentesi olarak aracılık hizmeti sunmaktadır.",
+            contactTitle: "Bize Ulaşın",
+            contactHeroSub: "Uzman ekibimiz ve çözüm ortaklarımızla her zaman yanınızdayız",
+            contactHero1Title: "Müşteri Hizmetleri", contactHero1Text: "7/24 canlı destek ve telefon hattı.",
+            contactHero2Title: "Uzman Ekibimiz", contactHero2Text: "Alanında uzman kadromuzla tanışın.",
+            teamTitle: "Yönetim Ekibimiz",
+            teamSub: "Kredify ailesi olarak finansal çözümlerde yenilikçi ve güvenilir bir yaklaşım benimsiyoruz. İşte sizin için çalışan lider kadromuz:",
+            teamRole1: "Genel Müdür",
+            teamBio1: "20 yılı aşkın bankacılık deneyimiyle Kredify'ın stratejik yönetimini yürütüyor. Boğaziçi Üniversitesi İşletme mezunu.",
+            teamRole2: "Finans Direktörü (CFO)",
+            teamBio2: "Finansal planlama ve risk yönetimi alanında uzman. Sabancı Üniversitesi Finans Yüksek Lisansı sahibi.",
+            teamRole3: "Teknoloji Direktörü (CTO)",
+            teamBio3: "Dijital bankacılık ve fintech çözümleri konusunda 15 yıllık tecrübe. Ödeme sistemleri mimarı.",
+            teamRole4: "Pazarlama Direktörü (CMO)",
+            teamBio4: "Marka yönetimi ve dijital pazarlama stratejileri konusunda uzman. Müşteri deneyimi odaklı projeler yürütüyor.",
+            teamRole5: "Kredi ve Risk Yönetimi Direktörü",
+            teamBio5: "Kredi değerlendirme ve portföy risk analizi alanlarında 12 yıllık deneyim. Aktüerya bilimleri mezunu.",
+            teamRole6: "Müşteri Deneyimi Direktörü",
+            teamBio6: "Müşteri yolculuğu tasarımı ve hizmet kalitesi yönetimi alanında uzmanlaşmış. Koç Üniversitesi mezunu.",
+            showEmail: "E-posta Göster", contactInfoTitle: "İletişim Bilgileri",
+            contactPhoneTitle: "Müşteri Hizmetleri Hattı",
+            contactPhoneText: "7 gün 24 saat hizmetinizdeyiz. Yurt içinden ücretsiz arayabilirsiniz.",
+            contactAddressTitle: "Genel Merkez", contactHoursTitle: "Çalışma Saatleri",
+            contactHoursText: "Hafta içi: 09:00 – 18:00<br>Hafta sonu: 10:00 – 16:00<br>Müşteri hizmetleri: 7/24",
+            emailContactTitle: "E-posta ile Ulaşın",
+            emailContactText: "Sorularınız, önerileriniz veya iş birliği talepleriniz için aşağıdaki e-posta adreslerini kullanabilirsiniz. Adresler spam koruması amacıyla gizlenmiştir; görmek için tıklayın.",
+            emailGeneral: "Genel Bilgi:", emailSupport: "Teknik Destek:",
+            emailHr: "İnsan Kaynakları:", emailPress: "Basın İletişim:", revealEmail: "E-postayı Göster",
+            contactLegalText: "Kredify A.Ş. olarak kişisel verilerinizin güvenliğine önem veriyoruz. İletişim bilgileriniz yalnızca size daha iyi hizmet verebilmek amacıyla kullanılır ve üçüncü taraflarla paylaşılmaz. Detaylı bilgi için Gizlilik Politikamızı inceleyebilirsiniz.",
+            applyTitle: "Başvuru Formu", applySub: "Birkaç adımda başvurunuzu tamamlayın",
+            applyFormTitle: "Kredi / Kart Başvurusu",
+            applyFormSub: "Bilgilerinizi güvenle doldurun. Başvurunuz değerlendirme sürecine alınacaktır.",
+            step1: "Kişisel Bilgiler", step2: "İletişim", step3: "Onay",
+            fName: "Ad", lName: "Soyad", tcNo: "TC Kimlik No", birthDate: "Doğum Tarihi",
+            emailLabel: "E-posta", phoneLabel: "Telefon", addressLabel: "Adres",
+            consentTitle: "KVKK Aydınlatma Metni",
+            consentText: "Kişisel verileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, başvurunuzun değerlendirilmesi ve hizmetlerimizin sunulması amacıyla işlenecektir. Detaylı bilgi için Gizlilik Politikamızı inceleyebilirsiniz.",
+            consentCheck: "Aydınlatma metnini okudum ve onaylıyorum.",
+            clearForm: "Temizle", submitForm: "Başvuruyu Gönder",
+            successMsg: "Başvurunuz başarıyla alındı. En kısa sürede sizinle iletişime geçilecektir.",
+            formNote: "* Zorunlu alanlar. Başvurunuz, bankamız kredi değerlendirme süreçlerine tabi olup kesin onay anlamına gelmez.",
+            footerAbout: "Sınırsız bankacılık ve finans hizmetleri. Hayalinizdeki geleceğe bir adım daha yakın olun.",
+            footerProducts: "Ürünler", footerCompany: "Şirket", footerContact: "İletişim",
+            footerCopyright: "© 2026 Kredify A.Ş. Tüm hakları saklıdır. Bu site bir demo amaçlıdır.",
+            chatTitle: "Kredify Canlı Destek",
+            chatWelcome: "Merhaba! Kredify'a hoş geldiniz. Size nasıl yardımcı olabilirim?",
+            chip1: "Kredi başvurusu", chip2: "Kredi kartı", chip3: "Mevduat faizleri", chip4: "İletişim",
+            chatPlaceholder: "Mesajınızı yazın..."
         },
         en: {
-            topPromoBrand: 'Kredify Mobile', topPromoSub: 'The App for Your Life',
-            gold: 'Gold (gram)',
-            forMyself: 'For Myself', forBusiness: 'For My Business',
-            navCard: 'Credit Card', navLoans: 'Loans', navDeposits: 'Deposits',
-            navInvest: 'Investments', navInsurance: 'Insurance', navCampaigns: 'Campaigns', navBlog: 'Blog',
-            searchPlaceholder: 'Search the site...',
-            login: 'Sign In', applyNow: 'Apply Now', applyNowBtn: 'Apply Now', apply: 'Apply',
-            heroTitle: 'Take a Step with Kredify!', heroSub: 'Unlimited banking and financial services',
-            heroCard1Title: 'Instant Application',
-            heroCard1Text: 'Complete your application in minutes and track the approval process.',
-            heroCard2Title: 'Credit Card',
-            heroCard2Text: 'Apply for KredifyCard now and enjoy up to 24,000 TL in KredifyPoints and instalment offers every year.',
-            heroCard3Title: 'Personal Loan',
-            heroCard3Text: "Don't postpone today's needs for tomorrow. We're here with competitive rates.",
-            details: 'Details',
-            calcTitle: 'Loan Calculator',
-            allCalcTools: 'All Calculation Tools <i class="fas fa-arrow-right"></i>',
-            calcProduct: 'Standard Personal Loan',
-            calcProductOption: 'PERSONAL LOAN - 5',
-            calcAmount: 'Loan Amount (TL)', calcTerm: 'Instalments (months)', calcBtn: 'Calculate',
-            monthlyRate: 'Monthly Interest Rate', taxFund: 'Taxes + Fees',
-            interestAmount: 'Interest Amount', totalPayment: 'Total Repayment',
-            thTerm: 'Instalments (months)', thAmount: 'Loan Amount', thMonthly: 'Monthly Instalment', thRate: 'Interest Rate',
-            mobileTitle: 'Become a Kredify Customer',
-            mobileSub: 'Get the app on your phone and become a customer without visiting a branch.',
-            mobileStep1: '1. Download the App',
-            mobileStep1Text: 'Enter your phone number and security code, then tap Send SMS. The download link arrives instantly.',
-            phonePlaceholder: '5XX XXX XX XX', codePlaceholder: 'Code',
-            sendSms: 'Send SMS',
-            mobileHint: 'Double-check your number. The code is valid for 3 minutes.',
-            smsSent: 'SMS link sent.',
-            smsSentText: 'Tap the link in the message, download Kredify Mobile and tap "Become a Customer".',
-            campaignsTitle: 'Campaigns',
-            allCampaigns: 'All Campaigns <i class="fas fa-arrow-right"></i>',
-            campaign1Title: 'Safe Vehicle Buying & Selling Tips',
-            campaign1Text: 'Things to know when buying or selling a used car.',
-            goBlog: 'Go to Kredify Blog →',
-            campaign2Title: 'Grow with Term Deposits',
-            campaign2Text: 'Make the most of your money in the short and long term.',
-            readMore: 'Read More →',
-            helpTitle: 'Need help?',
-            helpText: 'Connect with a customer representative for immediate support.',
-            onlineService: 'ONLINE SERVICE',
-            loansTitle: 'Loans',
-            loanPersonal: 'Personal Loan',
-            loanPersonalText: 'Affordable financing for daily expenses, education or unexpected costs.',
-            loanHome: 'Mortgage',
-            loanHomeText: 'Flexible payment plans to help you reach your dream home.',
-            loanCar: 'Car Loan',
-            loanCarText: 'Fast approval and competitive rates for your new vehicle.',
-            applyNowLink: 'Apply Now →',
-            cardsTitle: 'Credit Cards',
-            cardClassicText: 'Earn points on all spending; up to 24,000 TL in KredifyPoints per year.',
-            cardGoldText: 'Extra privileges and faster points on travel and shopping.',
-            cardBusinessText: 'Special limit, instalments and expense control for your business.',
-            ccFormTitle: 'Credit Card Application',
-            ccFormSub: 'Enter your details to apply for KredifyCard. All fields are required.',
-            firstName: 'First Name', lastName: 'Last Name', tcNo: 'National ID Number', birthDate: 'Date of Birth',
-            phone: 'Mobile Phone', email: 'Email Address', cardType: 'Card Type',
-            income: 'Monthly Net Income (TL)', address: 'Address',
-            consentText: 'I would like to receive campaigns and information from Kredify. I consent to the processing of my personal data under Law No. 6698.',
-            submitApplication: 'Submit Application',
-            successMsg: 'Your application has been received successfully.',
-            depositsTitle: 'Deposits',
-            depositTermTitle: 'Term Deposit Account',
-            depositTermText: 'Evaluate your savings with maturities from 28 to 730 days.',
-            viewRates: 'View Rates →',
-            depositDailyTitle: 'Daily Deposit Account',
-            depositDailyText: 'Earn interest daily and withdraw whenever you want.',
-            openAccount: 'Open Account →',
-            investTitle: 'Investments',
-            stocks: 'Stocks', stocksText: 'Invest easily in BIST 30 and BIST 100 shares.',
-            funds: 'Funds', fundsText: 'Diversify your portfolio with professionally managed funds.',
-            insuranceTitle: 'Compulsory Traffic Insurance',
-            trafficTitle: 'Compulsory Traffic Insurance',
-            trafficText: 'Protect yourself against third-party damage caused by a traffic accident by taking out Compulsory Traffic Insurance with Kredify.',
-            trafficAllianz: 'Compulsory Traffic Insurance is provided by Allianz Sigorta A.Ş.',
-            campPointTitle: 'KredifyPoints on Every Purchase',
-            campPointText: 'Earn 5x points at partner merchants.',
-            campHomeTitle: 'Mortgage Advantage',
-            campHomeText: 'Enjoy up to 12 months payment-free.',
-            blogTitle: 'Kredify Blog',
-            blog1Text: 'Things to watch for when buying or selling a used vehicle.',
-            blog2Text: 'Ways to make the most of your savings.',
-            aboutTitle: 'About Kredify',
-            aboutText: 'Kredify is an innovative financial institution offering unlimited banking and financial services to retail and business customers.',
-            backToTop: 'Back to top', quickCalc: 'Loan calculator', quickSupport: 'Live support',
-            chatHeader: 'Kredify Live Support',
-            chatWelcome: 'Hello and welcome to Kredify. How can I help you today?',
-            chipRates: 'Interest rates', chipCard: 'Card application', chipBranch: 'Find a branch',
-            chatPlaceholder: 'Type your message...',
-
-            step1Label: 'Identity & Contact', step2Label: 'Financial & Legal',
-            loanFormTitle: 'Kredify Application Form',
-            loanFormTitle2: 'Financial Information & Legal Consents',
-            loanFormSubStep1: 'Step 1: Enter your personal and contact information. The next step will collect financial data and legal consents.',
-            loanFormSubStep2: 'Step 2: Complete your loan request, income details and legal consents.',
-            secIdentity: 'Identity Information', secContact: 'Contact Information',
-            secLoanRequest: 'Loan Request', secEmployment: 'Employment & Income',
-            secBanking: 'Banking Information', secLegal: 'Legal Notice & Consents',
-            birthPlace: 'Place of Birth', motherName: "Mother's Maiden Name", fatherName: "Father's Name",
-            gender: 'Gender', genderF: 'Female', genderM: 'Male', genderPrefer: 'Prefer not to say',
-            maritalStatus: 'Marital Status',
-            maritalSingle: 'Single', maritalMarried: 'Married', maritalDivorced: 'Divorced', maritalWidowed: 'Widowed',
-            nationality: 'Nationality', nationalityTC: 'Turkish Citizen', nationalityOther: 'Other',
-            selectOption: 'Select',
-            city: 'City', district: 'District', postalCode: 'Postal Code',
-            housing: 'Housing Type', housingOwn: 'Owned', housingRent: 'Rented', housingFamily: 'With Family', housingLodging: 'Lodging',
-            loanPurpose: 'Loan Purpose',
-            purposeNeed: 'General Need', purposeEducation: 'Education', purposeHealth: 'Health',
-            purposeWedding: 'Wedding', purposeTravel: 'Travel', purposeOther: 'Other',
-            employmentStatus: 'Employment Status',
-            empPublic: 'Public Sector', empPrivate: 'Private Sector', empSelf: 'Self-Employed',
-            empRetired: 'Retired', empStudent: 'Student', empUnemployed: 'Unemployed',
-            employer: 'Employer Name', jobTitle: 'Job Title', workYears: 'Years of Employment',
-            extraIncome: 'Extra Income (TL)',
-            monthlyObligations: 'Current Monthly Debt / Instalments (TL)',
-            creditScore: 'Credit Score (if known)',
-            iban: 'IBAN', bankName: 'Bank Name',
-            salaryCustomer: 'Are you a salary customer?',
-            existingCustomer: 'Are you an existing Kredify customer?',
-            yes: 'Yes', no: 'No',
-            consent1Title: '1. Personal Data Protection (Law No. 6698 – KVKK)',
-            consent1Check: 'I have read the KVKK Notice and consent to the processing of my personal data for the purposes stated above.',
-            consent2Title: '2. Credit Bureau (Findeks) Inquiry Authorization',
-            consent2Check: 'I authorize the inquiry of my credit score and risk assessment via Findeks.',
-            consent3Title: '3. Distance Contract and Electronic Communication Consent',
-            consent3Check: 'I accept the distance contract terms and consent to receiving commercial electronic messages.',
-            consent4Title: '4. Prevention of Money Laundering and Identity Verification',
-            consent4Check: 'I consent to identity and document verification under KYC/AML and confirm the accuracy of the information provided.',
-            consent5Title: '5. Marketing and Campaign Communications (Optional)',
-            consent5Check: 'I would like to receive campaign and marketing communications (optional).',
-            consent6Title: '6. Declaration of Accuracy and Final Consent',
-            consent6Check: 'I confirm the accuracy of all information above and approve the application.',
-            nextStep: 'Next Step', prevStep: 'Previous Step',
-            formNoteFinal: 'Your application will be reviewed under our Bank\'s credit assessment processes and legal obligations, and you will be informed about the approval process. Submission does not constitute a final loan approval.',
-
-            /* LOANS */
-            loansHeroSub: 'Flexible financing solutions to reach your dreams',
-            loansHero1Title: 'Personal Loan', loansHero1Text: 'Fast approval for unexpected costs.',
-            loansHero2Title: 'Mortgage', loansHero2Text: 'The easiest way to own a home.',
-            loansStat1Label: 'Monthly Rate', loansStat2Label: 'Max Term', loansStat3Label: 'Approval Time', loansStat4Label: 'Max Amount',
-            months: 'months', days: 'days',
-            loansProductsTitle: 'Our Loan Products',
-            loanPersonalLong: 'Affordable financing from 1,000 to 250,000 TL for daily expenses, education, health or unexpected costs. 12, 24 or 36-month terms.',
-            loanHomeLong: 'Up to 10-year term to reach your dream home, 12-month payment-free campaign and expert valuation support. Title deed, appraisal and mortgage handled by us.',
-            loanCarLong: 'Up to 90% financing and up to 48-month term for new or used vehicles. Vehicle must be under 10 years old, get quick approval and drive away.',
-            loanBusinessTitle: 'SME & Tradesman Loan',
-            loanBusinessLong: 'Tailored solutions to strengthen your cash flow and meet your investment and working capital needs. KGF-backed options available.',
-            loansWhyTitle: 'Why a Kredify Loan?',
-            loansAdv1Title: 'Fast Approval', loansAdv1Text: 'Complete your application in 2 minutes. Approval averages 1-2 business days.',
-            loansAdv2Title: 'Competitive Rates', loansAdv2Text: 'Transparent interest rates aligned with market conditions. No hidden fees, costs clear upfront.',
-            loansAdv3Title: 'Digital Application', loansAdv3Text: 'Apply 24/7 from Kredify Mobile or online banking without visiting a branch.',
-            loansAdv4Title: 'Expert Support', loansAdv4Text: 'Our expert customer representatives help you choose the loan that fits you best.',
-            loansCompareTitle: 'Loan Type Comparison',
-            cmpFeature: 'Feature', cmpAmount: 'Max Amount', cmpTerm: 'Max Term', cmpDown: 'Down Payment', cmpCollateral: 'Collateral', cmpApproval: 'Approval Time',
-            cmpMin20: '20%', cmpMin10: '10%', cmpMortgage: 'Mortgage', cmpVehicle: 'Vehicle Lien', cmpKgf: 'KGF / Guarantee',
-            loansCtaTitle: 'Find the right loan for you', loansCtaText: 'Enter amount and term, see your monthly instalment instantly. Application takes 2 minutes.', loansCtaBtn: 'Calculate Now',
-            loansLegalText: 'Loan applications are reviewed under the Bank\'s credit assessment processes and legal obligations. Submission does not constitute a final loan approval. Interest rates may vary with market conditions. Contact our branches for details.',
-
-            /* CARDS */
-            cardsHeroSub: 'Points on every purchase, privileges on every transaction',
-            cardsHero1Title: 'KredifyPoints', cardsHero1Text: '1 point per 1 TL, up to 5x at partner merchants.',
-            cardsHero2Title: 'Up to 12 Instalments', cardsHero2Text: 'Up to 12 instalments at partner merchants.',
-            cardsProductsTitle: 'Our Card Types',
-            cardClassicLong: 'The ideal starter card for daily spending. 1 KredifyPoint per 1 TL, up to 24,000 TL in points per year. Secure online shopping with 3D Secure.',
-            cardGoldLong: 'Extra privileges in travel and shopping. Airport lounge access, travel insurance, 2x points and preferential FX rates abroad.',
-            cardBusinessLong: 'Special limit and expense control for your business. Instalments, supplementary cards, detailed spending reports and accounting integration.',
-            cardsBenefitsTitle: 'Card Benefits',
-            cardsAdv1Title: 'Points', cardsAdv1Text: '1 KredifyPoint per 1 TL; up to 5x at partner merchants. Redeem on flights, gift vouchers or shopping.',
-            cardsAdv2Title: 'Instalments', cardsAdv2Text: 'Up to 12 instalments at partner merchants. Use our mobile app for post-purchase instalments.',
-            cardsAdv3Title: '3D Secure', cardsAdv3Text: 'Additional protection with one-time passwords on online purchases. Card details are never shared.',
-            cardsAdv4Title: 'Contactless Payment', cardsAdv4Text: 'Tap your card on the POS and pay in seconds. QR payments available on Kredify Mobile.',
-            cardsCompareTitle: 'Card Comparison',
-            cardsCmpPoints: 'Points Rate', cardsCmpLounge: 'Lounge Access', cardsCmpIns: 'Travel Insurance', cardsCmpSupp: 'Supplementary Cards', cardsCmpUnlimited: 'Unlimited', cardsCmpReport: 'Spending Report',
-            cardsCtaTitle: 'Get your KredifyCard today', cardsCtaText: 'Apply in 2 minutes, receive your card at your address in 3-5 business days.', cardsCtaBtn: 'Apply Now',
-            cardsLegalText: 'Credit card applications are reviewed under the Bank\'s credit assessment processes and legal obligations. Card limit is determined based on the assessment at application. Kredify A.Ş. reserves the right to change card terms without prior notice.',
-
-            /* DEPOSITS */
-            depositsHeroSub: 'Make the most of your savings',
-            depositsHero1Title: 'Term Deposit', depositsHero1Text: 'Interest up to 39% per year.',
-            depositsHero2Title: 'Savings Account', depositsHero2Text: 'Reach your goals with regular saving.',
-            depositsStat1Label: 'Annual Rate', depositsStat2Label: 'Max Term', depositsStat3Label: 'Min. Amount', depositsStat4Label: 'State Guarantee',
-            daysShort: 'days',
-            depositsProductsTitle: 'Our Deposit Products',
-            depositTermLong: 'Terms from 28 to 730 days. Evaluate your savings with interest up to 39% annually. Auto-renewal or principal + interest withdrawal options at maturity.',
-            depositDailyLong: 'Your money earns interest daily, withdraw whenever you want. No minimum balance. Slightly lower rate than term deposits but offers flexibility.',
-            depositSavingsTitle: 'Savings Account',
-            depositSavingsLong: 'Set up automatic monthly transfers and reach your goals regularly. 500 TL cash gift campaign for customers who set up a regular savings instruction.',
-            depositFxTitle: 'FX Deposit Account',
-            depositFxLong: 'Term deposits in USD, EUR, GBP and other major currencies. Protect your savings against FX volatility, buy and sell at live rates.',
-            depositsWhyTitle: 'Why Kredify Deposits?',
-            depositsAdv1Title: 'Competitive Rates', depositsAdv1Text: 'Interest up to 39% annually grows your savings fast. Transparent rates aligned with market conditions.',
-            depositsAdv2Title: 'TMSF Guarantee', depositsAdv2Text: 'As of 2026, your deposits up to 400,000 TL are covered by the Savings Deposit Insurance Fund (TMSF).',
-            depositsAdv3Title: '24/7 Management', depositsAdv3Text: 'Open accounts, change maturities, transfer money 24/7 from Kredify Mobile or online banking.',
-            depositsAdv4Title: 'Welcome Bonus', depositsAdv4Text: 'Extra 2% interest for new deposit customers for the first 3 months. 500 TL cash gift for Savings Account customers.',
-            depositsCalcTitle: 'Deposit Interest Calculator',
-            depositsCalcAmount: 'Principal (TL)', depositsCalcTerm: 'Term (Days)', depositsCalcBtn: 'Calculate',
-            depositsCalcRate: 'Interest Rate', depositsCalcInterest: 'Net Interest', depositsCalcTotal: 'Maturity Amount',
-            depositsCompareTitle: 'Term Comparison',
-            depositsCmpTerm: 'Term', depositsCmpRate: 'Interest Rate', depositsCmp100k: '100,000 TL Net Return',
-            depositsCmpNote: '* Returns are before tax and withholding. Contact branches for current rates.',
-            depositsCtaTitle: 'Grow your savings', depositsCtaText: 'Open your deposit account in 5 minutes and earn up to 39% interest.', depositsCtaBtn: 'Open Account',
-            depositsLegalText: 'Deposit accounts are subject to Banking Law No. 5411. TMSF guarantee applies up to 400,000 TL. Interest rates may vary with market conditions. Contact branches for details.'
+            topPromoBrand: "Kredify Mobile", topPromoSub: "Your Life's App",
+            gold: "Gram Gold", forMyself: "For Myself", forBusiness: "For Business",
+            navCard: "Credit Card", navLoans: "Loans", navDeposits: "Deposits",
+            navInvest: "Invest", navInsurance: "Insurance", navCampaigns: "Campaigns",
+            navBlog: "Blog", navContact: "Contact", login: "Log In", applyNow: "Apply Now",
+            searchPlaceholder: "Search the site...", heroTitle: "Take a Step with Kredify!",
+            heroSub: "Unlimited banking and financial services",
+            heroCard1Title: "Instant Application", heroCard1Text: "Complete your application in minutes and track the approval process.",
+            apply: "Apply", heroCard2Title: "Credit Card",
+            heroCard2Text: "Apply for KredifyCard now; up to 24,000 TL KredifyPoints per year and installment opportunities await you.",
+            applyNowBtn: "Apply Now", heroCard3Title: "Personal Needs Loan",
+            heroCard3Text: "Don't postpone today's needs for tomorrow. We're here with favorable interest rates.",
+            details: "Details", calcTitle: "Loan Calculator", allCalcTools: "All Calculation Tools",
+            calcProduct: "Standard Personal Needs Loan", calcProductOption: "PERSONAL NEEDS LOAN - 5",
+            calcAmount: "Loan Amount (TL)", calcTerm: "Number of Installments (Months)", calcBtn: "Calculate",
+            monthlyRate: "Monthly Interest Rate", taxFund: "Tax + Fund Amount", interestAmount: "Interest Amount",
+            totalPayment: "Total Repayment", thTerm: "Number of Installments (Months)", thAmount: "Loan Amount",
+            thMonthly: "Monthly Installment", thRate: "Interest Rate",
+            mobileTitle: "Become a Kredify Customer Now", mobileSub: "Get the app on your phone, become a customer without visiting a branch.",
+            mobileStep1: "1. Download the App",
+            mobileStep1Text: "Enter your number and security code, click Send SMS. Download link will arrive immediately.",
+            phonePlaceholder: "5XX XXX XX XX", codePlaceholder: "Code", sendSms: "Send SMS",
+            mobileHint: "Don't forget to check your number. The code is valid for 3 minutes.",
+            smsSent: "SMS link sent.",
+            smsSentText: "Click the link in the message to download Kredify Mobile, tap the \"Become a Customer\" button.",
+            campaignsTitle: "Campaigns", allCampaigns: "All Campaigns",
+            campaign1Title: "Safe Vehicle Buying and Selling Tips",
+            campaign1Text: "Tips you need to know when buying or selling a second-hand car.",
+            goBlog: "Go to Kredify Blog →", campaign2Title: "Savings with Term Deposit",
+            campaign2Text: "Make the most of your money in the short and long term.",
+            readMore: "Read More →", helpTitle: "Need help?",
+            helpText: "Get support immediately by connecting to a customer representative.",
+            onlineService: "ONLINE SERVICE",
+            loansTitle: "Loans", loansHeroSub: "Flexible financing solutions to reach your dreams",
+            loansHero1Title: "Needs Loan", loansHero1Text: "Fast approval for unexpected expenses.",
+            loansHero2Title: "Housing Loan", loansHero2Text: "The easiest way to become a homeowner.",
+            loansStat1Label: "Monthly Interest", loansStat2Label: "Max Maturity", months: "months",
+            loansStat3Label: "Approval Time", days: "days", loansStat4Label: "Max Amount",
+            loansProductsTitle: "Our Loan Products",
+            loanPersonal: "Personal Needs Loan",
+            loanPersonalLong: "Favorable interest financing between 1,000 – 250,000 TL for daily expenses, education, health or unexpected costs. 12, 24 or 36 month maturity options.",
+            applyNowLink: "Apply Now →", loanHome: "Housing Loan",
+            loanHomeLong: "Up to 10 years maturity to reach your dream home, 12-month grace period campaign and expert valuation support. Title deed, appraisal and mortgage transactions are on us.",
+            loanCar: "Vehicle Loan",
+            loanCarLong: "Up to 90% financing for your new or second-hand vehicle, up to 48 months maturity. Vehicle age must be at most 10, get your vehicle quickly with fast approval.",
+            loanBusinessTitle: "SME and Tradesman Loan",
+            loanBusinessLong: "Special solutions to strengthen your business's cash flow and meet your investment and working capital needs. KGF-supported loan options are available.",
+            loansWhyTitle: "Why Kredify Loan?", loansAdv1Title: "Fast Approval",
+            loansAdv1Text: "Complete your application in 2 minutes. Approval process averages 1-2 business days.",
+            loansAdv2Title: "Competitive Interest",
+            loansAdv2Text: "Transparent interest rates in line with market conditions. No hidden fees, costs are clear from the start.",
+            loansAdv3Title: "Digital Application",
+            loansAdv3Text: "Apply 24/7 without visiting a branch via Kredify Mobile or our internet branch.",
+            loansAdv4Title: "Expert Support",
+            loansAdv4Text: "Our expert customer representatives are with you to determine the most suitable loan option.",
+            loansCompareTitle: "Loan Types Comparison", cmpFeature: "Feature",
+            cmpAmount: "Max Amount", cmpTerm: "Max Maturity", cmpDown: "Down Payment",
+            cmpMin20: "20%", cmpMin10: "10%", cmpCollateral: "Collateral", cmpMortgage: "Mortgage",
+            cmpVehicle: "Vehicle Pledge", cmpKgf: "KGF / Surety", cmpApproval: "Approval Time",
+            loansCtaTitle: "Find the loan that suits you",
+            loansCtaText: "Enter the amount and maturity, see your monthly installments instantly. Application takes 2 minutes.",
+            loansCtaBtn: "Calculate Now",
+            loansLegalText: "Loan applications are evaluated within the framework of our Bank's credit evaluation processes and legal obligations. Application does not mean definite loan approval. Interest rates may vary according to market conditions. You can apply to our branches for detailed information.",
+            cardsTitle: "Credit Card", cardsHeroSub: "Points on every spend, privilege on every purchase",
+            cardsHero1Title: "KredifyPoints", cardsHero1Text: "1 point per 1 TL, up to 5x at partner merchants.",
+            cardsHero2Title: "Up to 12 Months Installments", cardsHero2Text: "Up to 12 months installments at partner merchants.",
+            cardsProductsTitle: "Our Card Types",
+            cardClassicLong: "Ideal starter card for your daily expenses. 1 KredifyPoint per 1 TL, up to 24,000 TL annual point earnings. Secure online shopping with 3D Secure.",
+            cardGoldLong: "Extra privilege in travel and shopping. Airport lounge access, travel insurance, 2x points and advantageous exchange rates for abroad spending.",
+            cardBusinessLong: "Special limit and expense control for your business. Installment transactions, supplementary card option, detailed expense reports and accounting integration.",
+            cardsBenefitsTitle: "Card Advantages", cardsAdv1Title: "Point Earning",
+            cardsAdv1Text: "1 KredifyPoint per 1 TL spent; up to 5x at partner merchants. Use your points for flight tickets, gift vouchers or shopping.",
+            cardsAdv2Title: "Installment Opportunity",
+            cardsAdv2Text: "Up to 12 months installments at partner merchants. Use our mobile app for subsequent installments.",
+            cardsAdv3Title: "3D Secure",
+            cardsAdv3Text: "Extra security with one-time password for online shopping. Your card information is never shared.",
+            cardsAdv4Title: "Contactless Payment",
+            cardsAdv4Text: "Bring your card close to the POS, pay in seconds. QR payment is also possible with Kredify Mobile.",
+            cardsCompareTitle: "Card Comparison", cardsCmpPoints: "Point Rate",
+            cardsCmpLounge: "Lounge Access", cardsCmpIns: "Travel Insurance",
+            cardsCmpSupp: "Supplementary Card", cardsCmpUnlimited: "Unlimited", cardsCmpReport: "Expense Report",
+            cardsCtaTitle: "Get your KredifyCard now",
+            cardsCtaText: "Apply in 2 minutes, your card will arrive at your address within 3-5 business days.",
+            cardsCtaBtn: "Apply Now",
+            cardsLegalText: "Credit card applications are evaluated within the framework of our Bank's credit evaluation processes and legal obligations. Card limit is determined according to the evaluation made during the application. Kredify Inc. reserves the right to change card conditions without prior notice.",
+            depositsTitle: "Deposits", depositsHeroSub: "Make the most of your savings",
+            depositsHero1Title: "Term Deposit", depositsHero1Text: "Interest rate up to 39% annually.",
+            depositsHero2Title: "Savings Account", depositsHero2Text: "Reach your goal with regular savings.",
+            depositsStat1Label: "Annual Interest", depositsStat2Label: "Max Maturity", daysShort: "days",
+            depositsStat3Label: "Min. Amount", depositsStat4Label: "State Guarantee",
+            depositsProductsTitle: "Our Deposit Products",
+            depositTermTitle: "Term Deposit Account",
+            depositTermLong: "Maturity options from 28 days to 730 days. Evaluate your savings with interest rates up to 39% annually. Automatic renewal or principal + interest withdrawal options at maturity.",
+            viewRates: "View Interest Rates →", depositDailyTitle: "Daily Term Account",
+            depositDailyLong: "Your money earns interest every day, you can withdraw whenever you want. No minimum balance requirement. Although the interest rate is slightly lower than term deposits, it offers flexibility.",
+            openAccount: "Open Account →", depositSavingsTitle: "Savings Account",
+            depositSavingsLong: "Approach your goal regularly by making automatic transfers every month. 500 TL cash gift campaign for customers who give regular savings instructions.",
+            depositFxTitle: "Foreign Currency Deposit Account",
+            depositFxLong: "Term deposits in USD, EUR, GBP and other major currencies. Protect your savings against exchange rate fluctuations, buy and sell at current rates.",
+            depositsWhyTitle: "Why Kredify Deposit?", depositsAdv1Title: "Competitive Interest",
+            depositsAdv1Text: "Let your savings grow rapidly with interest rates up to 39% annually. Transparent rates in line with market conditions.",
+            depositsAdv2Title: "TMSF Guarantee",
+            depositsAdv2Text: "Your deposits are under the Savings Deposit Insurance Fund (TMSF) guarantee up to 400,000 TL as of 2026.",
+            depositsAdv3Title: "24/7 Management",
+            depositsAdv3Text: "Open accounts, change maturity, make money transfers 24/7 via Kredify Mobile or our internet branch.",
+            depositsAdv4Title: "Welcome Bonus",
+            depositsAdv4Text: "Extra 2% interest advantage for our new deposit customers for the first 3 months. 500 TL cash gift for those who open a Savings Account.",
+            depositsCalcTitle: "Deposit Interest Calculation", depositsCalcAmount: "Principal (TL)",
+            depositsCalcTerm: "Maturity (Days)", depositsCalcBtn: "Calculate", depositsCalcRate: "Interest Rate",
+            depositsCalcInterest: "Net Interest Amount", depositsCalcTotal: "Maturity Return Amount",
+            depositsCompareTitle: "Maturity Comparison", depositsCmpTerm: "Maturity",
+            depositsCmpRate: "Interest Rate", depositsCmp100k: "100,000 TL Net Return",
+            depositsCmpNote: "* Return amounts are before tax and withholding deductions. Apply to our branches for current rates.",
+            depositsCtaTitle: "Grow your savings",
+            depositsCtaText: "Open your deposit account in 5 minutes, start earning up to 39% interest.",
+            depositsCtaBtn: "Open Account",
+            depositsLegalText: "Deposit accounts are subject to Banking Law No. 5411. TMSF guarantee is valid up to 400,000 TL. Interest rates may vary according to market conditions. You can apply to our branches for detailed information.",
+            investTitle: "Invest", investHeroSub: "Wide product range from BIST to gold, funds to foreign currency",
+            investHero1Title: "BIST Stocks", investHero1Text: "Invest in BIST 30 and BIST 100 stocks within seconds.",
+            investHero2Title: "Digital Gold", investHero2Text: "Buy and sell gram gold without physical delivery.",
+            investDataNote: "Data is delayed by 15 minutes. Not investment advice.",
+            investProductsTitle: "Our Investment Products", stocks: "Stocks",
+            stocksLong: "Invest in BIST 30 and BIST 100 stocks with low commission. Order types include limit, market and stop orders. You can place orders 24/7 via Kredify Mobile.",
+            investLearnMore: "Learn More →", funds: "Investment Funds",
+            fundsLong: "Choose the one suitable for your risk profile among equity, debt instruments, money market and mixed funds. Evaluate your savings with expert portfolio management.",
+            goldInvestTitle: "Digital Gold",
+            goldInvestText: "Gram, quarter and half gold trading. No physical delivery, competitive spread. Save without going to the jeweler.",
+            fxTitle: "Foreign Currency",
+            fxText: "Buy and sell at current rates in USD, EUR, GBP and other major currencies. Perform transfers from your foreign currency account instantly via our internet branch.",
+            investWhyTitle: "Why Invest with Kredify?", investAdv1Title: "Under SPK Supervision",
+            investAdv1Text: "All investment transactions are subject to Capital Markets Board regulations. Your investor rights are protected.",
+            investAdv2Title: "24/7 Trading",
+            investAdv2Text: "Place orders day and night, weekends and holidays, and track your portfolio with Kredify Mobile.",
+            investAdv3Title: "Expert Support",
+            investAdv3Text: "Our investment advisors help you diversify your portfolio and make choices suitable for your risk profile.",
+            investRiskTitle: "Learn your investment profile",
+            investRiskText: "Determine your risk profile with a short 2-minute test, let's see the most suitable fund and product suggestions for you.",
+            investRiskBtn: "Start the Test", investLegalTitle: "Investment Legal Warnings",
+            investLegalText: "All information on this page is for investor information purposes and is not within the scope of investment advisory. The return of investment products cannot be guaranteed based on past performance. We recommend that you carefully read the product prospectus and risks before investing. BIST data is delayed by 15 minutes and is provided by FOREKS Information Communication Services Inc.",
+            insuranceTitle: "Compulsory Traffic Insurance", insuranceHeroSub: "Security for your vehicle and loved ones",
+            insuranceHero1Title: "Compulsory Traffic", insuranceHero1Text: "Legal obligation, third-party security.",
+            insuranceHero2Title: "Comprehensive", insuranceHero2Text: "Full protection for your own vehicle.",
+            mtvCard1Title: "Your MTV Payments at Kredify!",
+            mtvCard1Text: "You can make your 2026 MTV payments quickly and securely through our internet branch. Last day July 31.",
+            payNow: "Pay Now", mtvCard2Title: "Motor Vehicle Tax",
+            mtvCard2Text: "You can also make your MTV payments via Kredify Mobile. Last day July 31.",
+            trafficTitle: "Compulsory Traffic Insurance",
+            trafficText: "By having your Compulsory Traffic Insurance done at Kredify, you can secure yourself against material damages you may cause to third parties as a result of any traffic accident.",
+            trafficText2: "It covers the legal responsibilities falling on the operator according to the Highway Traffic Law No. 2918 during the operation of the motor vehicle defined in the traffic policy, within the compulsory traffic insurance limits.",
+            trafficBullet1: "It covers damages and losses that the insured may cause to the opposing vehicle while using their own vehicle.",
+            trafficBullet2: "Compensation claims that may arise from material and bodily damages given to individuals as a result of traffic accidents are secured.",
+            trafficMoreInfo: "You can get information from our branches for detailed information.",
+            trafficAllianz: "Compulsory Traffic Insurances are offered by Allianz Insurance Inc.",
+            insuranceProductsTitle: "Our Insurance Products", badgeMandatory: "Compulsory",
+            insTrafficTitle: "Compulsory Traffic Insurance",
+            insTrafficText: "It covers the material and bodily damages you cause to the other party as a result of a traffic accident. It is a legal obligation.",
+            insApply: "Get Quote →", badgeOptional: "Optional", insKaskoTitle: "Comprehensive Insurance",
+            insKaskoText: "Fully protects your own vehicle's damages against risks such as collision, fire, theft and natural disasters.",
+            insDaskTitle: "DASK (Earthquake Insurance)",
+            insDaskText: "Secures your home against earthquake and earthquake-related fire, explosion, tsunami and landslide risks.",
+            coverageTitle: "Coverage Comparison", covFeature: "Coverage",
+            covTraffic: "Compulsory Traffic", covKasko: "Comprehensive", covDask: "DASK",
+            covRow1: "Material damage to third party", covRow2: "Bodily damage to third party",
+            covRow3: "Damage to your own vehicle", covRow4: "Theft", covRow5: "Earthquake",
+            covOptional: "Optional", covRow6: "Fire", covRow7: "Is it compulsory?",
+            covYes: "Yes", covNo: "No", insuranceWhyTitle: "Why Kredify Insurance?",
+            insAdv1Title: "Fast Quote",
+            insAdv1Text: "Get quotes from multiple insurance companies in 2 minutes, compare and create your policy instantly.",
+            insAdv2Title: "Installment Opportunity",
+            insAdv2Text: "You can pay the policy amount in up to 12 installments to your credit card and ease your budget.",
+            insAdv3Title: "24/7 Damage Support",
+            insAdv3Text: "We are with you with an expert support line you can reach 24/7 in case of accident or damage.",
+            faqTitle: "Frequently Asked Questions", faq1Q: "What is Compulsory Traffic Insurance?",
+            faq1A: "It is a type of policy that covers the bodily and material damages your vehicle may cause to third parties. It is compulsory to have it done in accordance with Law No. 2918 for all motor vehicles on highways.",
+            faq2Q: "What does it cover?",
+            faq2A: "It covers material damages that may occur on the other side as a result of traffic accidents. The aim is to prevent the victimization of the other party.",
+            faq3Q: "Where is it done?",
+            faq3A: "You can easily have it done at Kredify branches and get information about prices.",
+            faq4Q: "How often is it done?",
+            faq4A: "It is compulsory to be done once a year. The policy period is 1 year and must be renewed when it expires.",
+            faq5Q: "What is the difference from comprehensive?",
+            faq5A: "Traffic insurance covers the damages of the other party, while comprehensive covers the damages of your own vehicle. Traffic insurance is compulsory, comprehensive is optional.",
+            faq6Q: "What do prices vary according to?",
+            faq6A: "It varies according to vehicle type, model and age. You can apply to our branches or mobile application for a quote.",
+            faq7Q: "What should I do in case of an accident?",
+            faq7A: "First ensure your safety, call 112, photograph the accident scene and draw up a report. Then call our 24/7 support line to open your damage file.",
+            faq8Q: "Is DASK compulsory?",
+            faq8A: "Yes, it is compulsory for homeowners to have a DASK policy. Some official transactions cannot be made for residences without compulsory earthquake insurance.",
+            faq9Q: "How can I cancel my policy?",
+            faq9A: "If you sold your vehicle or want to cancel your policy, you can get a refund based on the remaining days. You can apply to our branch or mobile application for the transaction.",
+            faq10Q: "Do I need additional insurance for my financed vehicle?",
+            faq10A: "Banks generally request comprehensive insurance for vehicles purchased with credit. You can check your credit agreement or our branch for details.",
+            insuranceLegalText: "Insurance products are subject to the general and special conditions of the relevant insurance companies. Examine the policy text for detailed information about policy coverages and exceptions. Kredify Inc. provides brokerage services as an insurance agency.",
+            contactTitle: "Contact Us",
+            contactHeroSub: "We are always with you with our expert team and solution partners",
+            contactHero1Title: "Customer Services", contactHero1Text: "24/7 live support and phone line.",
+            contactHero2Title: "Our Expert Team", contactHero2Text: "Meet our expert staff.",
+            teamTitle: "Our Management Team",
+            teamSub: "As the Kredify family, we adopt an innovative and reliable approach in financial solutions. Here is our leadership team working for you:",
+            teamRole1: "General Manager",
+            teamBio1: "He leads Kredify's strategic management with over 20 years of banking experience. Boğaziçi University Business Administration graduate.",
+            teamRole2: "Finance Director (CFO)",
+            teamBio2: "Expert in financial planning and risk management. Holds Sabancı University Finance Master's Degree.",
+            teamRole3: "Technology Director (CTO)",
+            teamBio3: "15 years of experience in digital banking and fintech solutions. Payment systems architect.",
+            teamRole4: "Marketing Director (CMO)",
+            teamBio4: "Expert in brand management and digital marketing strategies. Conducts customer experience-oriented projects.",
+            teamRole5: "Credit and Risk Management Director",
+            teamBio5: "12 years of experience in credit evaluation and portfolio risk analysis. Actuarial sciences graduate.",
+            teamRole6: "Customer Experience Director",
+            teamBio6: "Specialized in customer journey design and service quality management. Koç University graduate.",
+            showEmail: "Show Email", contactInfoTitle: "Contact Information",
+            contactPhoneTitle: "Customer Services Line",
+            contactPhoneText: "We serve 24/7. You can call free of charge from within the country.",
+            contactAddressTitle: "Headquarters", contactHoursTitle: "Working Hours",
+            contactHoursText: "Weekdays: 09:00 – 18:00<br>Weekends: 10:00 – 16:00<br>Customer services: 24/7",
+            emailContactTitle: "Reach Us by Email",
+            emailContactText: "You can use the email addresses below for your questions, suggestions or cooperation requests. Addresses are hidden for spam protection; click to see.",
+            emailGeneral: "General Info:", emailSupport: "Technical Support:",
+            emailHr: "Human Resources:", emailPress: "Press Contact:", revealEmail: "Show Email",
+            contactLegalText: "As Kredify Inc., we value the security of your personal data. Your contact information is used only to serve you better and is not shared with third parties. You can review our Privacy Policy for detailed information.",
+            applyTitle: "Application Form", applySub: "Complete your application in a few steps",
+            applyFormTitle: "Loan / Card Application",
+            applyFormSub: "Fill in your information securely. Your application will be taken into the evaluation process.",
+            step1: "Personal Information", step2: "Contact", step3: "Confirmation",
+            fName: "First Name", lName: "Last Name", tcNo: "TC Identity No", birthDate: "Date of Birth",
+            emailLabel: "Email", phoneLabel: "Phone", addressLabel: "Address",
+            consentTitle: "KVKK Clarification Text",
+            consentText: "Your personal data will be processed within the scope of the Personal Data Protection Law No. 6698 for the purpose of evaluating your application and providing our services. You can review our Privacy Policy for detailed information.",
+            consentCheck: "I have read and approved the clarification text.",
+            clearForm: "Clear", submitForm: "Submit Application",
+            successMsg: "Your application has been successfully received. You will be contacted as soon as possible.",
+            formNote: "* Required fields. Your application is subject to our bank's credit evaluation processes and does not mean definite approval.",
+            footerAbout: "Unlimited banking and financial services. Be one step closer to the future you dream of.",
+            footerProducts: "Products", footerCompany: "Company", footerContact: "Contact",
+            footerCopyright: "© 2026 Kredify Inc. All rights reserved. This site is for demo purposes.",
+            chatTitle: "Kredify Live Support",
+            chatWelcome: "Hello! Welcome to Kredify. How can I help you?",
+            chip1: "Loan application", chip2: "Credit card", chip3: "Deposit rates", chip4: "Contact",
+            chatPlaceholder: "Type your message..."
         }
     };
 
-    let currentLang = 'tr';
-    function getT(key) { return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || (TRANSLATIONS.tr[key] || key); }
+    var currentLang = localStorage.getItem('kredify_lang') || 'tr';
 
-    function applyLanguage(lang) {
+    function setLanguage(lang) {
         currentLang = lang;
+        localStorage.setItem('kredify_lang', lang);
         document.documentElement.lang = lang;
-        document.title = lang === 'en' ? 'Kredify | Unlimited Banking and Financial Services' : 'Kredify | Sınırsız Bankacılık ve Finans Hizmetleri';
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const v = getT(el.getAttribute('data-i18n'));
-            if (v) el.innerHTML = v;
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-            const v = getT(el.getAttribute('data-i18n-placeholder'));
-            if (v) el.setAttribute('placeholder', v);
-        });
-        document.querySelectorAll('[data-i18n-title]').forEach(el => {
-            const v = getT(el.getAttribute('data-i18n-title'));
-            if (v) el.setAttribute('title', v);
-        });
-        const tr = document.getElementById('langTr'), en = document.getElementById('langEn');
-        if (tr && en) { tr.classList.toggle('active', lang === 'tr'); en.classList.toggle('active', lang === 'en'); }
-        const si = document.getElementById('searchInput');
-        if (si) si.setAttribute('placeholder', getT('searchPlaceholder'));
+        applyTranslations();
+        updateLangButtons();
     }
-    function setLanguage(lang) { applyLanguage(lang); try { localStorage.setItem('kredify_lang', lang); } catch(e) {} }
-    (function(){ let lang = 'tr'; try { lang = localStorage.getItem('kredify_lang') || 'tr'; } catch(e){} applyLanguage(lang); })();
 
-    function toggleNav() {
-        const nav = document.getElementById('navLinks');
-        nav.classList.toggle('open');
-        const icon = document.querySelector('#menuToggle i');
-        icon.className = nav.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+    function applyTranslations() {
+        var dict = translations[currentLang] || translations.tr;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (dict[key]) {
+                el.innerHTML = dict[key];
+            }
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n-placeholder');
+            if (dict[key]) {
+                el.setAttribute('placeholder', dict[key]);
+            }
+        });
     }
-    function closeNav() {
-        document.getElementById('navLinks').classList.remove('open');
-        document.querySelector('#menuToggle i').className = 'fas fa-bars';
-    }
-    document.addEventListener('click', function(e) {
-        const nav = document.getElementById('navLinks');
-        const toggle = document.getElementById('menuToggle');
-        if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
-    });
 
-    function setSegment(type, btn) {
-        document.querySelectorAll('.segment-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const nav = document.getElementById('navLinks');
-        const isBusiness = type === 'business';
-        const trLabels = isBusiness
-            ? { krediler: 'Ticari Krediler', mevduat: 'Ticari Mevduat', sigorta: 'Ticari Sigorta', kampanyalar: 'İş Kampanyaları', blog: 'Blog' }
-            : { 'kredi-karti': 'Kredi Kartı', krediler: 'Krediler', mevduat: 'Mevduat', yatirim: 'Yatırım', sigorta: 'Sigorta', kampanyalar: 'Kampanyalar', blog: 'Blog' };
-        const enLabels = isBusiness
-            ? { krediler: 'Business Loans', mevduat: 'Business Deposits', sigorta: 'Business Insurance', kampanyalar: 'Business Campaigns', blog: 'Blog' }
-            : { 'kredi-karti': 'Credit Card', krediler: 'Loans', mevduat: 'Deposits', yatirim: 'Investments', sigorta: 'Insurance', kampanyalar: 'Campaigns', blog: 'Blog' };
-        const useEn = currentLang === 'en';
-        nav.innerHTML = Object.keys(trLabels).map(page =>
-            `<a onclick="showPage('${page}'); closeNav()" data-page="${page}">${useEn ? enLabels[page] : trLabels[page]}</a>`
-        ).join('');
-        closeNav();
+    function updateLangButtons() {
+        var tr = document.getElementById('langTr');
+        var en = document.getElementById('langEn');
+        if (!tr || !en) return;
+        tr.classList.toggle('active', currentLang === 'tr');
+        en.classList.toggle('active', currentLang === 'en');
     }
+
+    // ============ PAGE NAVIGATION ============
+    var pages = ['home', 'kredi-karti', 'krediler', 'mevduat', 'yatirim', 'sigorta', 'kampanyalar', 'blog', 'iletisim', 'basvuru', 'kredi-karti-basvuru'];
 
     function showPage(pageId) {
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        const target = document.getElementById('page-' + pageId);
-        if (target) target.classList.add('active');
+        document.querySelectorAll('.page').forEach(function (p) {
+            p.classList.remove('active');
+        });
+        var target = document.getElementById('page-' + pageId);
+        if (target) {
+            target.classList.add('active');
+        } else {
+            // fallback to home if page does not exist
+            document.getElementById('page-home').classList.add('active');
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.dataset.page === pageId));
-        closeNav();
+        // update active nav link
+        document.querySelectorAll('.nav-links a').forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('data-page') === pageId);
+        });
+    }
+
+    function toggleNav() {
+        var nav = document.getElementById('navLinks');
+        if (nav) nav.classList.toggle('open');
+    }
+
+    function closeNav() {
+        var nav = document.getElementById('navLinks');
+        if (nav) nav.classList.remove('open');
     }
 
     function toggleSearch() {
-        const p = document.getElementById('searchPanel');
-        p.classList.toggle('open');
-        if (p.classList.contains('open')) setTimeout(() => document.getElementById('searchInput').focus(), 100);
-    }
-    document.addEventListener('click', e => {
-        const p = document.getElementById('searchPanel');
-        if (p.classList.contains('open') && !e.target.closest('.search-wrap')) p.classList.remove('open');
-    });
-    const SEARCH_INDEX = [
-        { keywords: ['kredi','ihtiyaç','bireysel','loan','borç','personal'], labelTr: 'Bireysel İhtiyaç Kredisi', labelEn: 'Personal Loan', page: 'krediler', icon: 'fa-hand-holding-usd' },
-        { keywords: ['konut','ev','mortgage','home'], labelTr: 'Konut Kredisi', labelEn: 'Mortgage', page: 'krediler', icon: 'fa-home' },
-        { keywords: ['taşıt','araba','araç','car'], labelTr: 'Taşıt Kredisi', labelEn: 'Car Loan', page: 'krediler', icon: 'fa-car' },
-        { keywords: ['hesaplama','hesapla','faiz','calculate'], labelTr: 'Kredi Hesaplama', labelEn: 'Loan Calculator', page: 'home', icon: 'fa-calculator' },
-        { keywords: ['kart','kredi kartı','card','puan','points'], labelTr: 'Kredi Kartı Başvurusu', labelEn: 'Credit Card Application', page: 'kredi-karti-basvuru', icon: 'fa-credit-card' },
-        { keywords: ['mevduat','vadeli','birikim','deposit','savings'], labelTr: 'Vadeli Mevduat Hesabı', labelEn: 'Term Deposit', page: 'mevduat', icon: 'fa-piggy-bank' },
-        { keywords: ['yatırım','hisse','bist','fon','altın','invest','gold'], labelTr: 'Yatırım Ürünleri', labelEn: 'Investment Products', page: 'yatirim', icon: 'fa-chart-line' },
-        { keywords: ['sigorta','trafik','kasko','mtv','insurance'], labelTr: 'Zorunlu Trafik Sigortası', labelEn: 'Compulsory Traffic Insurance', page: 'sigorta', icon: 'fa-shield-alt' },
-        { keywords: ['kampanya','fırsat','campaign','offer'], labelTr: 'Kampanyalar', labelEn: 'Campaigns', page: 'kampanyalar', icon: 'fa-tag' },
-        { keywords: ['blog','yazı','article'], labelTr: 'Kredify Blog', labelEn: 'Kredify Blog', page: 'blog', icon: 'fa-newspaper' },
-        { keywords: ['başvuru','başvur','form','apply','application'], labelTr: 'Başvuru Formu', labelEn: 'Application Form', page: 'basvuru', icon: 'fa-file-alt' }
-    ];
-    const searchInput = document.getElementById('searchInput');
-    const searchResults = document.getElementById('searchResults');
-    searchInput.addEventListener('input', function() {
-        const q = this.value.trim().toLowerCase();
-        if (q.length < 1) { searchResults.innerHTML = ''; return; }
-        const matches = SEARCH_INDEX.filter(item => {
-            const label = currentLang === 'en' ? item.labelEn : item.labelTr;
-            return label.toLowerCase().includes(q) || item.keywords.some(k => k.includes(q) || q.includes(k));
-        }).slice(0, 6);
-        searchResults.innerHTML = matches.length === 0
-            ? `<div class="search-no-result">${currentLang === 'en' ? 'No results found.' : 'Sonuç bulunamadı.'}</div>`
-            : matches.map(m => {
-                const label = currentLang === 'en' ? m.labelEn : m.labelTr;
-                return `<div class="search-result-item" onclick="pickSearch('${m.page}')"><i class="fas ${m.icon}"></i> ${label}</div>`;
-            }).join('');
-    });
-    searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = searchResults.querySelector('.search-result-item'); if (f) f.click(); } });
-    function pickSearch(page) {
-        showPage(page);
-        document.getElementById('searchPanel').classList.remove('open');
-        searchInput.value = '';
-        searchResults.innerHTML = '';
+        var panel = document.getElementById('searchPanel');
+        if (panel) panel.classList.toggle('open');
     }
 
-    document.getElementById('calculateBtn').addEventListener('click', function() {
-        const amountInput = document.getElementById('loanAmount');
-        const termSelect = document.getElementById('loanTerm');
-        const messageEl = document.getElementById('calcMessage');
-        let amount = parseFloat(amountInput.value);
-        let term = parseInt(termSelect.value);
-        messageEl.className = 'calc-msg'; messageEl.style.display = 'none';
-        const msg = (tr, en) => currentLang === 'en' ? en : tr;
-        if (isNaN(amount) || amount < 1000 || amount > 250000) {
-            messageEl.textContent = msg('Lütfen 1.000 TL ile 250.000 TL arasında geçerli bir kredi tutarı giriniz.', 'Please enter a valid loan amount between 1,000 TL and 250,000 TL.');
-            messageEl.className = 'calc-msg error'; return;
+    function setSegment(type, btn) {
+        document.querySelectorAll('.segment-btn').forEach(function (b) { b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+    }
+
+    // ============ EMAIL REVEAL ============
+    function revealEmail(btn, email) {
+        var container = btn.parentElement;
+        var emailLink = document.createElement('a');
+        emailLink.href = 'mailto:' + email;
+        emailLink.style.cssText = 'display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:#0055a0; text-decoration:none; padding:6px 14px; border-radius:40px; background:#e8f0fe; transition:0.2s;';
+        emailLink.innerHTML = '<i class="fas fa-envelope-open"></i> ' + email;
+        emailLink.onmouseover = function () { this.style.background = '#d0e3f5'; };
+        emailLink.onmouseout = function () { this.style.background = '#e8f0fe'; };
+        btn.style.display = 'none';
+        container.appendChild(emailLink);
+    }
+
+    // ============ CHAT WIDGET ============
+    function openChat() {
+        var w = document.getElementById('chatWidget');
+        if (w) w.classList.remove('hidden');
+    }
+
+    function closeChat() {
+        var w = document.getElementById('chatWidget');
+        if (w) w.classList.add('hidden');
+    }
+
+    function sendQuick(text) {
+        var input = document.getElementById('chatInput');
+        if (input) {
+            input.value = text;
+            sendMessage();
         }
-        if (amount <= 50000 && term > 36) { messageEl.textContent = msg('50.000 TL ve altı kredilerde azami vade 36 aydır.', 'Maximum term for loans up to 50,000 TL is 36 months.'); messageEl.className = 'calc-msg error'; term = 36; termSelect.value = 36; }
-        else if (amount > 50000 && amount <= 100000 && term > 24) { messageEl.textContent = msg('50.000 - 100.000 TL arası kredilerde azami vade 24 aydır.', 'Maximum term for 50,000–100,000 TL loans is 24 months.'); messageEl.className = 'calc-msg error'; term = 24; termSelect.value = 24; }
-        else if (amount > 100000 && term > 12) { messageEl.textContent = msg('100.000 TL üzeri kredilerde azami vade 12 aydır.', 'Maximum term for loans above 100,000 TL is 12 months.'); messageEl.className = 'calc-msg error'; term = 12; termSelect.value = 12; }
-        const monthlyRate = 0.0408;
-        const monthlyPayment = amount * (monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
-        const totalRepayment = monthlyPayment * term;
-        const totalInterest = totalRepayment - amount;
-        const taxAndFund = amount * 0.0012 + 3;
-        const displayTotal = totalRepayment + taxAndFund;
-        document.getElementById('monthlyRate').textContent = '% 4,08';
-        document.getElementById('taxAmount').textContent = taxAndFund.toFixed(2).replace('.', ',') + ' TL';
-        document.getElementById('interestAmount').textContent = totalInterest.toFixed(2).replace('.', ',') + ' TL';
-        document.getElementById('totalPayment').textContent = displayTotal.toFixed(2).replace('.', ',') + ' TL';
-        document.querySelector('#installmentTable tbody').innerHTML = `<tr><td>${term}</td><td>${amount.toLocaleString(currentLang === 'en' ? 'en-US' : 'tr-TR')} TL</td><td>${monthlyPayment.toFixed(2).replace('.', ',')} TL</td><td>% 0.04080</td></tr>`;
-        if (!messageEl.classList.contains('error')) { messageEl.textContent = msg('Hesaplama tamamlandı.', 'Calculation complete.'); messageEl.className = 'calc-msg success'; }
-    });
-
-    // Deposit calculator
-    document.getElementById('depositCalcBtn') && document.getElementById('depositCalcBtn').addEventListener('click', function() {
-        const principal = parseFloat(document.getElementById('depositAmount').value);
-        const days = parseInt(document.getElementById('depositTerm').value);
-        if (isNaN(principal) || principal < 1000) {
-            alert(currentLang === 'en' ? 'Please enter a valid principal of at least 1,000 TL.' : 'Lütfen en az 1.000 TL tutarında geçerli bir ana para giriniz.');
-            return;
-        }
-        const interest = principal * 0.39 * (days / 365);
-        document.getElementById('depositRate').textContent = '% 39';
-        document.getElementById('depositInterest').textContent = interest.toFixed(2).replace('.', ',') + ' TL';
-        document.getElementById('depositTotal').textContent = (principal + interest).toFixed(2).replace('.', ',') + ' TL';
-    });
-
-    function validateAndNextStep1() {
-        const form = document.getElementById('loanForm');
-        if (!form.checkValidity()) { form.reportValidity(); return; }
-        showPage('basvuru-2');
-    }
-    function goToStep1() { showPage('basvuru'); }
-
-    document.getElementById('loanForm2').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const step2 = this;
-        if (!step2.checkValidity()) { step2.reportValidity(); return; }
-        const formData = new FormData();
-        const step1 = document.getElementById('loanForm');
-        new FormData(step1).forEach((v, k) => formData.append(k, v));
-        new FormData(step2).forEach((v, k) => formData.append(k, v));
-        const tc = formData.get('tc_no');
-        const amount = parseFloat(formData.get('loan_amount'));
-        if (!tc || tc.length !== 11 || !/^\d+$/.test(tc)) {
-            alert(currentLang === 'en' ? 'Please enter a valid 11-digit National ID.' : 'Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.'); return;
-        }
-        if (isNaN(amount) || amount < 1000 || amount > 250000) {
-            alert(currentLang === 'en' ? 'Loan amount must be between 1,000 TL and 250,000 TL.' : 'Kredi tutarı 1.000 TL ile 250.000 TL arasında olmalıdır.'); return;
-        }
-        try {
-            const res = await fetch('https://kredify.live/process.php', { method: 'POST', body: formData });
-            const data = await res.json();
-            if (data.success) {
-                step1.style.display = 'none'; step2.style.display = 'none';
-                const box = document.getElementById('loanSuccess');
-                box.innerHTML = data.message + (data.reference ? `<br><small>Ref: <strong>${data.reference}</strong></small>` : '');
-                box.style.display = 'block';
-            } else { alert(data.message || (currentLang === 'en' ? 'Application could not be processed.' : 'Başvuru işlenemedi.')); }
-        } catch { alert(currentLang === 'en' ? 'Server unreachable. Please try again.' : 'Sunucuya ulaşılamadı. Lütfen tekrar deneyin.'); }
-    });
-
-    document.getElementById('ccForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const tc = this.querySelector('input[name="tc_no"]').value;
-        if (tc.length !== 11 || !/^\d+$/.test(tc)) { alert(currentLang === 'en' ? 'Please enter a valid 11-digit National ID.' : 'Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.'); return; }
-        try {
-            const res = await fetch('https://kredify.live/process.php', { method: 'POST', body: new FormData(this) });
-            const data = await res.json();
-            if (data.success) { this.style.display = 'none'; const b = document.getElementById('ccSuccess'); b.innerHTML = data.message + (data.reference ? `<br><small>Ref: <strong>${data.reference}</strong></small>` : ''); b.style.display = 'block'; }
-            else alert(data.message);
-        } catch { alert(currentLang === 'en' ? 'Server unreachable.' : 'Sunucuya ulaşılamadı.'); }
-    });
-    document.getElementById('smsForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        try {
-            const res = await fetch('https://kredify.live/process.php', { method: 'POST', body: new FormData(this) });
-            const data = await res.json();
-            alert(data.message);
-            if (data.success) this.reset();
-        } catch { alert(currentLang === 'en' ? 'Server unreachable.' : 'Sunucuya ulaşılamadı.'); }
-    });
-
-    function filterCampaigns(cat, btn) {
-        document.querySelectorAll('#page-kampanyalar .tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('#campaignsGrid .campaign-card').forEach(card => {
-            card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
-        });
     }
 
-    const chatWidget = document.getElementById('chatWidget');
-    const chatBody = document.getElementById('chatBody');
-    const chatInput = document.getElementById('chatInput');
-    const quickChips = document.getElementById('quickChips');
-    const KB = [
-        { keys: ['faiz','oran','interest','rate'], replyTr: 'Güncel aylık faiz: bireysel ihtiyaç kredisinde %4,08 (yıllık %49 civarı). Vadeli mevduatta yıllık %39’a varan oran sunuyoruz.', replyEn: 'Current monthly rate: 4.08% for personal loans (~49% annual). Term deposits offer up to 39% annual.' },
-        { keys: ['kredi','ihtiyaç','loan','borç','personal'], replyTr: 'Bireysel ihtiyaç kredimiz 1.000 – 250.000 TL arası tutarları destekler. Vade seçenekleri 12, 24 ve 36 ay.', replyEn: 'Our personal loan supports amounts from 1,000 to 250,000 TL, with terms of 12, 24 or 36 months.' },
-        { keys: ['kart','kredi kartı','card','credit card'], replyTr: 'KredifyCard’ın Classic, Gold ve Business sürümleri var. Başvuru üst menüdeki "Kredi Kartı → Hemen Başvur" yolunda.', replyEn: 'KredifyCard comes in Classic, Gold and Business variants. Apply via the "Credit Card → Apply" menu.' },
-        { keys: ['mevduat','vadeli','birikim','deposit','savings'], replyTr: 'Vadeli mevduatta 28 günden 730 güne kadar vade seçenekleri var. Mevduat sayfasındaki hesaplayıcıyı deneyebilirsiniz.', replyEn: 'Term deposits offer maturities from 28 to 730 days. Try the calculator on the Deposits page.' },
-        { keys: ['sigorta','trafik','kasko','mtv','insurance'], replyTr: 'Zorunlu Trafik Sigortası ve Kasko hizmetlerimiz Allianz Sigorta güvencesiyle sunuluyor.', replyEn: 'Compulsory Traffic Insurance and Kasko are provided under Allianz Sigorta.' },
-        { keys: ['şube','atm','nerede','adres','branch'], replyTr: 'En yakın şubeyi bulmak için arama çubuğuna "şube" yazın veya 0850 000 55 55 numaralı çağrı merkezimizi arayın.', replyEn: 'Type "branch" in the search bar or call 0850 000 55 55 to find your nearest branch.' },
-        { keys: ['şifre','giriş','password','login'], replyTr: 'Şifrenizi unuttuysanız "Giriş Yap" ekranındaki "Şifremi Unuttum" bağlantısını kullanın. Yardım: 0850 000 55 55.', replyEn: 'Use the "Forgot Password" link on the Sign In screen. Help: 0850 000 55 55.' },
-        { keys: ['başvuru','form','apply','application'], replyTr: 'Başvuru için üst menüdeki "Hemen Başvur" butonuna tıklayın. Form iki adımdan oluşur: kimlik ve finansal bilgiler.', replyEn: 'Click "Apply Now" in the header. The form has two steps: identity and financial information.' },
-        { keys: ['teşekkür','sağol','thanks'], replyTr: 'Rica ederim! Başka bir sorunuz olursa buradayım. 😊', replyEn: "You're welcome! I'm here if you need anything else. 😊" },
-        { keys: ['merhaba','selam','hello','hi'], replyTr: 'Merhaba! Size nasıl yardımcı olabilirim?', replyEn: 'Hello! How can I help you?' }
-    ];
-    function openChat() { chatWidget.classList.remove('hidden'); chatInput.focus(); }
-    function closeChat() { chatWidget.classList.add('hidden'); }
-    function appendMsg(text, sender) {
-        const div = document.createElement('div');
-        div.className = 'msg ' + sender;
-        div.textContent = text;
-        chatBody.appendChild(div);
-        chatBody.scrollTop = chatBody.scrollHeight;
-    }
-    function showTyping() {
-        const t = document.createElement('div'); t.className = 'typing'; t.id = 'typingIndicator';
-        t.innerHTML = '<span></span><span></span><span></span>';
-        chatBody.appendChild(t); chatBody.scrollTop = chatBody.scrollHeight;
-    }
-    function hideTyping() { const t = document.getElementById('typingIndicator'); if (t) t.remove(); }
-    function getBotReply(text) {
-        const lower = text.toLowerCase();
-        let best = null, bestScore = 0;
-        for (const entry of KB) {
-            let score = 0;
-            for (const k of entry.keys) if (lower.includes(k)) score += k.length;
-            if (score > bestScore) { bestScore = score; best = entry; }
-        }
-        if (bestScore >= 2) return currentLang === 'en' ? best.replyEn : best.replyTr;
-        return currentLang === 'en'
-            ? "I couldn't quite understand. You can ask about loans, cards, deposits, insurance, investments, branches or applications."
-            : 'Sorunuzu tam anlayamadım. Kredi, kart, mevduat, sigorta, yatırım, şube veya başvuru hakkında sorabilirsiniz.';
-    }
     function sendMessage() {
-        const text = chatInput.value.trim(); if (!text) return;
-        appendMsg(text, 'user'); chatInput.value = ''; quickChips.style.display = 'none';
-        showTyping(); setTimeout(() => { hideTyping(); appendMsg(getBotReply(text), 'bot'); }, 800);
+        var input = document.getElementById('chatInput');
+        var body = document.getElementById('chatBody');
+        if (!input || !body) return;
+        var text = input.value.trim();
+        if (!text) return;
+        var userMsg = document.createElement('div');
+        userMsg.className = 'msg user';
+        userMsg.textContent = text;
+        body.appendChild(userMsg);
+        input.value = '';
+        body.scrollTop = body.scrollHeight;
+        // typing indicator
+        var typing = document.createElement('div');
+        typing.className = 'typing';
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        body.appendChild(typing);
+        body.scrollTop = body.scrollHeight;
+        setTimeout(function () {
+            body.removeChild(typing);
+            var botMsg = document.createElement('div');
+            botMsg.className = 'msg bot';
+            botMsg.textContent = currentLang === 'tr'
+                ? 'Talebiniz alındı. Size en kısa sürede dönüş yapacağız. Başka bir konuda yardımcı olabilir miyim?'
+                : 'Your request has been received. We will get back to you as soon as possible. Can I help with anything else?';
+            body.appendChild(botMsg);
+            body.scrollTop = body.scrollHeight;
+        }, 1200);
     }
-    function sendChip(text) { chatInput.value = text; sendMessage(); }
 
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            document.getElementById('searchPanel').classList.remove('open');
-            if (!chatWidget.classList.contains('hidden')) closeChat();
-            closeNav();
-        }
+    // ============ INIT ============
+    document.addEventListener('DOMContentLoaded', function () {
+        updateLangButtons();
+        applyTranslations();
+        // set initial language buttons
+        setLanguage(currentLang);
+        // close search when clicking outside
+        document.addEventListener('click', function (e) {
+            var panel = document.getElementById('searchPanel');
+            var toggle = document.getElementById('searchToggle');
+            if (!panel || !toggle) return;
+            if (!panel.contains(e.target) && !toggle.contains(e.target)) {
+                panel.classList.remove('open');
+            }
+        });
+        // close nav on outside click (mobile)
+        document.addEventListener('click', function (e) {
+            var nav = document.getElementById('navLinks');
+            var toggle = document.getElementById('menuToggle');
+            if (!nav || !toggle) return;
+            if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+                nav.classList.remove('open');
+            }
+        });
     });
 </script>
-
 </body>
 </html>
