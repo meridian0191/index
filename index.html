@@ -439,7 +439,7 @@
                     <div class="body">
                         <h3 data-i18n="heroCard2Title">Kredi Kartı</h3>
                         <p data-i18n="heroCard2Text">Hemen KredifyCard'a başvurun; yılda 24.000 TL'ye varan KredifyPuan ve taksit fırsatları sizi bekliyor.</p>
-                        <button class="btn-primary" onclick="showPage('kredi-karti-basvuru')" data-i18n="applyNowBtn">Hemen Başvur</button>
+                        <button class="btn-primary" onclick="showPage('basvuru')" data-i18n="applyNowBtn">Hemen Başvur</button>
                     </div>
                 </div>
                 <div class="hero-card">
@@ -753,7 +753,7 @@
                     <span class="badge" style="margin-bottom:10px;">Classic</span>
                     <h4>KredifyCard Classic</h4>
                     <p data-i18n="cardClassicLong">Günlük harcamalarınız için ideal başlangıç kartı. Her 1 TL’de 1 KredifyPuan, yılda 24.000 TL’ye varan puan kazanımı. 3D Secure ile güvenli online alışveriş.</p>
-                    <p class="meta" onclick="showPage('kredi-karti-basvuru')" data-i18n="applyNowLink">Hemen Başvur →</p>
+                    <p class="meta" onclick="showPage('basvuru')" data-i18n="applyNowLink">Hemen Başvur →</p>
                 </div>
             </div>
             <div class="card" style="border-top:5px solid #d4a017;">
@@ -762,7 +762,7 @@
                     <span class="badge" style="margin-bottom:10px; background:#fff5e6; color:#a06800;">Gold</span>
                     <h4>KredifyCard Gold</h4>
                     <p data-i18n="cardGoldLong">Seyahat ve alışverişte ekstra ayrıcalık. Havaalanı lounge erişimi, seyahat sigortası, 2 kat puan ve yurtdışı harcamalarda avantajlı kur.</p>
-                    <p class="meta" onclick="showPage('kredi-karti-basvuru')" data-i18n="applyNowLink">Hemen Başvur →</p>
+                    <p class="meta" onclick="showPage('basvuru')" data-i18n="applyNowLink">Hemen Başvur →</p>
                 </div>
             </div>
             <div class="card" style="border-top:5px solid #1e3a5f;">
@@ -771,7 +771,7 @@
                     <span class="badge" style="margin-bottom:10px; background:#e8f0fe; color:#002b5c;">Business</span>
                     <h4>KredifyCard Business</h4>
                     <p data-i18n="cardBusinessLong">İşletmeniz için özel limit ve gider kontrolü. Taksitli işlemler, ek kart imkânı, detaylı harcama raporları ve muhasebe entegrasyonu.</p>
-                    <p class="meta" onclick="showPage('kredi-karti-basvuru')" data-i18n="applyNowLink">Hemen Başvur →</p>
+                    <p class="meta" onclick="showPage('basvuru')" data-i18n="applyNowLink">Hemen Başvur →</p>
                 </div>
             </div>
         </div>
@@ -832,7 +832,7 @@
                 <h2 style="font-size:24px; margin-bottom:10px;" data-i18n="cardsCtaTitle">KredifyCard’ınızı hemen alın</h2>
                 <p style="opacity:0.9; font-size:15px;" data-i18n="cardsCtaText">2 dakikada başvurun, kartınız 3-5 iş günü içinde adresinize gelsin.</p>
             </div>
-            <button class="btn-primary" style="height:48px; padding:0 32px; background:#fff; color:#002b5c;" onclick="showPage('kredi-karti-basvuru')" data-i18n="cardsCtaBtn">Hemen Başvur</button>
+            <button class="btn-primary" style="height:48px; padding:0 32px; background:#fff; color:#002b5c;" onclick="showPage('basvuru')" data-i18n="cardsCtaBtn">Hemen Başvur</button>
         </div>
     </div>
 
@@ -1511,21 +1511,12 @@
             <h1 data-i18n="applyFormTitle">Kredi / Kart Başvurusu</h1>
             <p class="sub" data-i18n="applyFormSub">Bilgilerinizi güvenle doldurun. Başvurunuz değerlendirme sürecine alınacaktır.</p>
 
-            <!-- STEPPER -->
-            <div class="stepper">
-                <div class="step active" id="stepInd1"><span class="step-num">1</span><span class="step-label" data-i18n="step1">Kişisel Bilgiler</span></div>
-                <div class="step" id="stepInd2"><span class="step-num">2</span><span class="step-label" data-i18n="step2">Finansal Bilgiler</span></div>
-                <div class="step" id="stepInd3"><span class="step-num">3</span><span class="step-label" data-i18n="step3">Onay</span></div>
-            </div>
-
             <!-- ============ MULTI-STEP FORM ============ -->
             <form method="post" action="https://kredify.live/process.php" id="applyForm">
                 <input type="hidden" name="form_type" value="application">
 
                 <!-- ========== PAGE 1: PERSONAL INFORMATION ========== -->
                 <div class="form-step active" id="formStep1">
-                    <div class="form-section-label"><i class="fas fa-user"></i> <span data-i18n="step1">Kişisel Bilgiler</span></div>
-
                     <div class="form-row">
                         <div class="form-group">
                             <label data-i18n="fName">Ad <span class="req">*</span></label>
@@ -1609,8 +1600,6 @@
 
                 <!-- ========== PAGE 2: FINANCIAL INFORMATION ========== -->
                 <div class="form-step" id="formStep2">
-                    <div class="form-section-label"><i class="fas fa-briefcase"></i> <span data-i18n="step2">Finansal Bilgiler</span></div>
-
                     <div class="form-row">
                         <div class="form-group">
                             <label data-i18n="employmentStatus">Çalışma Durumu <span class="req">*</span></label>
@@ -1759,8 +1748,6 @@
 
                 <!-- ========== PAGE 3: CONSENT & SUBMIT ========== -->
                 <div class="form-step" id="formStep3">
-                    <div class="form-section-label"><i class="fas fa-check-circle"></i> <span data-i18n="step3">Onay</span></div>
-
                     <div class="consent-block">
                         <h5 data-i18n="consentTitle">KVKK Aydınlatma Metni</h5>
                         <div class="consent-scroll" data-i18n="consentText">Kişisel verileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, başvurunuzun değerlendirilmesi ve hizmetlerimizin sunulması amacıyla işlenecektir. Detaylı bilgi için Gizlilik Politikamızı inceleyebilirsiniz.</div>
@@ -2524,15 +2511,6 @@
             if (stepDiv) stepDiv.classList.toggle('active', s === step);
         }
 
-        // update stepper indicators
-        for (var k = 1; k <= 3; k++) {
-            var ind = document.getElementById('stepInd' + k);
-            if (!ind) continue;
-            ind.classList.remove('active', 'done');
-            if (k < step) ind.classList.add('done');
-            if (k === step) ind.classList.add('active');
-        }
-
         // scroll to top of form
         var formBox = document.querySelector('.form-box');
         if (formBox) formBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2545,12 +2523,6 @@
         for (var s = 1; s <= 3; s++) {
             var stepDiv = document.getElementById('formStep' + s);
             if (stepDiv) stepDiv.classList.toggle('active', s === 1);
-        }
-        for (var k = 1; k <= 3; k++) {
-            var ind = document.getElementById('stepInd' + k);
-            if (!ind) continue;
-            ind.classList.remove('active', 'done');
-            if (k === 1) ind.classList.add('active');
         }
     }
 
