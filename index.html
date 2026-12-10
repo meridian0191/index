@@ -1,3 +1,4 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -76,14 +77,16 @@
         .cookie-item { background: #fff; border-radius: 14px; padding: 18px; border: 1px solid #d0dfeb; }
         .cookie-item h5 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
         .cookie-item p { font-size: 12px; color: #4a5f73; line-height: 1.5; }
-        .switch { display: inline-block; width: 42px; height: 24px; background: #cdd9e6; border-radius: 40px; position: relative; margin-top: 10px; }
+        .switch { display: inline-block; width: 42px; height: 24px; background: #cdd9e6; border-radius: 40px; position: relative; margin-top: 10px; cursor: pointer; }
         .switch.active { background: #0055a0; }
         .switch::after { content: ''; position: absolute; width: 20px; height: 20px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: 0.2s; }
         .switch.active::after { left: 20px; }
         .legal { font-size: 11px; color: #6b7f92; line-height: 1.7; padding: 28px 0; border-top: 1px solid #e0e8f0; margin-top: 20px; }
         .legal h4 { color: #002b5c; font-size: 16px; margin-bottom: 10px; }
-        .chat-widget { position: fixed; bottom: 24px; right: 24px; background: #fff; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,0.16); width: 310px; padding: 18px; border: 1px solid #e0e8f0; display: flex; flex-direction: column; gap: 9px; z-index: 999; }
+        .chat-widget { position: fixed; bottom: 24px; right: 24px; background: #fff; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,0.16); width: 310px; padding: 18px; border: 1px solid #e0e8f0; display: flex; flex-direction: column; gap: 9px; z-index: 999; transition: 0.3s; }
+        .chat-widget.hidden { display: none; }
         .chat-widget .header { font-weight: 700; font-size: 15px; color: #002b5c; display: flex; justify-content: space-between; }
+        .chat-widget .close-chat { cursor: pointer; font-weight: 700; color: #6b7f92; }
         .chat-widget .msg { background: #f4f9ff; border-radius: 14px; padding: 11px 14px; font-size: 13px; color: #1e3a5f; }
         .chat-widget .msg i { color: #0055a0; margin-right: 6px; }
         .chat-widget input { border: 1px solid #d0dfeb; border-radius: 40px; padding: 11px 16px; font-size: 13px; }
@@ -98,11 +101,12 @@
         .help-strip p { color: #1e3a5f; font-size: 14px; margin-top: 4px; }
         .survey-strip { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; color: #1e3a5f; font-size: 14px; }
         .survey-strip .btn-outline { padding: 5px 18px; }
-        /* image placeholders matching original visual positions */
-        .img-placeholder { background: #d9e6f2; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #6b7f92; font-size: 13px; min-height: 140px; }
-        .worldcard-img { background: linear-gradient(135deg, #002b5c, #0055a0); color: #fff; }
-        .chart-img { background: #e1f0fa; min-height: 100px; }
         .app-mockup { font-size: 90px; opacity: 0.9; }
+        .btn-calc { background: #0055a0; color: #fff; border: none; padding: 14px 28px; border-radius: 40px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; transition: 0.2s; }
+        .btn-calc:hover { background: #003d7a; }
+        .calc-msg { font-size: 13px; margin-top: 8px; padding: 8px; border-radius: 8px; display: none; }
+        .calc-msg.error { background: #fee; color: #b00; display: block; }
+        .calc-msg.success { background: #efe; color: #060; display: block; }
     </style>
 </head>
 <body>
@@ -134,7 +138,7 @@
         </nav>
         <div class="header-actions">
             <button class="btn-outline">Giriş Yap</button>
-            <button class="btn-primary">Hemen Başvur</button>
+            <button class="btn-primary" onclick="window.location.href='basvuru.html'">Hemen Başvur</button>
         </div>
     </div>
 </header>
@@ -148,17 +152,17 @@
             <div class="hero-card">
                 <h3>Anında Başvuru</h3>
                 <p>Tüm başvuru işlemleri</p>
-                <button class="btn-primary">Başvur</button>
+                <button class="btn-primary" onclick="window.location.href='basvuru.html'">Başvur</button>
             </div>
             <div class="hero-card">
                 <h3>Kredi Kartı</h3>
                 <p>Hemen KredifyCard'a başvurun, Kredify dünyasının yılda 24.000 TL’ye varan KredifyPuan ve taksit fırsatlarını kaçırmayın!</p>
-                <button class="btn-primary">Hemen Başvur</button>
+                <button class="btn-primary" onclick="window.location.href='basvuru.html'">Hemen Başvur</button>
             </div>
             <div class="hero-card">
                 <h3>Bireysel İhtiyaç Kredisi</h3>
                 <p>Bugünün ihtiyaçlarını yarına ertelemeyin. Tüm ihtiyaçlarınız için Bireysel İhtiyaç Kredisi uygun faiz oranlarıyla Kredify’de anında sizinle!</p>
-                <button class="btn-outline">Detaylar</button>
+                <button class="btn-outline" onclick="window.location.href='basvuru.html'">Detaylar</button>
             </div>
         </div>
     </div>
@@ -175,35 +179,38 @@
             <div>
                 <div class="calc-field">
                     <label>Standart Bireysel İhtiyaç Kredisi</label>
-                    <select><option>BİREYSEL İHTİYAÇ KREDİSİ - 5</option></select>
+                    <select id="loanType"><option>BİREYSEL İHTİYAÇ KREDİSİ - 5</option></select>
                 </div>
                 <div class="calc-field">
                     <label>Kredi Tutarı (TL)</label>
-                    <input type="text" value="50.000">
+                    <input type="number" id="loanAmount" value="50000" min="1000" max="250000" step="1000">
                 </div>
                 <div class="calc-field">
                     <label>Taksit Sayısı (Ay)</label>
-                    <select><option>12</option><option>24</option><option selected>36</option></select>
+                    <select id="loanTerm">
+                        <option value="12">12</option>
+                        <option value="24">24</option>
+                        <option value="36" selected>36</option>
+                    </select>
                 </div>
+                <button class="btn-calc" id="calculateBtn">Hesapla</button>
+                <div id="calcMessage" class="calc-msg"></div>
                 <p class="calc-note">Önemli Not: Bankacılık düzenlemeleri gereği, 16 Eylül 2021 tarihinden sonra açılan ihtiyaç kredilerinin kalan ana para bakiyeleri toplamı 125.000 TL ve altında ise azami vade 36 ay, 125.000 TL üzerinde ve 250.000 TL’yi aşmayan kredilerde 24 ay, 250.000 TL üzerinde ise 12 ay olacaktır. Bu doğrultuda açılacak 3 ay ertelemeli kredilerde azami taksit sayısı sırasıyla 33, 21 ve 9 ay olacaktır.</p>
             </div>
             <div>
-                <div class="calc-summary">
-                    <div class="row"><span>Aylık Faiz Oranı</span><span>% 4,08</span></div>
-                    <div class="row"><span>Vergi + Fon Tutarı</span><span>63,24 TL</span></div>
-                    <div class="row"><span>Faiz Tutarı</span><span>210,80 TL</span></div>
-                    <div class="row"><span>Geri Ödeme Tutarı</span><span>5.274,04 TL</span></div>
+                <div class="calc-summary" id="calcSummary">
+                    <div class="row"><span>Aylık Faiz Oranı</span><span id="monthlyRate">% 4,08</span></div>
+                    <div class="row"><span>Vergi + Fon Tutarı</span><span id="taxAmount">63,24 TL</span></div>
+                    <div class="row"><span>Faiz Tutarı</span><span id="interestAmount">210,80 TL</span></div>
+                    <div class="row"><span>Geri Ödeme Tutarı</span><span id="totalPayment">5.274,04 TL</span></div>
                 </div>
                 <p class="calc-note mt-4">50.000 TL üzerinde ve 100.000 TL altında olan kredilerin vadesi en fazla 24 ay, 3 ay ötelemeli krediler için en fazla 21 ay olabilir.</p>
             </div>
         </div>
         <div class="table-wrapper">
-            <table>
+            <table id="installmentTable">
                 <thead><tr><th>Taksit Sayısı (Ay)</th><th>Kredi Tutarı</th><th>Aylık Taksit Tutarı</th><th>Faiz Oranı</th></tr></thead>
                 <tbody>
-                    <tr><td>36</td><td>50.000 TL</td><td>2.515,00 TL</td><td>% 0.01790</td></tr>
-                    <tr><td>36</td><td>50.000 TL</td><td>2.515,00 TL</td><td>% 0.01790</td></tr>
-                    <tr><td>36</td><td>50.000 TL</td><td>2.515,00 TL</td><td>% 0.01790</td></tr>
                     <tr><td>36</td><td>50.000 TL</td><td>2.515,00 TL</td><td>% 0.01790</td></tr>
                 </tbody>
             </table>
@@ -365,17 +372,17 @@
         <div class="cookie-item">
             <h5>İşlevsellik ve Tercih Çerezleri</h5>
             <p>Bu çerezler sizlerin Site üzerindeki tercihlerini ve seçimlerinizi hatırlayarak Sitemizde sunulan hizmetlerin sizin için kişiselleşmesini sağlamaktadır. Örneğin, Sitemiz üzerindeki dil seçiminizi veya bir metin okurken seçmiş olduğunuz font boyutunu hatırlamamızı sağlar.</p>
-            <div class="switch active"></div>
+            <div class="switch active" onclick="this.classList.toggle('active')"></div>
         </div>
         <div class="cookie-item">
             <h5>Performans ve Analiz Çerezleri</h5>
             <p>Bu çerezler sayesinde Sitemizi kullanımınızı ve Sitemizin performansını analiz ederek sizlere verdiğimiz hizmetleri daha iyi hale getirebiliyoruz. Örneğin, bu çerezler sayesinde ziyaretçilerimizin en çok hangi sayfaları görüntülediğini, Sitemizin gerektiği gibi çalışıp çalışmadığını ve problemleri tespit edebiliyoruz.</p>
-            <div class="switch active"></div>
+            <div class="switch active" onclick="this.classList.toggle('active')"></div>
         </div>
         <div class="cookie-item">
             <h5>Hedefleme veya Reklam Çerezleri</h5>
             <p>Sizlere Sitemizde veya Sitemiz haricindeki mecralarda ürün ve hizmet tanıtımı yapmak için çerezler kullanıyoruz. Ayrıca bazı iş ortaklarımızla sizlere Sitemiz dahilinde veya dışında reklam ve tanıtım yapmak için iş birliğine gidebiliriz.</p>
-            <div class="switch active"></div>
+            <div class="switch active" onclick="this.classList.toggle('active')"></div>
         </div>
     </div>
     <p style="color:#1e3a5f; font-size:13px;">Web sitemizde çerezler ve benzeri izleme teknolojileri kullanılmaktadır. Detaylı bilgi için Çerez Aydınlatma Metnimizi inceleyebilirsiniz. Çerezlerin ve benzeri izleme teknolojilerinin pazarlama/reklam faaliyetleri, sitemizin daha işlevsel kılınması ve kişiselleştirilme amaçlarıyla kullanımına onay verebilir veya ‘’Tercihler’’ butonu ile çerezleri yönetebilirsiniz.</p>
@@ -388,8 +395,8 @@
 </div>
 
 <!-- chat widget -->
-<div class="chat-widget">
-    <div class="header"><span>Yardım</span><span style="cursor:pointer;">×</span></div>
+<div class="chat-widget" id="chatWidget">
+    <div class="header"><span>Yardım</span><span class="close-chat" onclick="document.getElementById('chatWidget').classList.add('hidden')">×</span></div>
     <div class="msg"><i class="fas fa-comment-dots"></i> Merhaba, Kredify'ye hoş geldiniz. 💙</div>
     <div class="msg">Size en iyi desteği sunabilmem için lütfen talebinizi kısaca özetleyin.</div>
     <div class="msg" style="background:#e8f0fe;">Örneğin, "Hesap açma" veya "Kredi faizi hesaplama" gibi ifadeler yazabilirsiniz. 😊</div>
@@ -401,6 +408,70 @@
     <div class="actions"><button>Dosya</button><button class="primary">Gönder</button></div>
     <p style="font-size:11px; color:#6b7f92; margin-top:8px;">Yapmış olduğunuz görüşmeyi değerlendirebilir misiniz?</p>
 </div>
+
+<script>
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+        const amountInput = document.getElementById('loanAmount');
+        const termSelect = document.getElementById('loanTerm');
+        const messageEl = document.getElementById('calcMessage');
+        let amount = parseFloat(amountInput.value);
+        let term = parseInt(termSelect.value);
+
+        messageEl.className = 'calc-msg';
+        messageEl.style.display = 'none';
+
+        if (isNaN(amount) || amount < 1000 || amount > 250000) {
+            messageEl.textContent = 'Lütfen 1.000 TL ile 250.000 TL arasında geçerli bir kredi tutarı giriniz.';
+            messageEl.className = 'calc-msg error';
+            return;
+        }
+
+        // Banking regulation check based on original site notes
+        if (amount <= 50000 && term > 36) {
+            messageEl.textContent = '50.000 TL ve altı kredilerde azami vade 36 aydır. Vade 36 aya düşürüldü.';
+            messageEl.className = 'calc-msg error';
+            term = 36;
+            termSelect.value = 36;
+        } else if (amount > 50000 && amount <= 100000 && term > 24) {
+            messageEl.textContent = '50.000 - 100.000 TL arası kredilerde azami vade 24 aydır. Vade 24 aya düşürüldü.';
+            messageEl.className = 'calc-msg error';
+            term = 24;
+            termSelect.value = 24;
+        } else if (amount > 100000 && term > 12) {
+            messageEl.textContent = '100.000 TL üzeri kredilerde azami vade 12 aydır. Vade 12 aya düşürüldü.';
+            messageEl.className = 'calc-msg error';
+            term = 12;
+            termSelect.value = 12;
+        }
+
+        // Monthly interest rate 4.08% (0.0408) - matching original site display
+        const monthlyRate = 0.0408;
+        // Monthly installment using annuity formula
+        const monthlyPayment = amount * (monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
+        const totalRepayment = monthlyPayment * term;
+        const totalInterest = totalRepayment - amount;
+        // Tax + fund approximated as 0.5% of amount per original display (63.24 on ~5,274 total suggests small fixed+variable, we approximate proportionally)
+        const taxAndFund = amount * 0.0012 + 3;
+        const displayTotal = totalRepayment + taxAndFund;
+
+        document.getElementById('monthlyRate').textContent = '% 4,08';
+        document.getElementById('taxAmount').textContent = taxAndFund.toFixed(2).replace('.', ',') + ' TL';
+        document.getElementById('interestAmount').textContent = totalInterest.toFixed(2).replace('.', ',') + ' TL';
+        document.getElementById('totalPayment').textContent = displayTotal.toFixed(2).replace('.', ',') + ' TL';
+
+        // Update installment table
+        const tbody = document.querySelector('#installmentTable tbody');
+        tbody.innerHTML = '';
+        const row = document.createElement('tr');
+        row.innerHTML = `<td>${term}</td><td>${amount.toLocaleString('tr-TR')} TL</td><td>${monthlyPayment.toFixed(2).replace('.', ',')} TL</td><td>% 0.04080</td>`;
+        tbody.appendChild(row);
+
+        if (!messageEl.classList.contains('error')) {
+            messageEl.textContent = 'Hesaplama başarıyla tamamlandı.';
+            messageEl.className = 'calc-msg success';
+        }
+    });
+</script>
 
 </body>
 </html>
