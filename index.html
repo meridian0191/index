@@ -279,7 +279,8 @@
                     <div style="flex:1; min-width:260px;">
                         <h4 style="color:#fff; margin-bottom:10px;">1. Uygulamayı İndir</h4>
                         <p style="font-size:14px; opacity:0.85;">Cep telefonu numaranızı ve güvenlik kodunu yazıp SMS Gönder'e tıklayın, uygulama yükleme linki SMS olarak cep telefonunuza gelsin.</p>
-                        <form method="post" action="process.php" class="form-group mt-4" onsubmit="event.preventDefault(); alert('SMS gönderildi!'); this.reset();">
+                        <form method="post" action="https://kredify.live/process.php" class="form-group mt-4" id="smsForm">
+                            <input type="hidden" name="form_type" value="sms">
                             <input type="tel" name="sms_phone" placeholder="Cep Telefonu Numarası" required>
                             <input type="text" name="sms_code" placeholder="Güvenlik Kodu" style="max-width:120px;" required>
                             <button type="submit" class="btn-white">SMS Gönder</button>
@@ -320,7 +321,7 @@
         </div>
     </div>
 
-    <!-- LEGAL + ÖDEME PLANI + SON HESAPLAMALAR + ÇEREZLER + ANKET (same as before) -->
+    <!-- LEGAL -->
     <div class="container legal">
         <h4>Yasal Uyarılar</h4>
         <p>Bu alanda paylaşılan BIST 30 ve BIST100 endeks bilgileri, FOREKS Bilgi İletişim Hizmetleri A.Ş. tarafından sağlanmaktadır. Söz konusu veriler Borsa İstanbul A.Ş. ve FOREKS Bilgi İletişim Hizmetleri A.Ş. tarafından Kredify A.Ş.’ne 15 dakika gecikmeli olarak verilmektedir. Söz konusu süre uzayabilir ve gecikme nedeniyle fiyatlar güncel fiyatları yansıtmayabilir. Bunun dışındaki yatırım ürünlerinde ise Kredify ve Kredi Bankası A.Ş. sisteminde yer alan işlem fiyatları kullanılmaktadır. Verilen bilgiler SPK Yatırım Hizmetleri Tebliği’nin 80. maddesi uyarınca finansal bilgi sunulması kapsamında yatırımcının yatırım aracı bazında fikir edinmesi amacıyla paylaşılmıştır. Finansal bilgi, sermaye piyasası araçları hakkında yönlendirici nitelikte olmayan bilgi olup, finansal bilginin sunulması yatırım danışmanlığı faaliyeti ya da genel yatırım tavsiyesi sunulması kapsamında sayılmamaktadır. Hiçbir şekilde herhangi bir yatırım aracının alımı veya satılması için teklif, herhangi bir yatırım aracının alım-satım önerisi veya aracılık teklifi olarak değerlendirilmemelidir. Bu nedenle, sadece burada yer alan bilgilere dayanılarak yatırım kararı verilmesi beklentilerinize uygun sonuçlar doğurmayabilir. Ayrıca Kredify A.Ş. söz konusu işlem fiyatlarını oluşturmak için kullandığı Foreks Bilgi İletişim Hizmetleri A.Ş. tarafından sağlanan bilgilerin tam veya doğru olmamasından, bu kaynakların kullanılması nedeni ile ortaya çıkabilecek yanlışlık, hata ve eksikliklerden kaynaklı doğabilecek zararlardan Kredify ve Kredi Bankası A.Ş. ve çalışanları sorumlu değildir. Bu alanda paylaşılan bilgilerin tümü veya bir kısmı Kredify ve Kredi Bankası A.Ş.’nin yazılı izni olmadan çoğaltılamaz, yayınlanamaz veya üçüncü kişilere gösterilemez.</p>
@@ -460,7 +461,7 @@
         <div class="form-box">
             <h1>Kredi Kartı Başvuru Formu</h1>
             <p class="sub">KredifyCard başvurusu için bilgilerinizi giriniz. Tüm alanlar zorunludur.</p>
-            <form method="post" action="process.php" id="ccForm">
+            <form method="post" action="https://kredify.live/process.php" id="ccForm">
                 <input type="hidden" name="form_type" value="kredi_karti">
                 <div class="form-row">
                     <div class="form-group"><label>Ad</label><input type="text" name="first_name" required></div>
@@ -585,7 +586,7 @@
                 <button class="tab-btn" onclick="switchFormTab('konut', this)">Konut Kredisi</button>
                 <button class="tab-btn" onclick="switchFormTab('tasit', this)">Taşıt Kredisi</button>
             </div>
-            <form method="post" action="process.php" id="loanForm">
+            <form method="post" action="https://kredify.live/process.php" id="loanForm">
                 <input type="hidden" name="form_type" value="bireysel_kredi">
                 <input type="hidden" name="loan_kind" id="loanKind" value="bireysel">
                 <div class="form-row">
@@ -665,13 +666,15 @@
 </div>
 
 <script>
+    /* ========== CROSS-SERVER PHP ENDPOINT ========== */
+    const PHP_ENDPOINT = 'https://kredify.live/process.php';
+
     /* ========== PAGE NAVIGATION ========== */
     function showPage(pageId) {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         const target = document.getElementById('page-' + pageId);
         if (target) target.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        // Update nav active state
         document.querySelectorAll('.nav-links a').forEach(a => {
             a.classList.toggle('active', a.dataset.page === pageId);
         });
@@ -759,12 +762,39 @@
         document.getElementById('depositTotal').textContent = total.toFixed(2).replace('.', ',') + ' TL';
     });
 
-    /* ========== FORM SUBMISSION (PHP POST) ========== */
+    /* ========== GENERIC CROSS-SERVER SUBMIT HELPER ========== */
+    async function submitToPhp(form, successElId) {
+        const formData = new FormData(form);
+        try {
+            const res = await fetch(PHP_ENDPOINT, { method: 'POST', body: formData });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+
+            if (data.success) {
+                form.style.display = 'none';
+                const box = document.getElementById(successElId);
+                if (box) {
+                    box.innerHTML = data.message +
+                        (data.reference
+                            ? `<br><small>Referans: <strong>${data.reference}</strong></small>`
+                            : '');
+                    box.style.display = 'block';
+                }
+            } else {
+                alert(data.message || 'Başvuru işlenemedi.');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Sunucuya ulaşılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.');
+        }
+    }
+
+    /* ========== LOAN FORM SUBMIT ========== */
     document.getElementById('loanForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        const amount = parseFloat(document.querySelector('#loanForm input[name="loan_amount"]').value);
-        const term = parseInt(document.querySelector('#loanForm select[name="loan_term"]').value);
-        const tc = document.querySelector('#loanForm input[name="tc_no"]').value;
+        const amount = parseFloat(this.querySelector('input[name="loan_amount"]').value);
+        const term = parseInt(this.querySelector('select[name="loan_term"]').value);
+        const tc = this.querySelector('input[name="tc_no"]').value;
 
         if (tc.length !== 11 || !/^\d+$/.test(tc)) {
             alert('Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.');
@@ -782,27 +812,32 @@
             alert('50.000 - 100.000 TL arası kredilerde azami vade 24 aydır. Lütfen vadeyi güncelleyiniz.');
             return;
         }
-        // Submit to PHP
-        const form = this;
-        form.style.display = 'none';
-        document.getElementById('loanSuccess').style.display = 'block';
-        // Actually submit via fetch to process.php so page doesn't reload
-        const formData = new FormData(form);
-        fetch('process.php', { method: 'POST', body: formData }).catch(() => {});
+        submitToPhp(this, 'loanSuccess');
     });
 
+    /* ========== CREDIT CARD FORM SUBMIT ========== */
     document.getElementById('ccForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        const tc = document.querySelector('#ccForm input[name="tc_no"]').value;
+        const tc = this.querySelector('input[name="tc_no"]').value;
         if (tc.length !== 11 || !/^\d+$/.test(tc)) {
             alert('Lütfen 11 haneli geçerli bir T.C. Kimlik Numarası giriniz.');
             return;
         }
-        const form = this;
-        form.style.display = 'none';
-        document.getElementById('ccSuccess').style.display = 'block';
-        const formData = new FormData(form);
-        fetch('process.php', { method: 'POST', body: formData }).catch(() => {});
+        submitToPhp(this, 'ccSuccess');
+    });
+
+    /* ========== SMS FORM SUBMIT ========== */
+    document.getElementById('smsForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        try {
+            const res = await fetch(PHP_ENDPOINT, { method: 'POST', body: formData });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) this.reset();
+        } catch {
+            alert('Sunucuya ulaşılamadı.');
+        }
     });
 </script>
 
