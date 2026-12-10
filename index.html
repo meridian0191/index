@@ -586,7 +586,7 @@
         <div class="cg-value">
           KREDIFY Lending Group<br>
           Gazi Bulvarı, Cengizhan, Çankaya Cd. İş Hanı No: 116 Kat: 6 Ofis: 601,<br>
-          35030 Konak/İzmir, Türkiyebr
+          35030 Konak/İzmir, Türkiye
         </div>
       </div>
 
@@ -678,12 +678,10 @@
       <span>NMLS #1234567 · Equal Housing Lender</span>
     </div>
   </div>
-  </div>
 </footer>
 
 <!-- ============================================================
      APPLICATION MODAL
-     >>>>> CHANGE THIS: action="YOUR_PHP_URL" <<<<<
      ============================================================ -->
 <div class="modal-overlay" id="applyModal">
   <div class="modal">
@@ -701,7 +699,21 @@
           <div class="field"><label>Last name</label><input type="text" name="lastName" id="lastName" placeholder="Rivera" required data-required="true"></div>
         </div>
         <div class="field"><label>Email address</label><input type="email" name="email" id="email" placeholder="you@email.com" required data-required="true"></div>
-        <div class="field"><label>Phone number</label><input type="tel" name="phone" id="phone" placeholder="(555) 123-4567" required data-required="true"></div>
+        <div class="field">
+          <label>Phone number (Türkiye)</label>
+          <input
+            type="tel"
+            name="phone"
+            id="phone"
+            placeholder="+90 (5XX) XXX-XX-XX"
+            maxlength="19"
+            inputmode="numeric"
+            autocomplete="tel"
+            required
+            data-required="true"
+            oninput="formatTurkishPhone(this)"
+          >
+        </div>
         <button type="button" class="btn btn-primary" onclick="validateAndNext(2)">Continue →</button>
       </div>
 
@@ -809,6 +821,61 @@ function nextStep(n){
 }
 
 /* ============================================================
+   TURKISH PHONE FORMATTER
+   Accepts only digits, builds "+90 (5XX) XXX-XX-XX".
+   - Strips non-digits.
+   - Drops a leading 0 (common in Turkish local format "05XX...").
+   - Drops a leading 90 if the user pasted "+90..." (since we add +90).
+   - First national digit must be 5 (Turkish mobile rule).
+   - National part capped at 10 digits.
+   ============================================================ */
+function formatTurkishPhone(input) {
+  let digits = input.value.replace(/\D/g, '');
+
+  // If user pasted something starting with 90, strip it (we'll re-add +90)
+  if (digits.startsWith('90') && digits.length > 10) {
+    digits = digits.slice(2);
+  }
+  // If user typed a leading 0 (Turkish local format "05XX..."), strip it
+  if (digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+  // Cap at 10 national digits
+  digits = digits.slice(0, 10);
+
+  // Build the formatted string
+  let formatted = '';
+  if (digits.length === 0) {
+    formatted = '';
+  } else {
+    const p1 = digits.slice(0, 3);            // 5XX
+    const p2 = digits.slice(3, 6);            // XXX
+    const p3 = digits.slice(6, 8);            // XX
+    const p4 = digits.slice(8, 10);           // XX
+    formatted = '+90 (' + p1;
+    if (digits.length > 3) formatted += ') ' + p2;
+    if (digits.length > 6) formatted += '-' + p3;
+    if (digits.length > 8) formatted += '-' + p4;
+  }
+
+  input.value = formatted;
+}
+
+/* Returns true only if the phone value is a complete Turkish mobile number:
+   exactly 10 national digits, starting with 5. */
+function isValidTurkishPhone(value) {
+  const digits = value.replace(/\D/g, '');
+  // After formatting, digits = "90" + national (12 total). Strip the 90.
+  let national = digits;
+  if (national.startsWith('90') && national.length > 10) {
+    national = national.slice(2);
+  }
+  if (national.length !== 10) return false;
+  if (!national.startsWith('5')) return false;
+  return true;
+}
+
+/* ============================================================
    FORM VALIDATION
    ============================================================ */
 function isFieldEmpty(el){
@@ -817,7 +884,7 @@ function isFieldEmpty(el){
   }
   return el.value.trim() === '';
 }
-function markInvalid(fieldEl){
+function markInvalid(fieldEl, message){
   fieldEl.classList.add('invalid');
   const fieldWrap = fieldEl.closest('.field');
   if(!fieldWrap) return;
@@ -829,7 +896,7 @@ function markInvalid(fieldEl){
     err.className = 'error-msg';
     fieldWrap.appendChild(err);
   }
-  err.textContent = 'This field is required';
+  err.textContent = message || 'This field is required';
   err.classList.add('show');
 }
 function clearInvalid(fieldEl){
@@ -846,25 +913,40 @@ function validateStep(stepNumber){
   if(!pane) return true;
   const requiredFields = pane.querySelectorAll('[data-required="true"]');
   let allValid = true;
+
   requiredFields.forEach(function(el){
+    // Phone gets its own rule
+    if (el.id === 'phone') {
+      if (isFieldEmpty(el)) {
+        markInvalid(el, 'Phone number is required');
+        allValid = false;
+      } else if (!isValidTurkishPhone(el.value)) {
+        markInvalid(el, 'Enter a valid Turkish mobile number: +90 (5XX) XXX-XX-XX');
+        allValid = false;
+      } else {
+        clearInvalid(el);
+      }
+      return;
+    }
+
     if(isFieldEmpty(el)){
-      markInvalid(el);
+      markInvalid(el, 'This field is required');
       allValid = false;
     } else {
       clearInvalid(el);
     }
   });
+
+  // Extra email format check (unchanged)
   const emailEl = pane.querySelector('#email');
   if(emailEl && !isFieldEmpty(emailEl)){
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if(!re.test(emailEl.value.trim())){
-      markInvalid(emailEl);
-      const wrap = emailEl.closest('.field');
-      const err = wrap ? wrap.querySelector('.error-msg') : null;
-      if(err) err.textContent = 'Please enter a valid email address';
+      markInvalid(emailEl, 'Please enter a valid email address');
       allValid = false;
     }
   }
+
   return allValid;
 }
 document.querySelectorAll('#applicationForm input, #applicationForm select, #applicationForm textarea').forEach(function(el){
