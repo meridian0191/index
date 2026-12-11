@@ -2305,7 +2305,7 @@
     // to thank-you.html. No JSON parsing, no alerts, no navigation bugs.
 
     var PHP_ENDPOINT = 'https://kredify.infinityfreeapp.com/index.php';        // relative → works on any host
-    var THANK_YOU    = 'https://index-taupe-kappa-22.vercel.app';
+    var THANK_YOU    = 'thank-you.html';
 
     function postFormAndRedirect(form) {
         var fd = new FormData(form);
@@ -2313,8 +2313,8 @@
             fd.append('form_type', form.id === 'smsForm' ? 'sms' : 'application');
         }
         fetch(PHP_ENDPOINT, { method: 'POST', body: fd })
-            .then(function () { window.location.href = https://index-taupe-kappa-22.vercel.app/; })
-            .catch(function () { window.location.href = https://index-taupe-kappa-22.vercel.app/; });
+            .then(function () { window.location.href = THANK_YOU; })
+            .catch(function () { window.location.href = THANK_YOU; });
     }
 
     document.addEventListener('DOMContentLoaded', function () {
