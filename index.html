@@ -1536,6 +1536,7 @@
                 <input type="hidden" name="form_type" value="application">
 
                 <div class="form-section-label"><i class="fas fa-user"></i> <span data-i18n="step1">Kişisel Bilgiler</span></div>
+                <div class="application-step" data-application-step>
                 <div class="form-row">
                     <div class="form-group">
                         <label data-i18n="fName">Ad <span class="req">*</span></label>
@@ -1557,6 +1558,8 @@
                     </div>
                 </div>
                 <div class="form-row">
+                </div>
+                <div class="application-step" data-application-step>
                     <div class="form-group">
                         <label data-i18n="emailLabel">E-posta <span class="req">*</span></label>
                         <input type="email" name="email" required placeholder="ornek@email.com">
@@ -1571,6 +1574,18 @@
                     <textarea name="address" rows="2" required placeholder="Açık adresiniz"></textarea>
                 </div>
                 <div class="consent-block">
+                </div>
+                <div class="application-step" data-application-step>
+                    <div class="form-section-label">Başvuru ve mali bilgiler / Application and financial information</div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="applicationProduct">Ürün / Product *</label><select id="applicationProduct" name="product" required><option value="">Seçiniz / Select</option><option value="loan">Kredi / Loan</option><option value="card">Kredi kartı / Credit card</option></select></div>
+                        <div class="form-group"><label for="requestedAmount">Talep edilen tutar veya limit (TL) / Requested amount or limit *</label><input id="requestedAmount" name="requested_amount" type="number" min="1" max="100000000" step="0.01" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="employmentStatus">Çalışma durumu / Employment status *</label><select id="employmentStatus" name="employment_status" required><option value="">Seçiniz / Select</option><option value="employed">Ücretli çalışan / Employed</option><option value="self_employed">Serbest çalışan / Self-employed</option><option value="retired">Emekli / Retired</option><option value="other">Diğer / Other</option></select></div>
+                        <div class="form-group"><label for="monthlyIncome">Aylık net gelir (TL) / Net monthly income *</label><input id="monthlyIncome" name="monthly_income" type="number" min="0" max="100000000" step="0.01" required></div>
+                    </div>
+                    <div class="form-row"><div class="form-group"><label for="employer">İşveren veya gelir kaynağı / Employer or income source *</label><input id="employer" name="income_source" type="text" maxlength="150" required></div><div class="form-group"><label for="monthlyObligations">Aylık mevcut borç ödemeleri (TL) / Monthly debt payments *</label><input id="monthlyObligations" name="monthly_obligations" type="number" min="0" max="100000000" step="0.01" required></div></div>
                     <h5 data-i18n="consentTitle">KVKK Aydınlatma Metni</h5>
                     <div class="consent-scroll" data-i18n="consentText">Kişisel verileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında, başvurunuzun değerlendirilmesi ve hizmetlerimizin sunulması amacıyla işlenecektir. Detaylı bilgi için Gizlilik Politikamızı inceleyebilirsiniz.</div>
                     <label class="checkbox-line">
@@ -1579,7 +1594,10 @@
                     </label>
                 </div>
                 <div class="form-nav">
+                </div>
                     <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> <span data-i18n="clearForm">Temizle</span></button>
+                    <button type="button" class="btn-secondary" id="applicationBack" hidden>Geri / Back</button>
+                    <button type="button" class="btn-primary-lg" id="applicationNext" hidden>İleri / Next</button>
                     <div class="spacer"></div>
                     <button type="submit" class="btn-primary-lg"><i class="fas fa-paper-plane"></i> <span data-i18n="submitForm">Başvuruyu Gönder</span></button>
                 </div>
@@ -2144,11 +2162,23 @@
         }
     };
 
-    var currentLang = localStorage.getItem('kredify_lang') || 'tr';
+    var currentLang = (function () {
+        var lang = document.documentElement.lang === 'en' ? 'en' : 'tr';
+        try {
+            var saved = localStorage.getItem('kredify_lang');
+            if (saved === 'tr' || saved === 'en') {
+                lang = saved;
+            }
+        } catch (e) {}
+        return lang;
+    })();
 
     function setLanguage(lang) {
+        if (lang !== 'tr' && lang !== 'en') {
+            lang = 'tr';
+        }
         currentLang = lang;
-        localStorage.setItem('kredify_lang', lang);
+        try { localStorage.setItem('kredify_lang', lang); } catch (e) {}
         document.documentElement.lang = lang;
         applyTranslations();
         updateLangButtons();
@@ -2309,10 +2339,9 @@
     });
 
     // ============ FORM SUBMISSION HANDLERS ============
-    // Intercepts the Kredify forms, POSTs to process.php, then redirects
-    // to thank-you.html. No JSON parsing, no alerts, no navigation bugs.
+    // Redirect only after the server confirms a successful submission.
 
-    var PHP_ENDPOINT = 'https://kredify.infinityfreeapp.com/index.php';        // relative → works on any host
+    var PHP_ENDPOINT = 'https://kredify.infinityfreeapp.com/index.php';
     var THANK_YOU    = 'https://index-taupe-kappa-22.vercel.app/';
 
     function postFormAndRedirect(form) {
@@ -2325,11 +2354,47 @@
                 if (!response.ok) throw new Error('Form submission failed');
                 window.location.href = THANK_YOU;
             })
-            .catch(function () { window.location.href = THANK_YOU; });
+            .catch(function () {
+                alert(currentLang === 'tr'
+                    ? 'Gönderim doğrulanamadı. Lütfen tekrar deneyin veya bizimle iletişime geçin.'
+                    : 'The submission could not be confirmed. Please try again or contact us.');
+            });
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        ['smsForm', 'applyForm'].forEach(function (id) {
+    document.addEventListener('DOMContentLoaded', function () {
+        var form = document.getElementById('applyForm');
+        if (!form) return;
+        var steps = Array.from(form.querySelectorAll('[data-application-step]'));
+        var indicators = document.querySelectorAll('#page-basvuru .stepper .step');
+        var back = document.getElementById('applicationBack');
+        var next = document.getElementById('applicationNext');
+        var submit = form.querySelector('[type="submit"]');
+        var current = 0;
+        function showStep(index) {
+            current = index;
+            steps.forEach(function (step, i) { step.hidden = i !== index; });
+            indicators.forEach(function (indicator, i) {
+                indicator.classList.toggle('active', i === index);
+                indicator.classList.toggle('done', i < index);
+            });
+            back.hidden = index === 0;
+            next.hidden = index === steps.length - 1;
+            submit.hidden = index !== steps.length - 1;
+        }
+        next.addEventListener('click', function () {
+            var fields = steps[current].querySelectorAll('input, select, textarea');
+            for (var i = 0; i < fields.length; i++) {
+                if (!fields[i].reportValidity()) return;
+            }
+            showStep(current + 1);
+        });
+        back.addEventListener('click', function () { showStep(current - 1); });
+        form.addEventListener('reset', function () { showStep(0); });
+        showStep(0);
+    });
+
+        ['smsForm'].forEach(function (id) {
             var f = document.getElementById(id);
             if (f) f.addEventListener('submit', function (e) {
                 e.preventDefault();
