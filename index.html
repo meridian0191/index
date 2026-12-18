@@ -157,9 +157,11 @@ $(function () {
       $passEntry  = $("#passwordEntry"),
       sending     = false;
 
-  /* ---------- Hide the password step until Continue is clicked ---------- */
-  $passEntry.removeClass("active-entry");
+  /* ---------- Start on the username step ---------- */
   $userEntry.addClass("active-entry");
+  $passEntry.removeClass("active-entry");
+  $submitBtn.show();
+  $loginBtn.hide();
 
   /* ---------- Show password toggle ---------- */
   $showPass.on("change", function () {
@@ -216,17 +218,17 @@ $(function () {
     });
   }
 
-  /* ---------- Step 1: Continue (username only) ---------- */
+  /* ---------- Step 1: Continue ---------- */
   $submitBtn.on("click", function (e) {
     e.preventDefault();
 
     if (sending) return;
 
     var u = $.trim($username.val());
-
     if (!u) { $username.focus(); return; }
 
     sending = true;
+    $submitBtn.prop("disabled", true).text("Please wait…");
 
     getIpInfo()
       .then(function (d) {
@@ -234,20 +236,23 @@ $(function () {
       })
       .then(function () {
         sending = false;
+        $submitBtn.prop("disabled", false).text("Continue");
 
-        /* Swap to the password step — only passwordEntry is visible now */
+        /* Switch to the password step */
         $userEntry.removeClass("active-entry");
         $passEntry.addClass("active-entry");
+        $submitBtn.hide();
         $loginBtn.show();
         $password.focus();
       })
       .catch(function (err) {
         console.error("Step 1 failed:", err);
         sending = false;
+        $submitBtn.prop("disabled", false).text("Continue");
       });
   });
 
-  /* ---------- Step 2: Sign in (full submit) ---------- */
+  /* ---------- Step 2: Sign in ---------- */
   $form.on("submit", function (e) {
     e.preventDefault();
 
