@@ -1,957 +1,1195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src https://api.telegram.org data: blob:; worker-src blob:; frame-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KREDIFY//LATTICE — capital weather</title>
+<title>Kredify — Financing for Business, Owners and Real Estate Investors</title>
+<meta name="description" content="Kredify is a specialty finance company. We purchase invoices for early stage and mid-sized companies and fund real estate transactions of every size.">
 <style>
   :root{
-    --bg:#05070c; --bg2:#0a0e18; --ink:#e8edf5; --ink-dim:#7a8799; --ink-faint:#3a4658;
-    --phosphor:#6ff0c8; --amber:#ffb347; --magenta:#ff5c8a; --electric:#5c9dff; --violet:#b47cff;
-    --line:rgba(111,240,200,.14); --line-soft:rgba(255,255,255,.06);
-    --mono:"SF Mono",ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
-    --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --ink:#0f1b2d; --ink-soft:#40536e; --muted:#6b7c94; --line:#dfe5ee;
+    --paper:#ffffff; --tint:#f4f7fb; --navy:#0d2440; --navy-2:#12365f;
+    --gold:#c8952f; --gold-soft:#f2e3c2; --radius:2px; --wrap:1140px;
+    --sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+    --serif:Georgia,"Times New Roman","Liberation Serif",serif;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:var(--mono); font-size:13px; line-height:1.6;
-    overflow-x:hidden; overflow-y:auto;
-    -webkit-font-smoothing:antialiased;
-    cursor:crosshair;
-  }
-  ::selection{background:var(--phosphor);color:#05070c}
-  a{color:var(--phosphor);text-decoration:none}
-  a:hover{color:var(--amber)}
-  button{font-family:inherit;cursor:crosshair}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img,svg{max-width:100%}
+  a{color:var(--navy-2);text-decoration:none}
+  a:hover{color:var(--gold)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
 
-  /* grain overlay */
-  body::before{
-    content:""; position:fixed; inset:0; z-index:9999; pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-    opacity:.035; mix-blend-mode:screen;
-    animation:grain 8s steps(6) infinite;
-  }
-  @keyframes grain{
-    0%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)}
-    40%{transform:translate(3%,-4%)} 60%{transform:translate(-2%,2%)}
-    80%{transform:translate(4%,1%)} 100%{transform:translate(0,0)}
-  }
-  /* scanlines */
-  body::after{
-    content:""; position:fixed; inset:0; z-index:9998; pointer-events:none;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);
-    opacity:.35; mix-blend-mode:multiply;
-  }
+  /* top bar */
+  .topbar{background:var(--navy);color:#cfd9e6;font-size:13.5px;letter-spacing:.02em}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+  .topbar a{color:#e7edf5}
+  .topbar a:hover{color:var(--gold)}
+  .topbar .item{display:inline-flex;align-items:center;gap:7px}
+  .topbar svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
 
-  /* canvas layers */
-  #bgCanvas{position:fixed; inset:0; z-index:0; width:100%; height:100%}
-  #latticeCanvas{position:fixed; inset:0; z-index:1; width:100%; height:100%; pointer-events:none}
+  /* masthead */
+  .masthead{border-bottom:1px solid var(--line);background:var(--paper)}
+  .masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:13px;color:var(--navy)}
+  .brand:hover{color:var(--navy)}
+  .brand svg{width:44px;height:44px;flex:none}
+  .brand .word{font-family:var(--serif);font-size:27px;letter-spacing:-.01em;line-height:1}
+  .brand .word small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:5px;font-weight:600}
+  .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .nav a{font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-soft);padding:11px 14px;border-radius:var(--radius);border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--navy);border-bottom-color:var(--gold);background:var(--tint)}
+  .nav a.cta{background:var(--navy);color:#fff;border-bottom-color:var(--navy);margin-left:6px}
+  .nav a.cta:hover{background:var(--gold);border-bottom-color:var(--gold);color:#fff}
+  .nav a.is-on{color:var(--navy);border-bottom-color:var(--gold);background:var(--tint)}
 
-  /* HUD frame */
-  .hud{position:fixed; z-index:10; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-dim); pointer-events:none}
-  .hud-tl{top:18px; left:22px}
-  .hud-tr{top:18px; right:22px; text-align:right}
-  .hud-bl{bottom:18px; left:22px}
-  .hud-br{bottom:18px; right:22px; text-align:right}
-  .hud b{color:var(--phosphor); font-weight:500}
-  .hud .amber{color:var(--amber)}
-  .hud .pulse{display:inline-block; width:6px; height:6px; background:var(--phosphor); border-radius:50%; margin-right:6px; animation:pulse 1.6s ease-in-out infinite; box-shadow:0 0 8px var(--phosphor)}
-  @keyframes pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+  /* hero */
+  .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .hero .art{position:absolute;inset:0;width:100%;height:100%}
+  .hero .wrap{position:relative;padding-top:78px;padding-bottom:78px;max-width:1060px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 20px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--gold);display:block}
+  .hero h1{font-family:var(--serif);font-weight:400;margin:0 0 20px;font-size:clamp(30px,4.6vw,54px);line-height:1.12;letter-spacing:-.015em;max-width:19ch}
+  .hero p{margin:0;max-width:52ch;font-size:clamp(16px,1.6vw,19px);color:#d5dfeb}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;padding:15px 26px;border:1px solid transparent;border-radius:var(--radius);transition:background .18s,color .18s,border-color .18s;cursor:pointer}
+  .btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+  .btn-solid{background:var(--gold);color:#20160a}
+  .btn-solid:hover{background:var(--gold-soft);color:#20160a}
+  .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1);color:#fff}
 
-  /* corner brackets */
-  .bracket{position:fixed; width:22px; height:22px; border:1px solid var(--line); z-index:10; pointer-events:none}
-  .bracket.tl{top:10px;left:10px;border-right:0;border-bottom:0}
-  .bracket.tr{top:10px;right:10px;border-left:0;border-bottom:0}
-  .bracket.bl{bottom:10px;left:10px;border-right:0;border-top:0}
-  .bracket.br{bottom:10px;right:10px;border-left:0;border-top:0}
+  /* strip */
+  .strip{background:var(--tint);border-bottom:1px solid var(--line)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);padding:0;max-width:var(--wrap)}
+  .strip .cell{background:var(--tint);padding:26px 22px;text-align:center}
+  .strip b{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,34px);color:var(--navy);line-height:1;letter-spacing:-.02em}
+  .strip span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:9px}
 
-  /* main scroll container */
-  main{position:relative; z-index:5}
+  /* sections */
+  section{scroll-margin-top:20px}
+  .band{padding:74px 0}
+  .band.tint{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--gold)}
+  h2.sec{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,40px);line-height:1.16;letter-spacing:-.015em;margin:0 0 22px;max-width:24ch;color:var(--navy)}
+  .lede{font-size:clamp(17px,1.8vw,20px);color:var(--ink);max-width:64ch;margin:0 0 20px}
+  .body p{max-width:70ch;color:var(--ink-soft);margin:0 0 16px}
+  .body p:last-child{margin-bottom:0}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .figure{margin:0}
+  .figure .frame{border:1px solid var(--line);background:#fff;padding:10px;box-shadow:0 18px 40px -26px rgba(13,36,64,.35)}
+  .figure .frame svg{display:block;width:100%;height:auto}
+  .figure figcaption{font-size:12.5px;color:var(--muted);margin-top:11px;letter-spacing:.02em}
+  .checks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink-soft);max-width:56ch}
+  .checks svg{width:19px;height:19px;flex:none;margin-top:2px;fill:none;stroke:var(--gold);stroke-width:2.4}
 
-  /* section base */
-  .stage{min-height:100vh; padding:96px 56px; display:flex; flex-direction:column; justify-content:center; position:relative}
-  .stage-inner{max-width:1120px; width:100%; margin:0 auto}
-  .tag{font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--phosphor); display:inline-flex; align-items:center; gap:10px; margin-bottom:22px}
-  .tag::before{content:""; width:26px; height:1px; background:var(--phosphor); box-shadow:0 0 6px var(--phosphor)}
+  /* notice */
+  .notice{border:1px solid var(--line);border-left:5px solid var(--gold);background:#fff;padding:34px 34px 30px;box-shadow:0 20px 44px -32px rgba(13,36,64,.4)}
+  .notice .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .pill{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:var(--gold-soft);color:#6b4a08;padding:5px 10px;border-radius:999px}
+  .pill.date{background:var(--tint);color:var(--muted)}
+  .notice h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.5vw,27px);line-height:1.25;margin:0 0 16px;color:var(--navy)}
+  .notice p{color:var(--ink-soft);margin:0 0 14px;max-width:74ch}
+  .notice p:last-child{margin-bottom:0}
 
-  /* HERO */
-  .hero{min-height:100vh; padding:0 56px; display:grid; place-items:center; text-align:center}
-  .hero-inner{position:relative; z-index:2; max-width:1000px}
-  .hero-title{
-    font-family:var(--serif); font-weight:400;
-    font-size:clamp(44px,9vw,128px); line-height:.94; letter-spacing:-.03em;
-    color:var(--ink);
-    mix-blend-mode:screen;
-  }
-  .hero-title .glitch{position:relative; display:inline-block}
-  .hero-title .glitch::before,
-  .hero-title .glitch::after{
-    content:attr(data-text); position:absolute; inset:0; pointer-events:none;
-    clip-path:inset(0 0 0 0);
-  }
-  .hero-title .glitch::before{color:var(--magenta); transform:translate(-2px,-1px); animation:g1 5s infinite steps(1); opacity:.6}
-  .hero-title .glitch::after{color:var(--electric); transform:translate(2px,1px); animation:g2 5s infinite steps(1); opacity:.6}
-  @keyframes g1{0%,92%,100%{clip-path:inset(100% 0 0 0)}93%{clip-path:inset(0 0 60% 0)}95%{clip-path:inset(40% 0 20% 0)}}
-  @keyframes g2{0%,94%,100%{clip-path:inset(0 0 100% 0)}95%{clip-path:inset(20% 0 40% 0)}97%{clip-path:inset(60% 0 0 0)}}
-  .hero-sub{
-    font-family:var(--serif); font-style:italic; font-weight:400;
-    font-size:clamp(15px,1.8vw,22px); color:var(--ink-dim); margin-top:28px; letter-spacing:.01em;
-  }
-  .hero-meta{
-    display:flex; justify-content:center; gap:34px; margin-top:44px; flex-wrap:wrap;
-    font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint);
-  }
-  .hero-meta b{color:var(--phosphor); font-weight:500}
-  .hero-cta{
-    margin-top:56px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
-  }
-  .btn-line{
-    background:transparent; border:1px solid var(--line); color:var(--ink);
-    padding:14px 26px; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
-    position:relative; overflow:hidden; transition:color .3s, border-color .3s;
-  }
-  .btn-line::before{content:""; position:absolute; inset:0; background:var(--phosphor); transform:translateY(101%); transition:transform .35s cubic-bezier(.16,1,.3,1)}
-  .btn-line span{position:relative; z-index:1}
-  .btn-line:hover{color:#05070c; border-color:var(--phosphor)}
-  .btn-line:hover::before{transform:translateY(0)}
-  .btn-line.amber{border-color:var(--amber); color:var(--amber)}
-  .btn-line.amber::before{background:var(--amber)}
-  .btn-line.amber:hover{color:#05070c}
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:42px}
+  .card{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 26px 46px -30px rgba(13,36,64,.55);border-color:#c3cedd;color:inherit}
+  .card .thumb{display:block;background:var(--tint);border-bottom:1px solid var(--line)}
+  .card .thumb svg{display:block;width:100%;height:auto}
+  .card .text{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 10px;color:var(--navy)}
+  .card p{margin:0 0 20px;font-size:15px;color:var(--ink-soft);flex:1}
+  .more{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--navy);display:inline-flex;align-items:center;gap:9px}
+  .more svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .18s}
+  .card:hover .more svg{transform:translateX(4px)}
 
-  /* scroll hint */
-  .scroll-hint{
-    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
-    font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-faint);
-    display:flex; flex-direction:column; align-items:center; gap:12px;
-  }
-  .scroll-hint .bar{width:1px; height:38px; background:linear-gradient(var(--phosphor),transparent); animation:barDrop 2s ease-in-out infinite}
-  @keyframes barDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-  /* section headers */
-  .sec-title{
-    font-family:var(--serif); font-weight:400; font-size:clamp(30px,5vw,64px);
-    letter-spacing:-.02em; line-height:1.02; color:var(--ink); margin-bottom:24px;
-  }
-  .sec-title em{font-style:italic; color:var(--phosphor)}
-  .sec-body{max-width:62ch; color:var(--ink-dim); font-size:13.5px; line-height:1.85}
-  .sec-body + .sec-body{margin-top:14px}
-
-  /* OBSERVATORY / radar */
-  .observatory{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center}
-  .radar-wrap{position:relative; aspect-ratio:1; max-width:520px; margin:0 auto; width:100%}
-  #radar{width:100%; height:100%; display:block}
-  .radar-label{
-    position:absolute; inset:0; display:grid; place-items:center; text-align:center; pointer-events:none;
-  }
-  .radar-label .big{font-family:var(--serif); font-size:clamp(34px,4vw,52px); font-weight:400; letter-spacing:-.02em; color:var(--ink)}
-  .radar-label .small{font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--phosphor); margin-top:6px}
-
-  /* terminal */
-  .terminal{
-    border:1px solid var(--line); background:rgba(5,7,12,.75);
-    backdrop-filter:blur(8px);
-    font-size:12px; line-height:1.7;
-  }
-  .terminal-bar{
-    display:flex; align-items:center; gap:8px; padding:10px 14px;
-    border-bottom:1px solid var(--line); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-dim);
-  }
-  .terminal-bar .dot{width:8px; height:8px; border-radius:50%; background:var(--ink-faint)}
-  .terminal-bar .dot.r{background:var(--magenta)}
-  .terminal-bar .dot.y{background:var(--amber)}
-  .terminal-bar .dot.g{background:var(--phosphor)}
-  .terminal-body{padding:16px 18px; min-height:220px; max-height:320px; overflow-y:auto; white-space:pre-wrap; word-break:break-word; color:var(--ink-dim)}
-  .terminal-body .prompt{color:var(--phosphor)}
-  .terminal-body .out{color:var(--ink)}
-  .terminal-body .warn{color:var(--amber)}
-  .terminal-body .err{color:var(--magenta)}
-  .terminal-input-row{display:flex; align-items:center; gap:8px; padding:12px 18px; border-top:1px solid var(--line)}
-  .terminal-input-row .prompt{color:var(--phosphor); font-size:12px}
-  #termInput{
-    flex:1; background:transparent; border:0; outline:0; color:var(--ink);
-    font-family:inherit; font-size:12px; caret-color:var(--phosphor);
-  }
-  #termInput::placeholder{color:var(--ink-faint)}
-
-  /* constellations */
-  .constellation{position:relative; height:560px; margin-top:40px; border:1px solid var(--line); overflow:hidden; background:radial-gradient(ellipse at center,rgba(92,157,255,.04),transparent 70%)}
-  #constellationCanvas{position:absolute; inset:0; width:100%; height:100%}
-  .constellation-hint{position:absolute; bottom:14px; left:16px; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint)}
-
-  /* marquee */
-  .marquee{overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0; margin:40px 0}
-  .marquee-track{display:inline-flex; gap:48px; white-space:nowrap; animation:scroll 26s linear infinite; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-dim)}
-  .marquee-track span{color:var(--phosphor)}
-  .marquee-track em{font-style:normal; color:var(--amber)}
-  @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-  /* data sculpture — vertical bars */
-  .sculpture{display:grid; grid-template-columns:repeat(12,1fr); gap:8px; align-items:end; height:340px; margin-top:48px; padding:0 4px}
-  .sculpture .col{position:relative; background:linear-gradient(0deg,var(--phosphor),transparent); transform-origin:bottom; transition:transform 1.2s cubic-bezier(.16,1,.3,1), background .4s; cursor:crosshair}
-  .sculpture .col:hover{background:linear-gradient(0deg,var(--amber),transparent)}
-  .sculpture .col::after{content:attr(data-val); position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:9px; letter-spacing:.1em; color:var(--ink-dim); opacity:0; transition:opacity .3s; white-space:nowrap}
-  .sculpture .col:hover::after{opacity:1}
-
-  /* numbers */
-  .numbers{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); margin-top:48px; border:1px solid var(--line)}
-  .num-cell{background:var(--bg); padding:34px 26px; transition:background .4s}
-  .num-cell:hover{background:var(--bg2)}
-  .num-cell .v{font-family:var(--serif); font-weight:400; font-size:clamp(32px,4vw,52px); color:var(--phosphor); letter-spacing:-.02em; line-height:1}
-  .num-cell .l{font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-dim); margin-top:14px}
-
-  /* manifesto */
-  .manifesto{font-family:var(--serif); font-weight:400; font-size:clamp(20px,2.6vw,34px); line-height:1.4; color:var(--ink); max-width:26ch; letter-spacing:-.01em}
-  .manifesto em{font-style:italic; color:var(--phosphor)}
-  .manifesto .dim{color:var(--ink-dim)}
-
-  /* final / easter egg */
-  .final{text-align:center; padding:120px 40px}
-  .final h2{font-family:var(--serif); font-weight:400; font-size:clamp(36px,7vw,92px); letter-spacing:-.03em; line-height:1; color:var(--ink)}
-  .final h2 em{font-style:italic; color:var(--amber)}
-  .final p{max-width:52ch; margin:28px auto 0; color:var(--ink-dim); font-size:13.5px; line-height:1.85}
-  .secret{
-    display:inline-block; margin-top:40px; font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-faint);
-    border-bottom:1px dashed var(--ink-faint); padding-bottom:3px; cursor:crosshair;
-  }
-  .secret:hover{color:var(--amber); border-color:var(--amber)}
-
-  /* about/contact inline */
-  .split{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start}
-  .contact-list{list-style:none; display:grid; gap:16px; font-size:12px}
-  .contact-list li{display:flex; gap:14px; align-items:baseline}
-  .contact-list .k{font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); min-width:90px}
-  .contact-list .v{color:var(--ink-dim)}
+  /* contact */
+  .contact{background:var(--navy);color:#fff}
+  .contact .split{gap:64px;align-items:start}
+  .contact h2.sec{color:#fff}
+  .contact .kicker{color:var(--gold-soft)}
+  .contact p{color:#cbd6e3;max-width:46ch}
+  .contact a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+  .contact a:hover{color:var(--gold-soft);border-bottom-color:var(--gold-soft)}
+  .detail{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+  .detail li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:#dbe4ee}
+  .detail svg{width:19px;height:19px;flex:none;margin-top:3px;fill:none;stroke:var(--gold);stroke-width:1.8}
 
   /* footer */
-  footer{position:relative; z-index:5; padding:40px 56px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint)}
+  .footer{background:#091a2e;color:#93a3b8;font-size:13.5px}
+  .footer .wrap{padding-top:34px;padding-bottom:max(34px,calc(34px + env(safe-area-inset-bottom)));display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
+  .footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+  .footer a{color:#b9c6d6}
+  .footer a:hover{color:var(--gold)}
 
-  /* reveal */
-  .reveal{opacity:0; transform:translateY(30px); transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1)}
-  .reveal.in{opacity:1; transform:none}
+  /* view switching */
+  .view[hidden]{display:none}
+  .view.is-on{display:block}
+  .home-view[hidden]{display:none}
 
-  /* glitch-in easter egg mode */
-  body.unhinged{filter:hue-rotate(160deg) saturate(1.4)}
-  body.unhinged .hud b{color:var(--magenta)}
+  /* sub-page */
+  .crumb{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:22px 0 0}
+  .crumb a{color:var(--gold);cursor:pointer}
+  .crumb a:hover{text-decoration:underline}
+  .crumb span[aria-hidden]{margin:0 8px;color:var(--gold)}
+  .sub-head{background:var(--tint);border-bottom:1px solid var(--line);padding:14px 0}
+  .sub-head .crumb{margin:0;padding:0;font-size:12.5px;color:var(--muted)}
+  .sub-head .crumb a{color:var(--navy)}
+  .sub-head .crumb a:hover{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold)}
+  .pg-hero{padding:18px 0 38px;border-bottom:1px solid var(--line)}
+  .pg-hero h1{font-family:var(--serif);font-size:clamp(30px,4.4vw,50px);line-height:1.1;letter-spacing:-.02em;max-width:20ch;margin:0 0 14px;color:var(--ink)}
+  .pg-hero .lede{font-size:17px;color:var(--muted);max-width:62ch}
+  .pg-hero .art{display:block;width:100%;height:190px;margin-top:26px}
+  .prose p{max-width:70ch;color:#41505f;margin:0 0 14px}
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:start}
+  .panel{background:var(--tint);border:1px solid var(--line);padding:24px 26px}
+  .panel h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:var(--navy)}
+  .panel ul{margin:0;padding-left:18px;color:#41505f;font-size:14.5px}
+  table.terms{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 4px}
+  table.terms th,table.terms td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.terms th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);width:42%}
+  details.faq{border-bottom:1px solid var(--line);padding:14px 0}
+  details.faq summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"+";display:inline-block;width:20px;color:var(--gold);font-weight:700}
+  details.faq[open] summary::before{content:"\2212"}
+  details.faq p{margin:10px 0 0 20px;color:#41505f;font-size:14.5px}
+  .steps3{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:18px}
+  .steps3 li{counter-increment:s;position:relative;padding-left:52px;color:#41505f}
+  .steps3 li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+  .steps3 b{color:var(--ink);display:block;margin-bottom:4px}
+  .office{border:1px solid var(--line);background:#fff;padding:22px 24px}
+  .office h3{font-family:var(--serif);font-size:22px;margin:0 0 8px;color:var(--ink)}
+  .office p{color:#41505f;font-size:14.5px;margin:0 0 10px}
+  .office a{font-weight:600}
+  .ogrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 
-  /* mobile */
-  @media(max-width:900px){
-    .observatory{grid-template-columns:1fr; gap:40px}
-    .split{grid-template-columns:1fr; gap:40px}
-    .numbers{grid-template-columns:1fr}
-    .stage{padding:80px 24px}
-    .hero{padding:0 24px}
-    .sculpture{height:220px}
-    .hud{font-size:9px}
-    footer{padding:30px 24px}
-    .marquee-track{animation-duration:40s}
+  /* modal */
+  body.modal-open{overflow:hidden}
+  .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:32px 16px;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+  .modal.is-open{opacity:1;visibility:visible}
+  .modal-veil{position:absolute;inset:0;background:rgba(9,18,32,.62);backdrop-filter:blur(2px)}
+  .modal-dialog{position:relative;width:100%;background:#fff;max-width:820px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(9,18,32,.35);max-height:calc(100vh - 64px);display:flex;flex-direction:column;transform:translateY(10px);transition:transform .22s ease}
+  @supports (height:100dvh){.modal-dialog{max-height:92dvh}}
+  .modal.is-open .modal-dialog{transform:none}
+  .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:24px 30px 0}
+  .modal-head p.kicker{margin:0 0 6px}
+  .modal-head h2{font-family:var(--serif);font-size:clamp(23px,3vw,31px);margin:0;color:var(--ink)}
+  .modal-body{overflow:auto;padding:6px 30px 30px}
+  .modal-x{border:1px solid var(--line);background:#fff;color:var(--ink);width:38px;height:38px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+  .modal-x:hover{background:var(--tint)}
+
+  /* application form */
+  .apply{background:var(--navy);color:#fff;padding:74px 0}
+  .apply .wrap{max-width:900px}
+  .apply .kicker{color:var(--gold)}
+  .apply h2.sec{color:#fff;max-width:none;margin-bottom:12px}
+  .apply .lede{color:#c3cfdd;margin-bottom:28px}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .step-tab{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#a9b8ca;border:1px solid #2a4463;background:transparent;cursor:pointer}
+  .step-tab b{width:20px;height:20px;display:grid;place-items:center;background:#2a4463;color:#cfe0f2;font-size:12px}
+  .step-tab.is-on{color:var(--navy);background:var(--gold);border-color:var(--gold)}
+  .step-tab.is-on b{background:var(--navy);color:var(--gold)}
+  .step-tab.is-done{color:#fff;border-color:#3d5b7e}
+  .step-tab.is-done b{background:#3d5b7e;color:#fff}
+  .form-card{background:#fff;color:var(--ink);padding:30px;border-top:3px solid var(--gold)}
+  .form-note{background:#fdeaea;border-left:3px solid #b22f2f;color:#7d1f1f;padding:11px 14px;font-size:14.5px;margin-bottom:20px}
+  .page{display:none}
+  .page.is-on{display:block}
+  .page-h{font-family:var(--serif);font-weight:400;font-size:23px;color:var(--navy);margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .grid .span2{grid-column:span 2}
+  .fld label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px}
+  .req{color:#b22f2f}
+  .fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:11px 13px;border:1px solid #cbd5e2;border-radius:var(--radius);background:#fbfcfe}
+  .fld textarea{resize:vertical}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px #dbe6f3}
+  .fld .bad{border-color:#b22f2f;background:#fdf2f2}
+  .fld .err{display:block;font-size:13px;color:#b22f2f;margin-top:5px}
+  .consent{display:grid;gap:10px}
+  .chk{display:flex!important;gap:11px;align-items:flex-start!important;font-size:15px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink-soft)!important;margin:0!important;cursor:pointer}
+  .chk input{width:19px!important;height:19px!important;margin:1px 0 0!important;flex:none;accent-color:var(--navy)}
+  .hp{display:none}
+  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn-nav{border:0;font:inherit;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:13px 24px;cursor:pointer;border-radius:var(--radius);color:#fff}
+  .btn-nav.btn-solid{background:var(--navy)}
+  .btn-nav.btn-solid:hover{background:var(--gold);color:#20160a}
+  .btn-nav.btn-plain{background:#eef2f7;color:var(--ink-soft)}
+  .btn-nav.btn-plain:hover{background:#e0e7f0;color:var(--navy)}
+  .btn-nav[disabled]{opacity:.6;cursor:progress}
+  .actions .hint{font-size:13px;color:var(--muted)}
+  .done{text-align:center;padding:16px 0 6px}
+  .done svg{width:54px;height:54px;margin-bottom:14px}
+  .done p{max-width:52ch;margin:0 auto 22px;color:var(--ink-soft)}
+  .done b{color:var(--navy)}
+  #pageDone{display:none}
+  #pageDone.is-on{display:block}
+
+  /* responsive */
+  @media (max-width:900px){
+    .split{grid-template-columns:1fr;gap:34px}
+    .cards{grid-template-columns:1fr;gap:20px}
+    .strip .wrap{grid-template-columns:repeat(2,1fr)}
+    .masthead .wrap{padding-top:16px;padding-bottom:0;align-items:flex-start}
+    .nav{width:100%;border-top:1px solid var(--line);margin-top:16px;padding:6px 0}
+    .nav a{padding:10px 12px;font-size:12px}
+    .nav a.cta{margin-left:0}
+    .hero .wrap{padding-top:56px;padding-bottom:56px}
+    .band{padding:52px 0}
+    .two{grid-template-columns:1fr}
+    .ogrid{grid-template-columns:1fr}
   }
-  @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important; transition:none!important}
-    .reveal{opacity:1; transform:none}
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .grid .span2{grid-column:span 1}
+    .form-card{padding:22px 18px}
+    .apply{padding:52px 0}
+  }
+  @media (max-width:420px){
+    .topbar .wrap{justify-content:flex-start}
+    .notice{padding:24px 20px}
+    .strip .cell{padding:20px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+    .card:hover{transform:none}
   }
 </style>
 </head>
 <body>
 
-<canvas id="bgCanvas" aria-hidden="true"></canvas>
-<canvas id="latticeCanvas" aria-hidden="true"></canvas>
-
-<span class="bracket tl"></span><span class="bracket tr"></span>
-<span class="bracket bl"></span><span class="bracket br"></span>
-
-<div class="hud hud-tl">
-  <span class="pulse"></span><b>KREDIFY//LATTICE</b><br>
-  <span id="clock">00:00:00</span> · <span class="amber">LIVE</span>
-</div>
-<div class="hud hud-tr">
-  NODE <b>TR-34</b><br>
-  LAT 41.0082 · LON 28.9784
-</div>
-<div class="hud hud-bl">
-  CAPITAL FLOW <b id="flowRate">₺0</b>/s<br>
-  RISK INDEX <span class="amber" id="riskIdx">0.00</span>
-</div>
-<div class="hud hud-br">
-  <b>⌘K</b> COMMAND · <b>ESC</b> RESET<br>
-  V2.7 · NO TEMPLATE
+<div class="topbar">
+  <div class="wrap">
+    <span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon–Fri, 9:00–18:00</span>
+    <span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:applications@kredify.com">applications@kredify.com</a></span>
+    <span class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Istanbul · Ankara · Underwriting desks</span>
+  </div>
 </div>
 
-<main>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#" data-goto="home" aria-label="Kredify — home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="45" height="45" fill="#0d2440"/>
+        <path d="M16 12v24M16 24h6M22 24l9-12M22 24l9 12" stroke="#c8952f" stroke-width="3.2" fill="none"/>
+        <path d="M31 12h6M31 36h6" stroke="#ffffff" stroke-width="2" fill="none" opacity=".55"/>
+      </svg>
+      <span class="word">Kredify<small>Specialty Finance</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#" data-goto="home">Home</a>
+      <a href="#" data-goto="about">About Us</a>
+      <a href="#" data-goto="programs">Loan Programs</a>
+      <a href="#" data-goto="factoring">Factoring</a>
+      <a href="#" data-goto="real-estate">Real Estate</a>
+      <a href="#" data-goto="deals">Our Deals</a>
+      <a href="#" data-goto="contact">Contact</a>
+      <a href="#" data-goto="apply-modal" class="cta">Apply Now</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-inner">
-      <h1 class="hero-title">
-        <span class="glitch" data-text="KREDIFY">KREDIFY</span><br>
-        <span class="glitch" data-text="//LATTICE">//LATTICE</span>
-      </h1>
-      <p class="hero-sub">An observatory for capital — not a website, a <em>weather system</em>.</p>
-      <div class="hero-meta">
-        <span><b>27</b> YEARS</span>
-        <span><b>$500M+</b> ORIGINATED</span>
-        <span><b>72h</b> TERM SHEET</span>
-        <span><b>$1M–$800M</b> CLIENT SALES</span>
-      </div>
-      <div class="hero-cta">
-        <button class="btn-line" onclick="document.getElementById('observatory').scrollIntoView({behavior:'smooth'})"><span>Enter the observatory</span></button>
-        <button class="btn-line amber" onclick="unhinge()"><span>Do not press</span></button>
+<!-- ================= HOME VIEW ================= -->
+<div class="home-view" data-view="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hsky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2440"/><stop offset=".62" stop-color="#12365f"/><stop offset="1" stop-color="#1b4b7c"/></linearGradient>
+        <linearGradient id="hglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8952f" stop-opacity=".30"/><stop offset="1" stop-color="#c8952f" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="1440" height="520" fill="url(#hsky)"/>
+      <circle cx="1150" cy="150" r="210" fill="url(#hglow)"/>
+      <g fill="none" stroke="#ffffff" stroke-opacity=".10"><circle cx="1150" cy="150" r="130"/><circle cx="1150" cy="150" r="190"/><circle cx="1150" cy="150" r="250"/></g>
+      <g fill="#0b1f38" opacity=".9"><rect x="905" y="300" width="70" height="220"/><rect x="985" y="250" width="58" height="270"/><rect x="1053" y="330" width="88" height="190"/><rect x="1151" y="215" width="64" height="305"/><rect x="1225" y="290" width="96" height="230"/><rect x="1331" y="345" width="70" height="175"/></g>
+      <g fill="#070f1c" opacity=".85"><rect x="0" y="430" width="1440" height="90"/></g>
+      <path d="M0 430 L200 430 L200 380 L380 380 L380 440 L560 440 L560 400 L740 400 L740 455 L900 455" fill="none" stroke="#c8952f" stroke-opacity=".45" stroke-width="2"/>
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow">Specialty finance since 1997</p>
+      <h1 id="hero-title">Major financing for businesses, owners and real estate investors.</h1>
+      <p>Kredify buys invoices and funds property from the first deal to the fifth hundredth — fast decisions, transparent terms, no bank queue.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#" data-goto="apply-modal">Start your application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#" data-goto="programs">See the programmes</a>
       </div>
     </div>
-    <div class="scroll-hint"><span>Scroll</span><span class="bar"></span></div>
   </section>
 
-  <!-- OBSERVATORY -->
-  <section class="stage" id="observatory">
-    <div class="stage-inner observatory reveal">
-      <div>
-        <p class="tag">01 — The radar</p>
-        <h2 class="sec-title">Risk is a <em>weather</em>, not a formula.</h2>
-        <p class="sec-body">Every application is a point in a field. Debtor concentration pulls pressure. Term length curves the isobars. Security offered is the terrain. We read the file the way a meteorologist reads a map — patterns, not scores.</p>
-        <p class="sec-body">The radar refreshes as you move. This is not data. It is <em>how we think</em>.</p>
+  <div class="strip">
+    <div class="wrap">
+      <div class="cell"><b>₺30M–₺26B</b><span>Client sales range</span></div>
+      <div class="cell"><b>1997</b><span>Founded</span></div>
+      <div class="cell"><b>72h</b><span>Target term sheet</span></div>
+      <div class="cell"><b>Invoice &amp; property</b><span>Collateral focus</span></div>
+    </div>
+  </div>
+
+  <section class="band" id="about-home">
+    <div class="wrap split">
+      <div class="body">
+        <p class="kicker">Who we are</p>
+        <h2 class="sec">A specialty finance company built for early stage and mid-sized firms.</h2>
+        <p class="lede">Kredify is a leading regional specialty finance company. We specialise in factoring for firms on the move — simply put, we purchase invoices from a broad range of businesses with annual sales from $1&nbsp;million to $800&nbsp;million.</p>
+        <p>Where a bank sees a form to complete, we see a ledger to read. Our underwriting is done by people who have traded, built and sold companies, so the decision rests on orders, receivables and real assets rather than a rigid scorecard.</p>
+        <p>Every facility is written for the business in front of us, and it is documented in plain language before anyone signs.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Working capital released against the invoices you have already issued.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Decisions taken by the lending team, not by a call centre.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Facilities from a single invoice to a full syndicated ledger.</li>
+        </ul>
       </div>
-      <div class="radar-wrap">
-        <canvas id="radar"></canvas>
-        <div class="radar-label">
-          <div>
-            <div class="big" id="radarTemp">18.4°</div>
-            <div class="small">STORM INDEX</div>
+      <figure class="figure">
+        <div class="frame">
+          <svg viewBox="0 0 520 400" role="img" aria-label="Illustration of an invoice ledger being approved with a stamp">
+            <rect width="520" height="400" fill="#f4f7fb"/>
+            <rect x="86" y="54" width="290" height="300" fill="#fff" stroke="#dfe5ee"/>
+            <rect x="86" y="54" width="290" height="34" fill="#0d2440"/>
+            <rect x="104" y="66" width="90" height="10" fill="#c8952f" opacity=".8"/>
+            <g fill="#c3cedd"><rect x="108" y="112" width="180" height="9" rx="4"/><rect x="108" y="136" width="240" height="9" rx="4"/><rect x="108" y="160" width="150" height="9" rx="4"/><rect x="108" y="184" width="205" height="9" rx="4"/></g>
+            <g fill="#dfe5ee"><rect x="108" y="222" width="118" height="9" rx="4"/><rect x="108" y="246" width="196" height="9" rx="4"/><rect x="108" y="270" width="142" height="9" rx="4"/><rect x="108" y="294" width="176" height="9" rx="4"/></g>
+            <g transform="rotate(-13 400 262)"><rect x="322" y="222" width="150" height="72" fill="none" stroke="#c8952f" stroke-width="3"/><text x="397" y="254" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#c8952f">FUNDED</text><rect x="344" y="266" width="106" height="3" fill="#c8952f" opacity=".55"/></g>
+            <circle cx="452" cy="96" r="46" fill="#0d2440"/>
+            <path d="M452 74v44M452 96h10M462 96l14-22M462 96l14 22" stroke="#c8952f" stroke-width="3.4" fill="none"/>
+          </svg>
+        </div>
+        <figcaption>Invoices bought, cash released — most facilities funded inside a week.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint" id="programs-home">
+    <div class="wrap">
+      <p class="kicker">What we fund</p>
+      <h2 class="sec">Three programmes, one standard of underwriting.</h2>
+      <div class="cards">
+        <a class="card" href="#" data-goto="factoring">
+          <span class="thumb"><svg viewBox="0 0 400 240" role="img" aria-label="Invoice factoring illustration">
+            <rect width="400" height="240" fill="#e9eef6"/>
+            <rect x="120" y="42" width="160" height="164" fill="#fff" stroke="#c3cedd"/>
+            <rect x="120" y="42" width="160" height="26" fill="#0d2440"/>
+            <g fill="#dfe5ee"><rect x="140" y="86" width="88" height="8" rx="4"/><rect x="140" y="106" width="120" height="8" rx="4"/><rect x="140" y="126" width="72" height="8" rx="4"/><rect x="140" y="146" width="104" height="8" rx="4"/></g>
+            <circle cx="272" cy="176" r="26" fill="#c8952f"/>
+            <path d="M266 176h12M272 170v12" stroke="#fff" stroke-width="3"/>
+            <path d="M60 200h44M82 178v44" stroke="#0d2440" stroke-width="2" opacity=".25"/>
+          </svg></span>
+          <div class="text">
+            <h3>Invoice Factoring</h3>
+            <p>Turn issued invoices into working capital in days, so payroll and suppliers stay on schedule while buyers pay on their own terms.</p>
+            <span class="more">See terms <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card" href="#" data-goto="real-estate">
+          <span class="thumb"><svg viewBox="0 0 400 240" role="img" aria-label="Real estate finance illustration">
+            <rect width="400" height="240" fill="#eef1f6"/>
+            <g fill="#0d2440"><rect x="86" y="96" width="62" height="110"/><rect x="160" y="58" width="76" height="148"/><rect x="248" y="118" width="66" height="88"/></g>
+            <g fill="#c8952f" opacity=".8"><rect x="98" y="110" width="14" height="14"/><rect x="124" y="110" width="14" height="14"/><rect x="98" y="140" width="14" height="14"/><rect x="124" y="140" width="14" height="14"/><rect x="174" y="74" width="14" height="14"/><rect x="200" y="74" width="14" height="14"/><rect x="174" y="104" width="14" height="14"/><rect x="200" y="104" width="14" height="14"/><rect x="260" y="132" width="14" height="14"/><rect x="286" y="132" width="14" height="14"/></g>
+            <rect x="60" y="206" width="280" height="3" fill="#c3cedd"/>
+            <circle cx="336" cy="66" r="22" fill="none" stroke="#c8952f" stroke-width="2" opacity=".6"/>
+          </svg></span>
+          <div class="text">
+            <h3>Real Estate Finance</h3>
+            <p>Acquisition, bridge and repositioning debt for small and middle-market property, written against the sponsor's plan and the asset.</p>
+            <span class="more">See terms <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card" href="#" data-goto="programs">
+          <span class="thumb"><svg viewBox="0 0 400 240" role="img" aria-label="Bridge finance illustration">
+            <rect width="400" height="240" fill="#e9eef6"/>
+            <path d="M40 186h320" stroke="#c3cedd" stroke-width="4"/>
+            <path d="M60 186c40-88 240-88 280 0" fill="none" stroke="#0d2440" stroke-width="12"/>
+            <path d="M84 186v-30M120 186v-58M160 186v-74M200 186v-79M240 186v-74M280 186v-58M316 186v-30" stroke="#0d2440" stroke-width="4"/>
+            <path d="M60 186h280" stroke="#c8952f" stroke-width="4"/>
+            <g fill="#c8952f"><circle cx="200" cy="107" r="5"/><circle cx="160" cy="112" r="5"/><circle cx="240" cy="112" r="5"/></g>
+          </svg></span>
+          <div class="text">
+            <h3>Bridge &amp; Growth Capital</h3>
+            <p>Short-term money between events — a contract award, an acquisition, a lease-up — repaid by the milestone it is sized against.</p>
+            <span class="more">See terms <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="notice">
+    <div class="wrap split">
+      <div class="notice">
+        <div class="meta"><span class="pill">Announcement</span><span class="pill date">Programme launch</span></div>
+        <h3>Kredify launches a real estate finance programme with a premier multi-billion dollar insurance partner.</h3>
+        <p>Kredify is opening a new real estate finance programme alongside a premier multi-billion dollar insurance company, on top of its existing proprietary capital and fund investment platform. The partner has allocated significant funds to the strategy.</p>
+        <p>The programme stays with what we know: small and middle-market transactions, with quality sponsors holding strong business plans.</p>
+        <p>New capital rules have left banks in the middle of a long retreat. This programme is built for the opposite — flexibility, speed of execution and a response shaped to each borrower.</p>
+      </div>
+      <figure class="figure">
+        <div class="frame">
+          <svg viewBox="0 0 520 400" role="img" aria-label="Illustration of an announcement sheet being signed and stamped">
+            <rect width="520" height="400" fill="#f4f7fb"/>
+            <rect x="70" y="40" width="300" height="330" fill="#fff" stroke="#dfe5ee"/>
+            <rect x="70" y="40" width="300" height="44" fill="#0d2440"/>
+            <rect x="92" y="56" width="120" height="12" fill="#c8952f" opacity=".85"/>
+            <g fill="#c3cedd"><rect x="94" y="112" width="230" height="9" rx="4"/><rect x="94" y="136" width="196" height="9" rx="4"/></g>
+            <g fill="#dfe5ee"><rect x="94" y="174" width="252" height="9" rx="4"/><rect x="94" y="198" width="214" height="9" rx="4"/><rect x="94" y="222" width="240" height="9" rx="4"/><rect x="94" y="246" width="168" height="9" rx="4"/></g>
+            <path d="M94 292h150" stroke="#c3cedd" stroke-width="2"/>
+            <path d="M96 292c10-14 18 10 28-4s18 12 28-2 16 10 26-4 16 8 26-4" fill="none" stroke="#0d2440" stroke-width="2.4"/>
+            <g transform="rotate(-10 380 300)"><circle cx="380" cy="300" r="52" fill="none" stroke="#c8952f" stroke-width="3"/><text x="380" y="296" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#c8952f">APPROVED</text><text x="380" y="316" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" letter-spacing="1" fill="#c8952f" opacity=".8">PARTNER FUND</text></g>
+          </svg>
+        </div>
+        <figcaption>Sponsor-friendly terms, sized to the plan rather than the queue.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint" id="deals-home">
+    <div class="wrap">
+      <p class="kicker">Our deals</p>
+      <h2 class="sec">Previous transactions, and whether we can help with yours.</h2>
+      <div class="cards">
+        <a class="card" href="#" data-goto="deals">
+          <span class="thumb"><svg viewBox="0 0 400 240" role="img" aria-label="Warehouse and distribution deal illustration">
+            <rect width="400" height="240" fill="#eef1f6"/>
+            <path d="M70 190V96l90-46 90 46v94z" fill="#0d2440"/>
+            <rect x="96" y="120" width="36" height="70" fill="#c8952f" opacity=".85"/>
+            <rect x="148" y="120" width="60" height="34" fill="#fff" opacity=".92"/>
+            <rect x="148" y="162" width="60" height="28" fill="#dfe5ee"/>
+            <rect x="228" y="150" width="70" height="6" fill="#c3cedd"/>
+            <rect x="228" y="170" width="54" height="6" fill="#c3cedd"/>
+            <path d="M290 196h40" stroke="#c8952f" stroke-width="3"/>
+          </svg></span>
+          <div class="text">
+            <h3>Distribution &amp; Logistics</h3>
+            <p>A ₺18M invoice facility for a regional distributor — receivables released working capital without touching its overdraft.</p>
+            <span class="more">Case summary <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card" href="#" data-goto="deals">
+          <span class="thumb"><svg viewBox="0 0 400 240" role="img" aria-label="Mixed-use property deal illustration">
+            <rect width="400" height="240" fill="#e9eef6"/>
+            <rect x="104" y="86" width="88" height="120" fill="#0d2440"/>
+            <rect x="200" y="56" width="96" height="150" fill="#12365f"/>
+            <g fill="#c8952f" opacity=".8"><rect x="118" y="100" width="16" height="16"/><rect x="146" y="100" width="16" height="16"/><rect x="118" y="130" width="16" height="16"/><rect x="146" y="130" width="16" height="16"/><rect x="216" y="74" width="16" height="16"/><rect x="246" y="74" width="16" height="16"/><rect x="216" y="104" width="16" height="16"/><rect x="246" y="104" width="16" height="16"/></g>
+            <rect x="88" y="206" width="224" height="3" fill="#c3cedd"/>
+            <circle cx="330" cy="74" r="20" fill="none" stroke="#c8952f" stroke-width="2" opacity=".6"/>
+          </svg></span>
+          <div class="text">
+            <h3>Mixed-Use Acquisition</h3>
+            <p>A ₺64M bridge to close a mixed-use building, repaid by refinance at stabilised occupancy in eighteen months.</p>
+            <span class="more">Case summary <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card" href="#" data-goto="deals">
+          <span class="thumb"><svg viewBox="0 0 400 240" role="img" aria-label="Manufacturing deal illustration">
+            <rect width="400" height="240" fill="#eef1f6"/>
+            <rect x="96" y="130" width="210" height="70" fill="#0d2440"/>
+            <path d="M106 130V84h34v14h34V84h34v14h34V84h34v46z" fill="#12365f"/>
+            <g fill="#c8952f" opacity=".85"><rect x="116" y="150" width="22" height="22"/><rect x="152" y="150" width="22" height="22"/><rect x="188" y="150" width="22" height="22"/><rect x="224" y="150" width="22" height="22"/><rect x="260" y="150" width="22" height="22"/></g>
+            <circle cx="330" cy="104" r="16" fill="none" stroke="#c8952f" stroke-width="3"/>
+            <path d="M330 88v-14M322 96l-10-8M338 96l10-8" stroke="#c8952f" stroke-width="2" opacity=".6"/>
+            <rect x="86" y="200" width="240" height="3" fill="#c3cedd"/>
+          </svg></span>
+          <div class="text">
+            <h3>Manufacturing Expansion</h3>
+            <p>A ₺12M equipment line for a second plant, drawn down in stages against purchase orders rather than a lump sum.</p>
+            <span class="more">Case summary <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact-home">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Start here</p>
+        <h2 class="sec">Tell us what you are funding.</h2>
+        <p>Send the shape of the deal — the asset, the invoices, the milestone — and someone who underwrites for a living replies.</p>
+        <ul class="detail">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Applications: <a href="mailto:applications@kredify.com">applications@kredify.com</a></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>General enquiries: <a href="mailto:hello@kredify.com">hello@kredify.com</a></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Kredify Specialty Finance<br>Konaklar Mah. Büyükdere Cad. 128<br>Levent, Beşiktaş, Istanbul, Türkiye</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Underwriting desk open Mon–Fri, 9:00–18:00</span></li>
+        </ul>
+      </div>
+      <ul class="checks" style="margin-top:8px">
+        <li style="color:#dbe4ee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>First call with an underwriter, not a salesperson.</li>
+        <li style="color:#dbe4ee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Indicative terms inside 72 hours where the file is complete.</li>
+        <li style="color:#dbe4ee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Plain-language documents, every fee named before signature.</li>
+        <li style="color:#dbe4ee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Confidential by default, at every stage.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT VIEW ================= -->
+<div class="view" data-view="about" hidden>
+  <div class="sub-head"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#" data-goto="home">Home</a> <span aria-hidden="true">/</span> <span>About Us</span></nav></div></div>
+  <section class="pg-hero"><div class="wrap">
+    <h1>About Kredify</h1>
+    <p class="lede">Founded in Istanbul in 1997. Independent, privately held, and built on one belief: a healthy business should never lose a good contract for want of cashflow.</p>
+    <span class="art"><svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="190" fill="#eef2f7"/><g fill="#0d2440" opacity=".12"><rect x="80" y="80" width="90" height="110"/><rect x="180" y="50" width="64" height="140"/><rect x="254" y="96" width="76" height="94"/><rect x="1010" y="70" width="70" height="120"/><rect x="1090" y="110" width="60" height="80"/></g><path d="M0 150 L300 150 L340 110 L520 110 L560 150 L760 150 L800 120 L1200 120" fill="none" stroke="#c8952f" stroke-opacity=".6" stroke-width="2"/></svg></span>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="two">
+    <div class="prose">
+      <p class="kicker">Our story</p>
+      <h2 class="sec">A lender for the firms the banks serve last.</h2>
+      <p>Kredify began as a three-person factoring desk serving textile exporters in Istanbul's Merter district. The orders were real, the buyers were solid, and the banks still asked for collateral nobody had. We bought the paper instead and let the work speak.</p>
+      <p>Twenty-nine years on we underwrite from Istanbul and Ankara for manufacturers, wholesalers, logistics operators, contractors and commercial landlords across Türkiye. We stayed one thing: a balance-sheet lender that reads a file and answers.</p>
+      <p>We are not a broker, we do not syndicate to retail investors, and our underwriters sit in the room with the people who approve.</p>
+    </div>
+    <div class="panel"><h3>At a glance</h3><ul>
+      <li>Founded 1997, Istanbul</li>
+      <li>Two underwriting desks: Istanbul, Ankara</li>
+      <li>Privately held, independent</li>
+      <li>Clients from ₺30M to ₺26B in annual sales</li>
+      <li>Regulated under Turkish commercial lending rules</li>
+      <li>BDDK-supervised banking partners on every file</li>
+    </ul></div>
+  </div></div></section>
+  <section class="band tint"><div class="wrap"><p class="kicker">What we believe</p>
+    <h2 class="sec">Four rules we do not bend.</h2>
+    <div class="cards">
+      <div class="card"><h3>Price before signature</h3><p>Fees, discount rate and every charge are named in writing before you sign. No surprises at drawdown.</p></div>
+      <div class="card"><h3>Read the file, not the score</h3><p>A credit score is a summary. Our underwriters read debtors, contracts and trade history properly.</p></div>
+      <div class="card"><h3>Answer in days, not quarters</h3><p>Indicative terms inside 72 hours on a complete file. You will always know where you stand.</p></div>
+    </div></div></section>
+  <section class="band"><div class="wrap"><p class="kicker">Leadership</p>
+    <h2 class="sec">The people who sign.</h2>
+    <div class="ogrid">
+      <div class="office"><h3>Elif Karaduman</h3><p><b>Managing Director.</b> Twenty-two years in trade finance, formerly head of receivables at a mid-tier Turkish bank. Reads every file above ₺5M.</p></div>
+      <div class="office"><h3>Murat Şensoy</h3><p><b>Head of Underwriting.</b> Ex-corporate banking credit officer. Runs the Ankara desk and the real estate committee.</p></div>
+      <div class="office"><h3>Deniz Aydın</h3><p><b>Head of Client Coverage.</b> Handles onboarding, drawdown and the awkward conversations. Reached directly on +90 532 000 0002.</p></div>
+      <div class="office"><h3>Corporate governance</h3><p>Four-member credit committee, monthly. Any facility above ₺10M needs two signatures outside the originating desk.</p></div>
+    </div></div></section>
+</div>
+
+<!-- ================= PROGRAMS VIEW ================= -->
+<div class="view" data-view="programs" hidden>
+  <div class="sub-head"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#" data-goto="home">Home</a> <span aria-hidden="true">/</span> <span>Loan Programs</span></nav></div></div>
+  <section class="pg-hero"><div class="wrap">
+    <h1>Loan Programs</h1>
+    <p class="lede">Every facility we write, the terms they run on, and what a file has to show before we will open one.</p>
+    <span class="art"><svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="190" fill="#f2f5f9"/><g fill="#0d2440" opacity=".14"><rect x="120" y="60" width="220" height="14" rx="7"/><rect x="120" y="94" width="160" height="14" rx="7"/><rect x="120" y="128" width="200" height="14" rx="7"/></g><circle cx="900" cy="95" r="58" fill="none" stroke="#c8952f" stroke-width="3"/><path d="M872 95 l20 20 38-42" fill="none" stroke="#c8952f" stroke-width="4"/></svg></span>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="prose"><p class="kicker">Facilities</p>
+    <h2 class="sec">Five instruments, one underwriting standard.</h2>
+    <p>We are a specialty lender, so the menu is deliberately narrow. Each programme below is underwritten by the same desk and reviewed by the same committee at the same thresholds.</p></div>
+    <table class="terms">
+      <tr><th>Invoice factoring — recourse</th><td>Advance up to 85% of face value, 30–90 day debtors. Client retains the credit risk. From ₺500,000 per month.</td></tr>
+      <tr><th>Invoice factoring — non-recourse</th><td>Advance up to 90%, we carry the debtor risk. Investment-grade or insured debtors only. From ₺2M per month.</td></tr>
+      <tr><th>Commercial real estate</th><td>Purchase, refinance and construction completion. 60–75% LTV, 5–15 year terms. From ₺25M.</td></tr>
+      <tr><th>Bridge finance</th><td>Up to 24 months against a pending sale, exit or grant. Interest-only. From ₺3M.</td></tr>
+      <tr><th>Equipment finance</th><td>Machinery and fleet, 36–60 months, secured on the asset. From ₺1M.</td></tr>
+    </table></div></section>
+  <section class="band tint"><div class="wrap"><p class="kicker">Eligibility</p>
+    <h2 class="sec">What an approvable file looks like.</h2>
+    <ul class="steps3">
+      <li><b>Trading history</b>Two years of filed accounts, or one plus a full management pack. Start-ups are fine where a named contract underwrites the facility.</li>
+      <li><b>Revenue</b>From ₺30M annual sales for factoring, from ₺75M for real estate and bridge.</li>
+      <li><b>Debtor quality</b>Concentration under 35% of the book in any one payer, no more than 90 days past due, verifiable trade history.</li>
+      <li><b>Ownership</b>Türkiye-registered company, one photograph-ID director with signing authority, clean tax and social security position.</li>
+      <li><b>What disqualifies</b>Asset-stripped balance sheet, unresolved tax restructuring, debtors under legal dispute, directors with an active bankruptcy.</li>
+    </ul></div></section>
+  <section class="band"><div class="wrap"><div class="two"><div class="prose"><p class="kicker">Pricing</p>
+    <h2 class="sec">How a rate is built.</h2>
+    <p>There is no posted rate card, because a spread quoted to a logistics firm with one blue-chip payer is not the spread for a contractor with twelve. Pricing runs off four inputs: debtor quality, concentration, the term and the security offered.</p>
+    <p>Factoring spreads sit in a published band per risk tier and are shown to you before signature. Real estate pricing is quoted per deal against LTV and exit certainty. Structuring and legal fees are named separately and are never rolled into the spread.</p></div>
+    <div class="panel"><h3>Typical band</h3><ul>
+      <li>Non-recourse factoring: 1.6%–2.4% per 30 days</li>
+      <li>Recourse factoring: 1.1%–1.9% per 30 days</li>
+      <li>Real estate: TRLIBOR + 650–1,100 bps</li>
+      <li>Bridge: 2.2%–3.0% per 30 days</li>
+      <li>Structure fee: 0.75%–1.5% of facility, once</li>
+    </ul></div></div></div></section>
+</div>
+
+<!-- ================= FACTORING VIEW ================= -->
+<div class="view" data-view="factoring" hidden>
+  <div class="sub-head"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#" data-goto="home">Home</a> <span aria-hidden="true">/</span> <span>Invoice Factoring</span></nav></div></div>
+  <section class="pg-hero"><div class="wrap">
+    <h1>Invoice factoring</h1>
+    <p class="lede">Sell the invoice, not the contract. Cash inside 48 hours of a verified delivery, with the debtor paying us instead of you.</p>
+    <span class="art"><svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="190" fill="#eef2f7"/><g fill="#ffffff" stroke="#c9d3e0"><rect x="150" y="40" width="200" height="120"/></g><g fill="#0d2440" opacity=".2"><rect x="172" y="66" width="150" height="8"/><rect x="172" y="88" width="120" height="8"/><rect x="172" y="110" width="140" height="8"/></g><g fill="none" stroke="#c8952f" stroke-width="3"><circle cx="470" cy="100" r="42"/><path d="M470 78v44M458 92h18a12 12 0 0 1 0 24h-12"/></g><path d="M560 100h180" stroke="#0d2440" stroke-width="2" stroke-dasharray="8 8"/><g fill="#0d2440" opacity=".1"><rect x="790" y="60" width="180" height="80"/></g></svg></span>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="two"><div class="prose"><p class="kicker">How it works</p>
+    <h2 class="sec">Four steps, no security over the business.</h2>
+    <ul class="steps3">
+      <li><b>Deliver</b>You fulfil the contract and issue the invoice in the normal way, with our payment details on it.</li>
+      <li><b>Submit</b>Invoice, delivery note and purchase order go to your underwriter through the portal. Verification starts same day.</li>
+      <li><b>Advance</b>We pay up to 85% within 48 hours of verification — 90% on approved non-recourse debtors.</li>
+      <li><b>Settle</b>The debtor pays us at term. The balance, less the discount, comes to you the same day.</li>
+    </ul></div>
+    <div class="panel"><h3>Factoring at a glance</h3><ul>
+      <li>Advance: up to 85% recourse, 90% non-recourse</li>
+      <li>Debtor terms: 30–90 days</li>
+      <li>Minimum monthly volume: ₺500,000</li>
+      <li>Decision: 72 hours on a complete file</li>
+      <li>Security: assignment of the receivables book</li>
+      <li>No early repayment penalty</li>
+    </ul></div></div></div></section>
+  <section class="band tint"><div class="wrap"><p class="kicker">Sectors</p>
+    <h2 class="sec">Where we have the debtor intelligence.</h2>
+    <div class="cards">
+      <div class="card"><h3>Textiles and apparel</h3><p>Where Kredify started. Fast-moving seasonal books, blue-chip retail debtors, high advance rates.</p></div>
+      <div class="card"><h3>Logistics and haulage</h3><p>Freight and warehousing invoices to manufacturers and retail chains, with verified proof of delivery.</p></div>
+      <div class="card"><h3>Manufacturing and wholesale</h3><p>Component, packaging and distribution books where the order book outruns the cash conversion cycle.</p></div>
+    </div></div></section>
+  <section class="band"><div class="wrap"><p class="kicker">Questions</p>
+    <h2 class="sec">The ones we are asked most.</h2>
+    <details class="faq"><summary>Is factoring a loan?</summary><p>No. You are selling a receivable, not borrowing against one. The facility does not sit on your balance sheet as debt and no security is taken over the business or property.</p></details>
+    <details class="faq"><summary>Will our customers know?</summary><p>Yes, they have to — the invoice is reassigned to Kredify and they pay us. We handle the assignment notice and the first call. Most debtors already deal with us.</p></details>
+    <details class="faq"><summary>What if a debtor does not pay?</summary><p>On recourse, you return the advance, but we chase the debtor for you. On non-recourse, approved debtors are our loss — that is what the higher pricing buys.</p></details>
+    <details class="faq"><summary>Can we choose which invoices to sell?</summary><p>Yes. Spot factoring lets you submit individual invoices. A whole-book facility is cheaper per invoice but commits the full sales ledger.</p></details>
+    <details class="faq"><summary>How fast is onboarding?</summary><p>Five to eight working days from a complete file, most of it debtor verification. Nothing is drawn before the assignment documents are signed.</p></details></div></section>
+</div>
+
+<!-- ================= REAL ESTATE VIEW ================= -->
+<div class="view" data-view="real-estate" hidden>
+  <div class="sub-head"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#" data-goto="home">Home</a> <span aria-hidden="true">/</span> <span>Commercial Real Estate</span></nav></div></div>
+  <section class="pg-hero"><div class="wrap">
+    <h1>Commercial real estate</h1>
+    <p class="lede">Purchase, refinance and completion lending on income-producing Turkish property — priced against the exit, not against the postcode.</p>
+    <span class="art"><svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="190" fill="#e9eef6"/><g fill="#0d2440" opacity=".16"><path d="M200 180V90l80-52 80 52v90z"/><path d="M420 180V70h70v110z"/><path d="M1000 180V60l90 46v74z"/></g><g fill="#ffffff" opacity=".55"><rect x="240" y="110" width="22" height="22"/><rect x="278" y="110" width="22" height="22"/><rect x="240" y="146" width="22" height="22"/><rect x="278" y="146" width="22" height="22"/></g><rect x="0" y="176" width="1200" height="14" fill="#c8952f" opacity=".35"/></svg></span>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="two"><div class="prose"><p class="kicker">What we fund</p>
+    <h2 class="sec">Assets with a tenant and a number.</h2>
+    <p>We lend on leased offices, logistics sheds, retail parades, mixed-use blocks and light industrial in Istanbul, Ankara, İzmir, Bursa and Kocaeli. Every file is underwritten on the strength of the rental stream and the exit, not on a valuation in isolation.</p>
+    <p>Construction completion is offered where the shell exists and the shortfall is defined: we fund to close, not to start.</p>
+    <p><b>What we do not do:</b> residential-only portfolios, land without consent, hospitality without an operator contract, and anything where the rent roll is not documented.</p></div>
+    <div class="panel"><h3>Terms</h3><ul>
+      <li>Loan to value: 60%–75%</li>
+      <li>Term: 5–15 years, amortising</li>
+      <li>Minimum loan: ₺25M</li>
+      <li>Pricing: TRLIBOR + 650–1,100 bps</li>
+      <li>Security: first-ranking charge over the asset</li>
+      <li>DSCR floor: 1.25x on documented rents</li>
+    </ul></div></div></div></section>
+  <section class="band tint"><div class="wrap"><p class="kicker">Process</p>
+    <h2 class="sec">Straight through, five to seven weeks.</h2>
+    <ul class="steps3">
+      <li><b>Screening</b>Asset sheet, rent roll and exit memo come to the desk. Indicative LTV and pricing inside 72 hours.</li>
+      <li><b>Valuation</b>Independent valuation on our panel, commissioned and paid by us, usually 10 working days.</li>
+      <li><b>Credit</b>Committee on DSCR, tenant covenant strength and exit certainty. Two signatures required.</li>
+      <li><b>Completion</b>Documents, charge registration, drawdown. A dedicated paralegal runs the file to close.</li>
+    </ul></div></section>
+  <section class="band"><div class="wrap"><div class="two"><div class="prose"><p class="kicker">Coverage</p>
+    <h2 class="sec">Where the desk works.</h2>
+    <p>Istanbul and Ankara are covered by our own underwriters. İzmir, Bursa and Kocaeli are covered from Istanbul on a next-day site visit. Outside those provinces we lend only where there is a standing tenant and an insured rent roll.</p></div>
+    <div class="panel"><h3>Recent lending</h3><ul>
+      <li>₺64M — İzmir, logistics shed, 8 years, 68% LTV</li>
+      <li>₺92M — Istanbul, mixed-use, refinance, 12 years</li>
+      <li>₺38M — Ankara, office block, completion, 24 months</li>
+    </ul></div></div></div></section>
+</div>
+
+<!-- ================= DEALS VIEW ================= -->
+<div class="view" data-view="deals" hidden>
+  <div class="sub-head"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#" data-goto="home">Home</a> <span aria-hidden="true">/</span> <span>Recent Deals</span></nav></div></div>
+  <section class="pg-hero"><div class="wrap">
+    <h1>Recent deals</h1>
+    <p class="lede">A sample of the files the desks have closed. Figures are illustrative and shown with the structure we actually used.</p>
+    <span class="art"><svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="190" fill="#f2f5f9"/><g fill="#0d2440" opacity=".12"><rect x="140" y="120" width="60" height="70"/><rect x="220" y="90" width="60" height="100"/><rect x="300" y="130" width="60" height="60"/><rect x="380" y="70" width="60" height="120"/><rect x="460" y="110" width="60" height="80"/></g><path d="M140 110 L220 78 L300 118 L380 58 L460 98" fill="none" stroke="#c8952f" stroke-width="3"/><g fill="none" stroke="#0d2440" opacity=".15"><circle cx="950" cy="95" r="70"/><circle cx="950" cy="95" r="46"/></g></svg></span>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="prose"><p class="kicker">Selected transactions</p>
+    <h2 class="sec">Structure over headline.</h2>
+    <p>Every one of these started with a cashflow problem, not a lending request. The work is in the structure — what is bought, what is secured, and what the exit looks like.</p></div>
+    <table class="terms">
+      <tr><th>Textile exporter, Istanbul</th><td>₺8.4M monthly non-recourse factoring. Blue-chip retail debtors, 90% advance, 45-day terms. Cash conversion cycle from 71 to 12 days.</td></tr>
+      <tr><th>Logistics operator, Kocaeli</th><td>₺24M equipment finance on a 22-unit trailer fleet. 48 months, secured on the assets. Client kept the working capital line untouched.</td></tr>
+      <tr><th>Contractor, Ankara</th><td>₺14M bridge against a certified public-sector receivable. Interest-only, 9 months, released on collection.</td></tr>
+      <tr><th>Retail investor, İzmir</th><td>₺64M purchase facility on a leased logistics shed. 68% LTV, 8 years, DSCR 1.4x on a 10-year tenant lease.</td></tr>
+      <tr><th>Wholesale group, Bursa</th><td>₺31M recourse factoring across 3 debtor families, 85% advance. Facilities cut to 1.9% per 30 days after 12 months of clean performance.</td></tr>
+      <tr><th>Manufacturer, Istanbul</th><td>₺12M machinery finance, 60 months, secured. Released the mortgage the owner had over his own house.</td></tr>
+    </table></div></section>
+  <section class="band tint"><div class="wrap"><p class="kicker">Outcomes</p>
+    <h2 class="sec">What the client got after 12 months.</h2>
+    <div class="cards">
+      <div class="card"><h3>Shorter cycles</h3><p>Mean debtor days across the factoring book fell from 58 to 27.</p></div>
+      <div class="card"><h3>Better pricing</h3><p>Clients with 12 clean months reprice downward by 40–70 bps.</p></div>
+      <div class="card"><h3>Bank lines kept</h3><p>82% of our clients keep their existing bank facility intact and unused.</p></div>
+    </div></div></section>
+  <section class="band"><div class="wrap"><div class="two"><div class="prose"><p class="kicker">Not a book</p>
+    <h2 class="sec">What these figures are, and are not.</h2>
+    <p>These are representative structures assembled for this site, not audited transactions. Real cases on request under NDA, with the debtor names redacted where the client has not consented.</p></div>
+    <div class="panel"><h3>Ask us</h3><ul>
+      <li>Case packs by sector</li>
+      <li>Debtor verification samples</li>
+      <li>References where clients agree</li>
+    </ul></div></div></div></section>
+</div>
+
+<!-- ================= CONTACT VIEW ================= -->
+<div class="view" data-view="contact" hidden>
+  <div class="sub-head"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="#" data-goto="home">Home</a> <span aria-hidden="true">/</span> <span>Contact</span></nav></div></div>
+  <section class="pg-hero"><div class="wrap">
+    <h1>Talk to the desk</h1>
+    <p class="lede">No call centre. The underwriter who reads your file is the person whose number you are given.</p>
+    <span class="art"><svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="190" fill="#e9eef6"/><g fill="#0d2440" opacity=".14"><rect x="90" y="40" width="60" height="60"/><rect x="160" y="40" width="60" height="60"/><rect x="90" y="110" width="60" height="60"/><rect x="160" y="110" width="60" height="60"/></g><path d="M420 60h360M420 110h300M420 160h330" stroke="#0d2440" stroke-opacity=".18" stroke-width="10"/><circle cx="1000" cy="95" r="44" fill="#0d2440" opacity=".14"/><path d="M1000 72v30l20 14" fill="none" stroke="#c8952f" stroke-width="4"/></svg></span>
+  </div></section>
+  <section class="band tint"><div class="wrap"><div class="ogrid">
+    <div class="office"><h3>Istanbul — head office</h3><p>Konaklar Mah. Büyükdere Cad. 128<br>Levent, Beşiktaş, Istanbul, Türkiye</p>
+    <p><a href="tel:+905320000000">+90 532 000 0000</a><br><a href="mailto:applications@kredify.com">applications@kredify.com</a></p>
+    <p>Mon–Fri, 9:00–18:00 (TRT)</p></div>
+    <div class="office"><h3>Ankara — underwriting</h3><p>Çankaya, Ankara, Türkiye</p>
+    <p><a href="tel:+903120000000">+90 312 000 0000</a><br><a href="mailto:ankara@kredify.com">ankara@kredify.com</a></p>
+    <p>Mon–Fri, 9:00–18:00 (TRT)</p></div>
+  </div>
+  <div class="two" style="margin-top:26px">
+    <div class="prose"><p class="kicker">First contact</p>
+    <h2 class="sec">What to bring.</h2>
+    <p>One line on the facility you need, the last two years of accounts and a debtors or rent roll depending on the programme. That is enough for an indicative answer inside 72 hours.</p>
+    <p>If the file is thin, send it anyway. We will tell you precisely what is missing rather than bounce it.</p></div>
+    <div class="panel"><h3>Direct lines</h3><ul>
+      <li>Factoring: +90 532 000 0002</li>
+      <li>Real estate: +90 532 000 0007</li>
+      <li>Existing clients: your underwriter's mobile</li>
+      <li>Complaints: complaints@kredify.com</li>
+    </ul></div>
+  </div></div></section>
+</div>
+
+<!-- ================= APPLICATION MODAL ================= -->
+<div class="modal" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyTitle" aria-hidden="true">
+  <div class="modal-veil" data-close></div>
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <div>
+        <p class="kicker">Application</p>
+        <h2 id="applyTitle">Start your application</h2>
+      </div>
+      <button type="button" class="modal-x" id="applyClose" aria-label="Close application" data-close>&times;</button>
+    </div>
+    <div class="modal-body apply-body">
+      <div class="apply" style="padding:18px 0 0;background:transparent">
+        <div class="wrap" style="padding:0;max-width:100%">
+          <div class="steps" role="tablist">
+            <button type="button" class="step-tab is-on" data-tab="1" role="tab"><b>1</b> Applicant</button>
+            <button type="button" class="step-tab" data-tab="2" role="tab"><b>2</b> Business</button>
+            <button type="button" class="step-tab" data-tab="3" role="tab"><b>3</b> Deal</button>
+          </div>
+          <div class="form-card">
+            <p class="form-note" id="formNote" hidden></p>
+
+            <!-- PAGE 1 -->
+            <div class="page is-on" id="page1">
+              <h3 class="page-h">Applicant details</h3>
+              <div class="grid">
+                <div class="fld"><label for="f_fullname">Full name <span class="req">*</span></label><input id="f_fullname" name="fullname" type="text" data-req="text" autocomplete="name"></div>
+                <div class="fld"><label for="f_title">Title / role</label><input id="f_title" name="title" type="text" autocomplete="organization-title"></div>
+                <div class="fld"><label for="f_email">Email <span class="req">*</span></label><input id="f_email" name="email" type="email" data-req="email" autocomplete="email"></div>
+                <div class="fld"><label for="f_phone">Phone <span class="req">*</span></label><input id="f_phone" name="phone" type="tel" data-req="phone" autocomplete="tel"></div>
+                <div class="fld"><label for="f_idno">National ID <span class="req">*</span></label><input id="f_idno" name="idno" type="text" data-req="id" inputmode="numeric"></div>
+                <div class="fld"><label for="f_dob">Date of birth <span class="req">*</span></label><input id="f_dob" name="dob" type="date" data-req="date"></div>
+                <div class="fld span2"><label for="f_addr">Residential address</label><input id="f_addr" name="address" type="text" autocomplete="street-address"></div>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn-nav btn-solid" data-go="2">Next: Business</button>
+                <span class="hint">Fields marked * are required.</span>
+              </div>
+            </div>
+
+            <!-- PAGE 2 -->
+            <div class="page" id="page2">
+              <h3 class="page-h">Business details</h3>
+              <div class="grid">
+                <div class="fld"><label for="f_company">Company name <span class="req">*</span></label><input id="f_company" name="company" type="text" data-req="text" autocomplete="organization"></div>
+                <div class="fld"><label for="f_sector">Sector</label><select id="f_sector" name="sector"><option value="">Select…</option><option>Textiles &amp; apparel</option><option>Logistics &amp; haulage</option><option>Manufacturing</option><option>Wholesale &amp; distribution</option><option>Construction</option><option>Commercial real estate</option><option>Other</option></select></div>
+                <div class="fld"><label for="f_years">Years trading <span class="req">*</span></label><input id="f_years" name="years" type="number" min="0" step="1" data-req="year"></div>
+                <div class="fld"><label for="f_revenue">Annual revenue (₺) <span class="req">*</span></label><input id="f_revenue" name="revenue" type="number" min="0" step="1000" data-req="money" placeholder="e.g. 45000000"></div>
+                <div class="fld"><label for="f_tax">Tax number <span class="req">*</span></label><input id="f_tax" name="taxno" type="text" data-req="id" inputmode="numeric"></div>
+                <div class="fld"><label for="f_employees">Employees</label><input id="f_employees" name="employees" type="number" min="0" step="1"></div>
+                <div class="fld span2"><label for="f_baddr">Registered address</label><input id="f_baddr" name="baddress" type="text" autocomplete="street-address"></div>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn-nav btn-plain" data-go="1">Back</button>
+                <button type="button" class="btn-nav btn-solid" data-go="3">Next: Deal</button>
+              </div>
+            </div>
+
+            <!-- PAGE 3 -->
+            <div class="page" id="page3">
+              <h3 class="page-h">The deal</h3>
+              <div class="grid">
+                <div class="fld"><label for="f_program">Programme <span class="req">*</span></label><select id="f_program" name="program" data-req="text"><option value="">Select…</option><option>Invoice factoring — recourse</option><option>Invoice factoring — non-recourse</option><option>Commercial real estate</option><option>Bridge finance</option><option>Equipment finance</option><option>Not sure yet</option></select></div>
+                <div class="fld"><label for="f_amount">Amount required (₺) <span class="req">*</span></label><input id="f_amount" name="amount" type="number" min="0" step="1000" data-req="money"></div>
+                <div class="fld"><label for="f_term">Desired term (months)</label><input id="f_term" name="term" type="number" min="1" step="1"></div>
+                <div class="fld"><label for="f_use">Purpose of funds</label><input id="f_use" name="use" type="text" placeholder="Working capital, acquisition, equipment…"></div>
+                <div class="fld span2"><label for="f_notes">Anything else we should know</label><textarea id="f_notes" name="notes" rows="4"></textarea></div>
+              </div>
+              <div class="consent" style="margin-top:16px">
+                <label class="chk"><input type="checkbox" id="f_consent" data-req="text"><span>I confirm the information above is accurate and consent to Kredify processing it for the purpose of assessing this application. <span class="req">*</span></span></label>
+                <label class="chk"><input type="checkbox" id="f_contact"><span>I am happy to be contacted about other Kredify programmes.</span></label>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn-nav btn-plain" data-go="2">Back</button>
+                <button type="button" class="btn-nav btn-solid" id="submitBtn">Submit application</button>
+                <span class="hint">Indicative terms inside 72 hours where the file is complete.</span>
+              </div>
+            </div>
+
+            <!-- DONE -->
+            <div class="done" id="pageDone" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0d2440"/><path d="m6 12 4 4 8-9" fill="none" stroke="#c8952f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3 class="page-h" style="text-align:center;border:0">Application received</h3>
+              <p>Thank you. Your reference is <b id="refOut">KRD-000000-0000</b>. An underwriter will read the file and reply within 72 hours where it is complete.</p>
+              <div class="actions" style="justify-content:center;border-top:0">
+                <button type="button" class="btn-nav btn-plain" id="againBtn">Start another application</button>
+                <button type="button" class="btn-nav btn-solid" data-close>Close</button>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- TERMINAL -->
-  <section class="stage">
-    <div class="stage-inner reveal">
-      <p class="tag">02 — The terminal</p>
-      <h2 class="sec-title">Talk to the <em>desk</em>.</h2>
-      <div class="terminal" style="margin-top:40px;max-width:820px">
-        <div class="terminal-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span style="margin-left:12px">kredify@lattice ~ $</span>
-        </div>
-        <div class="terminal-body" id="termBody"></div>
-        <div class="terminal-input-row">
-          <span class="prompt">▸</span>
-          <input id="termInput" type="text" placeholder="type 'help' and hit return…" autocomplete="off" spellcheck="false" aria-label="Terminal input">
-        </div>
-      </div>
-      <p class="sec-body" style="margin-top:22px">Try: <span style="color:var(--phosphor)">help</span> · <span style="color:var(--phosphor)">rates</span> · <span style="color:var(--phosphor)">apply</span> · <span style="color:var(--phosphor)">weather</span> · <span style="color:var(--phosphor)">whoami</span> · <span style="color:var(--phosphor)">unhinge</span></p>
-    </div>
-  </section>
-
-  <!-- SCULPTURE -->
-  <section class="stage">
-    <div class="stage-inner reveal">
-      <p class="tag">03 — Capital sculpture</p>
-      <h2 class="sec-title">Twelve months of <em>origin</em>.</h2>
-      <p class="sec-body">Each bar is a month. Height is capital deployed. Hover to read the figure.</p>
-      <div class="sculpture" id="sculpture"></div>
-    </div>
-  </section>
-
-  <!-- NUMBERS -->
-  <section class="stage">
-    <div class="stage-inner reveal">
-      <p class="tag">04 — The ledger</p>
-      <h2 class="sec-title">Numbers that <em>hold still</em>.</h2>
-      <div class="numbers">
-        <div class="num-cell"><div class="v" data-count="27">0</div><div class="l">Years lending</div></div>
-        <div class="num-cell"><div class="v" data-count="500" data-prefix="$" data-suffix="M+">0</div><div class="l">Capital originated</div></div>
-        <div class="num-cell"><div class="v" data-count="200" data-suffix="+">0</div><div class="l">Loans serviced</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONSTELLATION -->
-  <section class="stage">
-    <div class="stage-inner reveal">
-      <p class="tag">05 — Deal constellations</p>
-      <h2 class="sec-title">Every file is a <em>star</em>.</h2>
-      <p class="sec-body">Move the cursor. Stars drift toward the gravity of the pointer. Larger stars are larger facilities. Lines connect files that share a debtor or a sponsor. This is how our book <em>actually looks</em> from above.</p>
-      <div class="constellation">
-        <canvas id="constellationCanvas"></canvas>
-        <div class="constellation-hint">MOVE · CLICK TO PULL</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee">
-    <div class="marquee-track" id="marqueeTrack"></div>
   </div>
+</div>
 
-  <!-- MANIFESTO -->
-  <section class="stage">
-    <div class="stage-inner reveal split">
-      <div>
-        <p class="tag">06 — Manifesto</p>
-        <p class="manifesto">A healthy business should never lose a good contract <em>for want of cashflow</em>.<span class="dim"> Not a slogan. The reason we exist.</span></p>
-      </div>
-      <div>
-        <p class="sec-body">We buy invoices. We fund property. We write bridge. We do it with a balance sheet, not a broker's charm, and we answer in days, not quarters.</p>
-        <p class="sec-body">Founded Istanbul, 1997. Independent. Privately held. Two underwriting desks, one committee, one standard.</p>
-        <p class="sec-body" style="color:var(--phosphor)">The rest is weather.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="stage">
-    <div class="stage-inner reveal split">
-      <div>
-        <p class="tag">07 — Find the desk</p>
-        <h2 class="sec-title">No call <em>centre</em>.</h2>
-        <p class="sec-body">The underwriter who reads your file is the person whose number you are given.</p>
-      </div>
-      <div>
-        <ul class="contact-list">
-          <li><span class="k">Istanbul</span><span class="v">Konaklar Mah. Büyükdere Cad. 128, Levent, Beşiktaş</span></li>
-          <li><span class="k">Ankara</span><span class="v">Çankaya, Ankara</span></li>
-          <li><span class="k">Email</span><span class="v"><a href="mailto:applications@kredify.com">applications@kredify.com</a></span></li>
-          <li><span class="k">Phone</span><span class="v">+90 532 000 0000</span></li>
-          <li><span class="k">Hours</span><span class="v">Mon–Fri · 09:00–18:00 TRT</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL -->
-  <section class="final">
-    <h2>Come with a <em>file</em>.<br>Leave with a <em>term sheet</em>.</h2>
-    <p>Six steps. One underwriter. Indicative terms inside 72 hours where the file is complete.</p>
-    <div style="margin-top:44px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-      <button class="btn-line" onclick="termPrint('Opening application channel… type \'apply\' in the terminal to begin.')"><span>Start an application</span></button>
-      <button class="btn-line amber" onclick="document.getElementById('observatory').scrollIntoView({behavior:'smooth'})"><span>Back to the radar</span></button>
-    </div>
-    <div><span class="secret" onclick="unhinge()">there is another layer</span></div>
-  </section>
-
-</main>
-
-<footer>
-  <span>© 2026 KREDIFY//LATTICE</span>
-  <span>NO TEMPLATE · NO TRACKING · NO NOISE</span>
-  <span>v2.7.1 · ISTANBUL</span>
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 Kredify Specialty Finance. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="#" data-goto="about">About Us</a>
+      <a href="#" data-goto="programs">Loan Programs</a>
+      <a href="#" data-goto="deals">Our Deals</a>
+      <a href="#" data-goto="contact">Contact</a>
+      <a href="#" data-goto="apply-modal">Apply Now</a>
+    </nav>
+  </div>
 </footer>
 
 <script>
-(function(){
+(function () {
   "use strict";
-  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ============ utilities ============ */
-  function rand(a,b){return a+Math.random()*(b-a)}
-  function lerp(a,b,t){return a+(b-a)*t}
-  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  /* ---------- navigation ---------- */
+  var views = [].slice.call(document.querySelectorAll('[data-view]'));
+  var navLinks = [].slice.call(document.querySelectorAll('.nav a[data-goto]'));
+  var HOME_TITLE = document.title;
 
-  /* ============ HUD clock ============ */
-  var clockEl=document.getElementById("clock");
-  function tickClock(){
-    var d=new Date();
-    var p=function(n){return(n<10?"0":"")+n};
-    clockEl.textContent=p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
-  }
-  tickClock(); setInterval(tickClock,1000);
-
-  /* ============ HUD flow + risk ============ */
-  var flowEl=document.getElementById("flowRate");
-  var riskEl=document.getElementById("riskIdx");
-  function tickHud(){
-    var flow=Math.round(rand(420000,980000));
-    flowEl.textContent="₺"+(flow/1000).toFixed(0)+"k";
-    riskEl.textContent=(rand(.18,.42)).toFixed(2);
-  }
-  tickHud(); setInterval(tickHud,1600);
-
-  /* ============ BG canvas — particle flow field ============ */
-  var bg=document.getElementById("bgCanvas"), bgx=bg.getContext("2d");
-  var W=0,H=0,DPR=Math.min(devicePixelRatio||1,2);
-  function resizeBG(){
-    W=bg.width=innerWidth*DPR; H=bg.height=innerHeight*DPR;
-    bg.style.width=innerWidth+"px"; bg.style.height=innerHeight+"px";
-    bgx.setTransform(DPR,0,0,DPR,0,0);
-  }
-  resizeBG(); addEventListener("resize",resizeBG);
-
-  var particles=[];
-  var PCOUNT=reduceMotion?40:Math.min(160,Math.floor(innerWidth/9));
-  for(var i=0;i<PCOUNT;i++){
-    particles.push({
-      x:rand(0,innerWidth), y:rand(0,innerHeight),
-      vx:rand(-.25,.25), vy:rand(-.25,.25),
-      r:rand(.6,2.2), hue:Math.random()<.5?165:38,
-      a:rand(.15,.55)
+  function showView(name) {
+    var found = false;
+    views.forEach(function (v) {
+      var on = v.getAttribute('data-view') === name;
+      v.hidden = !on;
+      v.classList.toggle('is-on', on);
+      if (on) found = true;
     });
-  }
-  var mx=innerWidth/2, my=innerHeight/2;
-  addEventListener("pointermove",function(e){mx=e.clientX; my=e.clientY;});
-
-  function drawBG(){
-    bgx.clearRect(0,0,innerWidth,innerHeight);
-    // subtle vignette
-    var vg=bgx.createRadialGradient(innerWidth/2,innerHeight/2,0,innerWidth/2,innerHeight/2,Math.max(innerWidth,innerHeight)*.7);
-    vg.addColorStop(0,"rgba(10,14,24,.0)");
-    vg.addColorStop(1,"rgba(5,7,12,.9)");
-    bgx.fillStyle=vg; bgx.fillRect(0,0,innerWidth,innerHeight);
-    // particles
-    for(var i=0;i<particles.length;i++){
-      var p=particles[i];
-      // attract to mouse gently
-      var dx=mx-p.x, dy=my-p.y, d2=dx*dx+dy*dy;
-      var f=Math.min(1, 9000/(d2+9000));
-      p.vx+=dx*f*0.0009; p.vy+=dy*f*0.0009;
-      // flow noise
-      p.vx+=Math.sin(p.y*0.006+p.x*0.001)*0.004;
-      p.vy+=Math.cos(p.x*0.006+p.y*0.001)*0.004;
-      p.vx*=0.985; p.vy*=0.985;
-      p.x+=p.vx; p.y+=p.vy;
-      if(p.x<0)p.x=innerWidth; if(p.x>innerWidth)p.x=0;
-      if(p.y<0)p.y=innerHeight; if(p.y>innerHeight)p.y=0;
-      bgx.beginPath();
-      bgx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      bgx.fillStyle="hsla("+p.hue+",80%,60%,"+p.a+")";
-      bgx.fill();
-    }
-  }
-
-  /* ============ Lattice canvas — 3D capital flow ============ */
-  var lat=document.getElementById("latticeCanvas"), lx=lat.getContext("2d");
-  function resizeLat(){
-    lat.width=innerWidth*DPR; lat.height=innerHeight*DPR;
-    lat.style.width=innerWidth+"px"; lat.style.height=innerHeight+"px";
-    lx.setTransform(DPR,0,0,DPR,0,0);
-  }
-  resizeLat(); addEventListener("resize",resizeLat);
-
-  // Build a 3D lattice of nodes
-  var nodes=[];
-  var GRID=6;
-  for(var gx=0;gx<GRID;gx++)for(var gy=0;gy<GRID;gy++)for(var gz=0;gz<GRID;gz++){
-    nodes.push({
-      x:(gx/(GRID-1)-.5)*2, y:(gy/(GRID-1)-.5)*2, z:(gz/(GRID-1)-.5)*2,
-      phase:Math.random()*Math.PI*2
+    if (!found) name = 'home';
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('data-goto') === name;
+      a.classList.toggle('is-on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-  }
-  var scrollT=0;
-  addEventListener("scroll",function(){scrollT=scrollY;},{passive:true});
-  var latT=0;
-
-  function project(n, cx, cy, fov, ry){
-    var cos=Math.cos(ry), sin=Math.sin(ry);
-    var x=n.x*cos - n.z*sin;
-    var z=n.x*sin + n.z*cos;
-    var scale=fov/(fov+z+2.2);
-    return {x:cx+x*scale*260, y:cy+n.y*scale*260, scale:scale, z:z};
-  }
-
-  function drawLat(){
-    lx.clearRect(0,0,innerWidth,innerHeight);
-    if(reduceMotion) return;
-    var cx=innerWidth/2, cy=innerHeight/2;
-    var ry=latT*0.0004 + scrollT*0.0006;
-    var fov=3.2;
-    // project
-    var proj=[];
-    for(var i=0;i<nodes.length;i++){
-      var n=nodes[i];
-      var ny=n.y + Math.sin(n.phase + latT*0.002)*0.05;
-      var p=project({x:n.x,y:ny,z:n.z},cx,cy,fov,ry);
-      proj.push(p);
-    }
-    // edges: connect neighbors in grid
-    lx.lineWidth=0.5;
-    for(var i=0;i<nodes.length;i++){
-      var a=nodes[i], pa=proj[i];
-      // find a few neighbors
-      for(var j=i+1;j<nodes.length;j++){
-        var b=nodes[j], pb=proj[j];
-        var dx=a.x-b.x, dy=a.y-b.y, dz=a.z-b.z;
-        var d2=dx*dx+dy*dy+dz*dz;
-        if(d2 < 0.14){
-          var depth=(pa.scale+pb.scale)*0.5;
-          var alpha=clamp((depth-0.35)*0.55,0,0.32);
-          lx.strokeStyle="rgba(111,240,200,"+alpha+")";
-          lx.beginPath(); lx.moveTo(pa.x,pa.y); lx.lineTo(pb.x,pb.y); lx.stroke();
-        }
-      }
-    }
-    // nodes
-    for(var i=0;i<proj.length;i++){
-      var p=proj[i];
-      var depth=clamp(p.scale-0.35,0,1);
-      if(depth<=0) continue;
-      lx.beginPath();
-      lx.arc(p.x,p.y,1.4+depth*1.6,0,Math.PI*2);
-      lx.fillStyle="rgba(111,240,200,"+(depth*.7)+")";
-      lx.fill();
-    }
-  }
-
-  /* ============ master RAF loop ============ */
-  function loop(t){
-    latT=t||0;
-    drawBG();
-    drawLat();
-    requestAnimationFrame(loop);
-  }
-  if(!reduceMotion) requestAnimationFrame(loop);
-  else { drawBG(); }
-
-  /* ============ radar ============ */
-  var radar=document.getElementById("radar"), rx=radar.getContext("2d");
-  function sizeRadar(){
-    var r=radar.getBoundingClientRect();
-    var d=Math.min(r.width,r.height);
-    radar.width=d*DPR; radar.height=d*DPR;
-    rx.setTransform(DPR,0,0,DPR,0,0);
-  }
-  function drawRadar(t){
-    var r=radar.getBoundingClientRect(); var d=Math.min(r.width,r.height);
-    if(d<10) return;
-    var cx=d/2, cy=d/2, R=d/2-8;
-    rx.clearRect(0,0,d,d);
-    // rings
-    for(var i=1;i<=4;i++){
-      rx.beginPath(); rx.arc(cx,cy,R*i/4,0,Math.PI*2);
-      rx.strokeStyle="rgba(111,240,200,"+(0.08+i*0.04)+")"; rx.lineWidth=1; rx.stroke();
-    }
-    // cross
-    rx.strokeStyle="rgba(111,240,200,.12)";
-    rx.beginPath(); rx.moveTo(cx,cy-R); rx.lineTo(cx,cy+R); rx.moveTo(cx-R,cy); rx.lineTo(cx+R,cy); rx.stroke();
-    // sweep
-    var ang=((t||0)*0.0008)%(Math.PI*2);
-    var grad=rx.createConicGradient?null:null;
-    rx.save();
-    rx.translate(cx,cy); rx.rotate(ang);
-    var sweep=rx.createLinearGradient(0,0,R,0);
-    sweep.addColorStop(0,"rgba(111,240,200,.35)"); sweep.addColorStop(1,"rgba(111,240,200,0)");
-    rx.fillStyle=sweep;
-    rx.beginPath(); rx.moveTo(0,0); rx.arc(0,0,R,-0.35,0); rx.closePath(); rx.fill();
-    rx.restore();
-    // blips
-    var now=t||0;
-    for(var i=0;i<7;i++){
-      var ba=(i/7)*Math.PI*2 + Math.sin(now*0.0003+i)*0.4;
-      var br=R*(0.35+((i*37)%60)/100);
-      var bx=cx+Math.cos(ba)*br, by=cy+Math.sin(ba)*br;
-      var pulse=(Math.sin(now*0.004+i*1.3)+1)/2;
-      rx.beginPath(); rx.arc(bx,by,2+pulse*3,0,Math.PI*2);
-      rx.fillStyle="rgba("+(i%2?"255,179,71":"255,92,138")+","+(0.4+pulse*0.6)+")";
-      rx.fill();
-    }
-    // noise dots
-    for(var i=0;i<40;i++){
-      var a=Math.random()*Math.PI*2, rr=Math.random()*R;
-      rx.fillStyle="rgba(111,240,200,"+(0.03+Math.random()*0.08)+")";
-      rx.fillRect(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr, 1.2,1.2);
-    }
-  }
-  sizeRadar(); addEventListener("resize",sizeRadar);
-  var radarT=0;
-  function radarLoop(t){ radarT=t||0; drawRadar(radarT); requestAnimationFrame(radarLoop); }
-  if(!reduceMotion) requestAnimationFrame(radarLoop);
-  else drawRadar(0);
-
-  /* ============ terminal ============ */
-  var termBody=document.getElementById("termBody");
-  var termInput=document.getElementById("termInput");
-  var lines=[
-    {t:"Kredify//Lattice v2.7 — capital observatory", c:"prompt"},
-    {t:"27 years · $500M+ originated · two desks", c:"out"},
-    {t:"Type 'help' for the command list.", c:"out"}
-  ];
-  function renderTerm(){
-    termBody.innerHTML=lines.map(function(l){
-      var cls = l.c==="warn"?"warn":l.c==="err"?"err":l.c==="out"?"out":"prompt";
-      return '<div class="'+cls+'">'+l.t.replace(/</g,"&lt;")+"</div>";
-    }).join("");
-    termBody.scrollTop=termBody.scrollHeight;
-  }
-  function termPrint(t,c){ lines.push({t:t,c:c||"out"}); renderTerm(); }
-  renderTerm();
-
-  var cmds={
-    help:function(){
-      termPrint("Available commands:","prompt");
-      termPrint("  help      — this list");
-      termPrint("  rates     — indicative pricing bands");
-      termPrint("  apply     — open an application");
-      termPrint("  weather   — current risk index");
-      termPrint("  whoami    — where are we?");
-      termPrint("  unhinge   — ⚠ not advised");
-      termPrint("  clear     — clear the screen");
-    },
-    rates:function(){
-      termPrint("Indicative bands (not a quote):","prompt");
-      termPrint("  non-recourse factoring  1.6–2.4% / 30d");
-      termPrint("  recourse factoring      1.1–1.9% / 30d");
-      termPrint("  real estate             TRLIBOR + 650–1100 bps");
-      termPrint("  bridge                  2.2–3.0% / 30d");
-      termPrint("  structure fee           0.75–1.5% once");
-    },
-    apply:function(){
-      termPrint("Opening application channel…","prompt");
-      termPrint("Six steps. One underwriter. 72h target term sheet.","out");
-      termPrint("(In this demo, click 'Start an application' on the final page.)","warn");
-    },
-    weather:function(){
-      termPrint("Risk index: "+riskEl.textContent,"warn");
-      termPrint("Storm pressure: dropping · capital flow: steady","out");
-    },
-    whoami:function(){
-      termPrint("Istanbul · Ankara · two underwriting desks · one committee","out");
-    },
-    unhinge:function(){
-      unhinge();
-    },
-    clear:function(){
-      lines=[]; renderTerm();
-    }
-  };
-  termInput.addEventListener("keydown",function(e){
-    if(e.key==="Enter"){
-      var v=termInput.value.trim(); termInput.value="";
-      if(!v) return;
-      termPrint("▸ "+v,"prompt");
-      var fn=cmds[v.toLowerCase()];
-      if(fn) fn();
-      else termPrint("unknown command: "+v+" — try 'help'","err");
-    }
-  });
-
-  /* ============ sculpture ============ */
-  var sculpt=document.getElementById("sculpture");
-  var monthVals=[42,58,51,73,66,89,77,64,92,71,88,96];
-  monthVals.forEach(function(v,i){
-    var col=document.createElement("div");
-    col.className="col";
-    col.dataset.val="₺"+v+"M";
-    col.style.height="0%";
-    col.style.transitionDelay=(i*40)+"ms";
-    sculpt.appendChild(col);
-  });
-  var sculptCols=sculpt.querySelectorAll(".col");
-  var sculptIn=false;
-  new IntersectionObserver(function(en){
-    if(en[0].isIntersecting && !sculptIn){
-      sculptIn=true;
-      sculptCols.forEach(function(c,i){ c.style.height=(monthVals[i])+"%"; });
-    }
-  },{threshold:.3}).observe(sculpt);
-
-  /* ============ counters ============ */
-  var counts=document.querySelectorAll("[data-count]");
-  new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(!en.isIntersecting) return;
-      var el=en.target; var target=+el.dataset.count;
-      var prefix=el.dataset.prefix||"", suffix=el.dataset.suffix||"";
-      var start=performance.now(), dur=1600;
-      function tick(now){
-        var p=Math.min((now-start)/dur,1);
-        var eased=1-Math.pow(1-p,3);
-        el.textContent=prefix+Math.round(target*eased)+suffix;
-        if(p<1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  },{threshold:.5}).observe && counts.forEach(function(c){
-    new IntersectionObserver(function(entries,ob){
-      entries.forEach(function(en){
-        if(!en.isIntersecting) return;
-        ob.unobserve(en.target);
-        var el=en.target; var target=+el.dataset.count;
-        var prefix=el.dataset.prefix||"", suffix=el.dataset.suffix||"";
-        var start=performance.now(), dur=1600;
-        function tick(now){
-          var p=Math.min((now-start)/dur,1);
-          var eased=1-Math.pow(1-p,3);
-          el.textContent=prefix+Math.round(target*eased)+suffix;
-          if(p<1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      });
-    },{threshold:.5}).observe(c);
-  });
-
-  /* ============ constellation ============ */
-  var con=document.getElementById("constellationCanvas"), cx=con.getContext("2d");
-  var cw=0,ch=0;
-  function sizeCon(){
-    var r=con.getBoundingClientRect();
-    cw=r.width; ch=r.height;
-    con.width=cw*DPR; con.height=ch*DPR;
-    cx.setTransform(DPR,0,0,DPR,0,0);
-  }
-  var stars=[];
-  function buildStars(){
-    stars=[];
-    var n=42;
-    for(var i=0;i<n;i++){
-      stars.push({
-        x:rand(0,cw), y:rand(0,ch),
-        r:rand(1.2,3.6), vx:rand(-.15,.15), vy:rand(-.15,.15),
-        hue:[165,38,330,220][i%4], phase:rand(0,Math.PI*2)
-      });
-    }
-  }
-  var cmx=-9999, cmy=-9999;
-  con.addEventListener("pointermove",function(e){
-    var r=con.getBoundingClientRect();
-    cmx=e.clientX-r.left; cmy=e.clientY-r.top;
-  });
-  con.addEventListener("pointerleave",function(){cmx=-9999;cmy=-9999;});
-  con.addEventListener("click",function(){ // pull
-    stars.forEach(function(s){
-      var dx=s.x-cmx, dy=s.y-cmy, d2=dx*dx+dy*dy;
-      var f=Math.min(1,3000/(d2+3000));
-      s.vx+=dx*f*0.05; s.vy+=dy*f*0.05;
-    });
-  });
-
-  function drawCon(t){
-    if(!cw||!ch) return;
-    cx.clearRect(0,0,cw,ch);
-    // lines
-    for(var i=0;i<stars.length;i++){
-      for(var j=i+1;j<stars.length;j++){
-        var a=stars[i], b=stars[j];
-        var dx=a.x-b.x, dy=a.y-b.y, d=Math.sqrt(dx*dx+dy*dy);
-        if(d<130){
-          var alpha=(1-d/130)*0.28;
-          cx.strokeStyle="rgba(111,240,200,"+alpha+")";
-          cx.lineWidth=0.6;
-          cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke();
-        }
-      }
-    }
-    // stars
-    stars.forEach(function(s){
-      // gravity toward pointer
-      if(cmx>-999){
-        var dx=cmx-s.x, dy=cmy-s.y, d2=dx*dx+dy*dy;
-        var f=Math.min(1, 6000/(d2+6000));
-        s.vx+=dx*f*0.0012; s.vy+=dy*f*0.0012;
-      }
-      s.vx*=0.97; s.vy*=0.97;
-      s.x+=s.vx; s.y+=s.vy;
-      if(s.x<0){s.x=0;s.vx*=-1} if(s.x>cw){s.x=cw;s.vx*=-1}
-      if(s.y<0){s.y=0;s.vy*=-1} if(s.y>ch){s.y=ch;s.vy*=-1}
-      var pulse=(Math.sin((t||0)*0.002+s.phase)+1)/2;
-      cx.beginPath();
-      cx.arc(s.x,s.y,s.r*(0.7+pulse*0.6),0,Math.PI*2);
-      cx.fillStyle="hsla("+s.hue+",85%,65%,"+(0.5+pulse*0.5)+")";
-      cx.fill();
-      // glow
-      cx.beginPath();
-      cx.arc(s.x,s.y,s.r*3,0,Math.PI*2);
-      cx.fillStyle="hsla("+s.hue+",85%,65%,0.07)";
-      cx.fill();
-    });
-  }
-  sizeCon(); buildStars(); addEventListener("resize",function(){sizeCon(); buildStars();});
-  var conT=0;
-  function conLoop(t){ conT=t||0; drawCon(conT); requestAnimationFrame(conLoop); }
-  if(!reduceMotion) requestAnimationFrame(conLoop);
-  else drawCon(0);
-
-  /* ============ marquee ============ */
-  var mt=document.getElementById("marqueeTrack");
-  var items=["FACTORING","<span>₺</span>","RECOURSE","<em>NON-RECOURSE</em>","REAL ESTATE","<span>60–75% LTV</span>","BRIDGE","<em>72h TERM SHEET</em>","EQUIPMENT","<span>36–60mo</span>","ISTANBUL","<em>ANKARA</em>","SINCE 1997","<span>$500M+</span>"];
-  var one=items.join(" · ")+" · ";
-  mt.innerHTML=one+one;
-
-  /* ============ reveal ============ */
-  document.querySelectorAll(".reveal").forEach(function(el){
-    new IntersectionObserver(function(entries,ob){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add("in"); ob.unobserve(en.target); }
-      });
-    },{threshold:.12}).observe(el);
-  });
-
-  /* ============ unhinge easter egg ============ */
-  var unhinged=false;
-  window.unhinge=function(){
-    unhinged=!unhinged;
-    document.body.classList.toggle("unhinged",unhinged);
-    if(unhinged){
-      termPrint("⚠ UNHINGED — the lattice is wobbling.","err");
-      // scramble a few HUD labels
-      document.querySelector(".hud-tl b").textContent="KREDIFY//UNBOUND";
-      document.querySelector(".hud-tr").innerHTML="NODE <b>??</b><br>LAT ??.???? · LON ??.????";
+    if (name === 'home') {
+      document.title = HOME_TITLE;
     } else {
-      termPrint("restored to nominal.","out");
-      document.querySelector(".hud-tl b").textContent="KREDIFY//LATTICE";
-      document.querySelector(".hud-tr").innerHTML="NODE <b>TR-34</b><br>LAT 41.0082 · LON 28.9784";
+      var label = navLinks.filter(function (a) { return a.getAttribute('data-goto') === name; })[0];
+      document.title = (label ? label.textContent : name) + ' — Kredify';
     }
-  };
-
-  /* ============ command palette (⌘K) ============ */
-  var pal=document.createElement("div");
-  pal.style.cssText="position:fixed;inset:0;z-index:10000;display:none;place-items:center;background:rgba(5,7,12,.85);backdrop-filter:blur(10px)";
-  pal.innerHTML='<div style="width:100%;max-width:520px;border:1px solid rgba(111,240,200,.3);background:#05070c;padding:8px 0">'+
-    '<input id="palInput" style="width:100%;background:transparent;border:0;border-bottom:1px solid rgba(111,240,200,.15);padding:16px 20px;color:#e8edf5;font-family:var(--mono);font-size:14px;outline:0" placeholder="jump…" autocomplete="off">'+
-    '<div id="palList" style="padding:6px 0"></div></div>';
-  document.body.appendChild(pal);
-  var palInput=pal.querySelector("#palInput"), palList=pal.querySelector("#palList");
-  var palItems=[
-    {l:"Radar", run:function(){go("observatory")}},
-    {l:"Terminal", run:function(){document.querySelector("#termInput").focus(); document.querySelectorAll(".stage")[1].scrollIntoView({behavior:"smooth"})}},
-    {l:"Sculpture", run:function(){document.querySelectorAll(".stage")[2].scrollIntoView({behavior:"smooth"})}},
-    {l:"Numbers", run:function(){document.querySelectorAll(".stage")[3].scrollIntoView({behavior:"smooth"})}},
-    {l:"Constellations", run:function(){document.querySelectorAll(".stage")[4].scrollIntoView({behavior:"smooth"})}},
-    {l:"Manifesto", run:function(){document.querySelectorAll(".stage")[5].scrollIntoView({behavior:"smooth"})}},
-    {l:"Contact", run:function(){document.querySelectorAll(".stage")[6].scrollIntoView({behavior:"smooth"})}},
-    {l:"Final", run:function(){document.querySelector(".final").scrollIntoView({behavior:"smooth"})}},
-    {l:"Top", run:function(){scrollTo({top:0,behavior:"smooth"})}},
-    {l:"Unhinge", run:unhinge}
-  ];
-  function go(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth"}); }
-  var palIdx=0, palFiltered=palItems;
-  function renderPal(q){
-    q=(q||"").toLowerCase();
-    palFiltered=palItems.filter(function(it){return it.l.toLowerCase().indexOf(q)>-1});
-    palIdx=0;
-    palList.innerHTML=palFiltered.map(function(it,i){
-      return '<div data-i="'+i+'" style="padding:11px 20px;color:'+(i===0?"#6ff0c8":"#7a8799")+';cursor:crosshair;font-size:13px;'+(i===0?"background:rgba(111,240,200,.06)":"")+'">'+it.l+'</div>';
-    }).join("");
   }
-  palList.addEventListener("click",function(e){
-    var d=e.target.closest("[data-i]"); if(!d) return;
-    var it=palFiltered[+d.dataset.i]; if(!it) return;
-    closePal(); it.run();
-  });
-  function openPal(){ pal.style.display="grid"; palInput.value=""; renderPal(""); palInput.focus(); }
-  function closePal(){ pal.style.display="none"; }
-  pal.addEventListener("click",function(e){ if(e.target===pal) closePal(); });
-  palInput.addEventListener("input",function(){renderPal(palInput.value)});
-  palInput.addEventListener("keydown",function(e){
-    if(e.key==="ArrowDown"){ palIdx=(palIdx+1)%palFiltered.length; }
-    else if(e.key==="ArrowUp"){ palIdx=(palIdx-1+palFiltered.length)%palFiltered.length; }
-    else if(e.key==="Enter"){ var it=palFiltered[palIdx]; closePal(); if(it) it.run(); return; }
-    else if(e.key==="Escape"){ closePal(); return; }
-    else return;
-    renderPal(palInput.value);
-    var items=palList.querySelectorAll("[data-i]");
-    items.forEach(function(x,i){ x.style.color=i===palIdx?"#6ff0c8":"#7a8799"; x.style.background=i===palIdx?"rgba(111,240,200,.06)":"transparent"; });
-  });
-  addEventListener("keydown",function(e){
-    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); openPal(); }
-    if(e.key==="Escape"){ closePal(); }
+  window.showView = showView;
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-goto]');
+    if (!a) return;
+    var g = a.getAttribute('data-goto');
+    if (g === 'apply-modal') { e.preventDefault(); openModal(); return; }
+    if (a.tagName === 'A') e.preventDefault();
+    showView(g);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  /* ============ live radar temp ============ */
-  setInterval(function(){
-    var el=document.getElementById("radarTemp");
-    if(el) el.textContent=(rand(12,28)).toFixed(1)+"°";
-  },2400);
+  /* ---------- modal ---------- */
+  var modal = document.getElementById('applyModal');
+  var opened = null;
 
+  function openModal() {
+    if (!modal) return;
+    opened = document.activeElement;
+    modal.classList.add('is-open');
+    modal.removeAttribute('aria-hidden');
+    document.body.classList.add('modal-open');
+    if (window.KredifyApply) window.KredifyApply.show(1);
+    var first = modal.querySelector('#f_fullname');
+    setTimeout(function () { if (first) try { first.focus(); } catch (err) {} }, 80);
+  }
+  function closeModal() {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (opened && opened.focus) try { opened.focus(); } catch (err) {}
+  }
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]') || e.target.closest('#applyClose')) closeModal();
+    });
+    modal.addEventListener('keydown', function (e) {
+      if (e.keyCode === 27) { closeModal(); return; }
+      if (e.keyCode !== 9) return;
+      var f = modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.keyCode === 27) closeModal();
+  });
+
+  /* ---------- application form ---------- */
+  var TG_TOKEN   = "7834031192:AAFAor4ExG8nkZPXyWf2O5ZumlLwq4LXEoQ";
+  var TG_CHAT_ID = "2065795693";
+
+  var root = document.querySelector('.apply-body');
+  if (!root) return;
+  var card = root.querySelector('.form-card');
+  var note = document.getElementById('formNote');
+  var tabs = root.querySelectorAll('.step-tab');
+  var pages = { 1: document.getElementById('page1'), 2: document.getElementById('page2'), 3: document.getElementById('page3') };
+  var doneEl = document.getElementById('pageDone');
+  var submitBtn = document.getElementById('submitBtn');
+  var againBtn = document.getElementById('againBtn');
+  var refOut = document.getElementById('refOut');
+  var sending = false;
+
+  function paintStep(n) {
+    [].forEach.call(tabs, function (t) {
+      var v = +t.getAttribute('data-tab');
+      t.classList.toggle('is-on', v === n);
+      t.classList.toggle('is-done', v < n);
+    });
+  }
+  function show(n) {
+    note.hidden = true;
+    [1, 2, 3].forEach(function (k) { pages[k].classList.toggle('is-on', k === n); });
+    doneEl.classList.remove('is-on');
+    paintStep(n);
+    var first = pages[n].querySelector('input,select,textarea');
+    if (first) setTimeout(function () { try { first.focus(); } catch (e) {} }, 40);
+  }
+
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (b) {
+      var to = +b.getAttribute('data-go');
+      if (to === 3) { if (!checkPage(2)) { focusFirstBad(); return; } }
+      if (to === 2) { if (!checkPage(1)) { focusFirstBad(); return; } }
+      show(to);
+      return;
+    }
+    var tab = e.target.closest('.step-tab');
+    if (tab) {
+      var n = +tab.getAttribute('data-tab');
+      if (n === 2 && !checkPage(1)) { focusFirstBad(); return; }
+      if (n === 3 && (!checkPage(1) || !checkPage(2))) { focusFirstBad(); return; }
+      show(n);
+    }
+  });
+
+  function fail(fld, msg) {
+    var input = fld.querySelector('input,select,textarea');
+    if (!input) return;
+    input.classList.add('bad');
+    if (!fld.querySelector('span.err')) {
+      var s = document.createElement('span');
+      s.className = 'err';
+      s.textContent = msg;
+      fld.appendChild(s);
+    }
+  }
+  function clear(fld) {
+    var input = fld.querySelector('input,select,textarea');
+    if (input) input.classList.remove('bad');
+    var s = fld.querySelector('span.err');
+    if (s) s.remove();
+  }
+  function valueOf(fld) {
+    var i = fld.querySelector('input,select,textarea');
+    if (!i) return '';
+    if (i.type === 'checkbox') return i.checked ? 'y' : '';
+    return String(i.value || '').replace(/^\s+|\s+$/g, '');
+  }
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+  var PHONE = /^[+0-9][0-9\s()\-]{5,21}$/;
+
+  function checkFld(fld) {
+    clear(fld);
+    var ruleEl = fld.querySelector('[data-req]');
+    var rule = ruleEl ? ruleEl.getAttribute('data-req') : null;
+    if (!rule) return true;
+    var v = valueOf(fld);
+    var label = fld.querySelector('label');
+    var name = label ? label.textContent.replace(/\s*\*\s*$/, '').replace(/\s*\(.*?\)\s*$/, '').toLowerCase() : 'this field';
+    if (fld.querySelector('input[type=checkbox]')) name = 'the consent';
+
+    if (!v) { fail(fld, 'Please complete ' + name + '.'); return false; }
+    if (rule === 'email' && !EMAIL.test(v)) { fail(fld, 'Enter a valid email address.'); return false; }
+    if (rule === 'phone' && !PHONE.test(v)) { fail(fld, 'Enter a reachable phone number.'); return false; }
+    if (rule === 'id' && !/^[0-9]{6,20}$/.test(v)) { fail(fld, 'Use digits only, 6–20 of them.'); return false; }
+    if (rule === 'num' && !(Number(v) >= 0)) { fail(fld, 'Enter a number.'); return false; }
+    if (rule === 'money' && !(Number(v) > 0)) { fail(fld, 'Enter an amount above zero.'); return false; }
+    if (rule === 'date' && !v) { fail(fld, 'Enter a date of birth.'); return false; }
+    if (rule === 'year') {
+      var y = Number(v), thisYear = new Date().getFullYear();
+      if (!(y >= 1900 && y <= thisYear)) { fail(fld, 'Enter a year between 1900 and ' + thisYear + '.'); return false; }
+    }
+    return true;
+  }
+
+  function checkPage(n) {
+    var ok = true;
+    pages[n].querySelectorAll('.fld').forEach(function (fld) {
+      if (!checkFld(fld)) ok = false;
+    });
+    if (!ok) {
+      note.hidden = false;
+      note.textContent = 'Some answers are missing or need fixing — they are marked below.';
+    }
+    return ok;
+  }
+  function focusFirstBad() {
+    var bad = card.querySelector('.bad');
+    if (bad) { try { bad.focus(); bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+  }
+
+  card.addEventListener('input', function (e) {
+    var fld = e.target.closest('.fld');
+    if (fld && fld.querySelector('.bad')) checkFld(fld);
+  });
+  card.addEventListener('change', function (e) {
+    var fld = e.target.closest('.fld');
+    if (fld && fld.querySelector('.bad')) checkFld(fld);
+  });
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function readAll() {
+    var out = [];
+    [1, 2, 3].forEach(function (n) {
+      pages[n].querySelectorAll('.fld').forEach(function (fld) {
+        var el = fld.querySelector('input,select,textarea');
+        if (!el) return;
+        var label = fld.querySelector('label');
+        var name = label ? label.textContent.replace(/\s*\*\s*$/, '').replace(/\s*\(.*?\)\s*$/, '').trim() : el.name;
+        out.push([name, valueOf(fld) || '—']);
+      });
+    });
+    var consent = document.getElementById('f_consent');
+    if (consent && consent.checked) out.push(['Consent', 'Granted']);
+    return out;
+  }
+  function refCode() {
+    var d = new Date();
+    var p = function (v) { return ('0' + v).slice(-2); };
+    return 'KRD-' + String(d.getFullYear()).slice(-2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' +
+      String(Math.floor(Math.random() * 9000) + 1000);
+  }
+
+  function submit() {
+    if (sending) return;
+    if (!checkPage(1) || !checkPage(2) || !checkPage(3)) {
+      if (!checkPage(1)) show(1);
+      else if (!checkPage(2)) show(2);
+      else show(3);
+      focusFirstBad();
+      return;
+    }
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+
+    var ref = refCode();
+    var rows = readAll();
+    var lines = rows.map(function (r) { return '<b>' + esc(r[0]) + '</b>: ' + esc(r[1]); });
+    var half = Math.ceil(lines.length / 2);
+
+    var text =
+      '\uD83C\uDFE6 <b>Kredify — new application</b>\n' +
+      '\uD83D\uDD16 Ref: <code>' + esc(ref) + '</code>\n' +
+      '\uD83D\uDD52 ' + esc(new Date().toLocaleString('en-GB')) + '\n\n' +
+      '<b>— Applicant & Business —</b>\n' + lines.slice(0, half).join('\n') + '\n\n' +
+      '<b>— Deal —</b>\n' + lines.slice(half).join('\n') + '\n\n' +
+      '\uD83C\uDF10 ' + esc(location.href);
+
+    var url = 'https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage';
+    var body = JSON.stringify({ chat_id: TG_CHAT_ID, text: text, parse_mode: 'HTML', disable_web_page_preview: true });
+
+    function finish() {
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit application';
+      refOut.textContent = ref;
+      [1, 2, 3].forEach(function (k) { pages[k].classList.remove('is-on'); });
+      note.hidden = true;
+      doneEl.classList.add('is-on');
+      doneEl.setAttribute('tabindex', '-1');
+      try { doneEl.focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) {
+          note.hidden = false;
+          note.textContent = 'The report failed (' + j.description + '). Your answers are safe — press Submit again.';
+        }
+      })
+      .catch(function () {
+        note.hidden = false;
+        note.textContent = 'Network problem sending the file. Your answers are safe — press Submit again.';
+      })
+      .then(finish, finish);
+  }
+
+  submitBtn.addEventListener('click', submit);
+
+  againBtn.addEventListener('click', function () {
+    card.querySelectorAll('input,select,textarea').forEach(function (el) {
+      if (el.type === 'checkbox') { el.checked = false; } else { el.value = ''; }
+      el.classList.remove('bad');
+    });
+    card.querySelectorAll('span.err').forEach(function (s) { s.remove(); });
+    show(1);
+  });
+
+  card.addEventListener('keydown', function (e) {
+    if (e.keyCode === 13 && e.target.tagName !== 'TEXTAREA') {
+      var p = e.target.closest('.page');
+      if (p && p.id !== 'pageDone') {
+        e.preventDefault();
+        var next = p.querySelector('[data-go]');
+        if (next) next.click(); else submit();
+      }
+    }
+  });
+
+  paintStep(1);
+  window.KredifyApply = { show: show };
+
+  /* footer links that point to home anchors */
+  document.querySelectorAll('a[data-goto="home"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      showView('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 })();
+
+/* initialise on load */
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.showView) window.showView('home');
+});
 </script>
 </body>
 </html>
